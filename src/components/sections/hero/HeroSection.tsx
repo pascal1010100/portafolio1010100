@@ -5,7 +5,7 @@ import { SpatialSceneIsland } from "@/components/sections/hero/SpatialSceneIslan
 export function HeroSection() {
   return (
     <section id="home" className="relative isolate overflow-hidden bg-[#05090d] pt-16 lg:pt-20">
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_76%_35%,#234c60_0%,#10212b_28%,#05090d_70%)]" />
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_72%_34%,#1b2b33_0%,#0c141a_32%,#05090d_72%)]" />
       <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-[#030506] to-transparent" />
       <div className="relative mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
         <div className="relative grid items-center lg:min-h-[calc(100svh-9rem)] lg:grid-cols-12">
@@ -14,7 +14,7 @@ export function HeroSection() {
           </div>
           <div className="relative z-20 pb-10 lg:col-span-7 lg:py-16 lg:pointer-events-none [&_a]:pointer-events-auto">
             <p className="mb-5 flex items-center gap-3 text-[10px] font-medium uppercase tracking-[0.19em] text-[#a5b5be]"><span className="h-px w-6 bg-[#42d9ff]" aria-hidden="true" /> Independent technology studio</p>
-            <h1 className="max-w-[11ch] font-display text-[clamp(2.6rem,7vw,6.6rem)] font-medium leading-[0.98] tracking-[-0.065em] text-[#edf5fa] [text-wrap:balance]">Engineering digital <span className="text-[#b6d9e6]">experiences.</span></h1>
+            <h1 className="max-w-[11ch] font-display text-[clamp(2.6rem,7vw,6.6rem)] font-medium leading-[0.98] tracking-[-0.065em] text-[#edf5fa] [text-wrap:balance]">Engineering digital <span className="text-[#d1e3e9]">experiences.</span></h1>
             <p className="mt-5 max-w-[40ch] text-base leading-7 text-[#a5b5be] sm:text-lg">Design, technology and systems for ambitious businesses.</p>
             <div className="mt-7 flex flex-wrap items-center gap-x-3 gap-y-2">
             <Link href="#projects" className="inline-flex min-h-12 items-center gap-5 rounded-full bg-[#edf5fa] px-6 text-sm font-medium text-[#080b0e] transition-colors hover:bg-cyan-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cyan-100">Explore our work <ArrowUpRight className="h-4 w-4" aria-hidden="true" /></Link>
