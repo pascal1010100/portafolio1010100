@@ -13,9 +13,9 @@ export function ProjectsSection() {
   )
 
   return (
-    <SectionContainer id="projects" className="border-y border-white/10 py-20 sm:py-28 lg:py-36">
+    <SectionContainer id="projects" className="py-20 sm:py-28 lg:py-36">
       <SectionHeader
-        subtitle="01 — Selected work"
+        subtitle="Selected work"
         title="Digital products. Real businesses."
         description="A selection of websites and applications, from the first idea to the delivered experience."
       />
@@ -40,7 +40,7 @@ function ProjectCard({ project, index }: { project: (typeof projects)[number]; i
   return (
     <article className={index === 0 ? "lg:col-span-2" : undefined}>
       <Link href={`/projects/${project.slug}`} aria-label={`Read ${project.title} case study`} className="group block rounded-xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-8 focus-visible:outline-cyan-100">
-        <div className={`relative overflow-hidden rounded-xl border border-white/10 bg-[#101a20] ${index === 0 ? "aspect-[4/3] sm:aspect-[16/9] lg:aspect-[2/1]" : "aspect-[4/3] sm:aspect-[16/10]"}`}>
+        <div className={`relative overflow-hidden rounded-lg bg-[#101a20] ${index === 0 ? "aspect-[4/3] sm:aspect-[16/9] lg:aspect-[2/1]" : "aspect-[4/3] sm:aspect-[16/10]"}`}>
           <Image
             src={project.image}
             alt={project.imageAlt}
@@ -48,7 +48,6 @@ function ProjectCard({ project, index }: { project: (typeof projects)[number]; i
             sizes={index === 0 ? "(min-width: 1280px) 1280px, 100vw" : "(min-width: 1024px) 50vw, 100vw"}
             className="object-cover motion-safe:transition-transform motion-safe:duration-700 motion-safe:group-hover:scale-[1.025]"
           />
-          <span className="absolute left-4 top-4 rounded-full border border-white/20 bg-[#030506]/90 px-3 py-1.5 text-xs font-medium tracking-widest text-white sm:left-6 sm:top-6" aria-hidden="true">0{index + 1}</span>
         </div>
         <div className="flex items-start justify-between gap-4 border-b border-white/10 py-5 sm:py-7">
           <div className="min-w-0">
