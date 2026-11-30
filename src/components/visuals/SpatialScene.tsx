@@ -62,24 +62,6 @@ const COMPOSITION = {
   cameraFov: number
 }>
 
-const WHITE_EDGES: Edge[] = [
-  [[-1.16, 1.16, -1.16], [-1.16, -1.16, -1.16]],
-  [[-1.16, -1.16, -1.16], [1.16, -1.16, -1.16]],
-  [[-1.16, -1.16, -1.16], [-1.16, -1.16, 1.16]],
-  [[-1.16, 1.16, -1.16], [1.16, 1.16, -1.16]],
-  [[-1.16, 1.16, -1.16], [-1.16, 1.16, 1.16]],
-  [[-1.16, 1.16, 1.16], [1.16, 1.16, 1.16]],
-  [[-1.16, 1.16, 1.16], [-1.16, -1.16, 1.16]],
-  [[-1.16, -1.16, 1.16], [1.16, -1.16, 1.16]],
-]
-
-const CYAN_EDGES: Edge[] = [
-  [[1.16, 1.16, -1.16], [1.16, 1.16, 1.16]],
-  [[1.16, 1.16, 1.16], [1.16, -1.16, 1.16]],
-  [[1.16, -1.16, 1.16], [1.16, -1.16, -1.16]],
-  [[1.16, -1.16, -1.16], [1.16, 1.16, -1.16]],
-]
-
 function Beam({
   from,
   to,
@@ -137,7 +119,8 @@ function Beam({
 }
 
 function Monolith() {
-  const geometry = useMemo(() => new RoundedBoxGeometry(2.29, 2.29, 2.29, 4, 0.045), [])
+  const geometry = useMemo(() => new RoundedBoxGeometry(2.16, 2.16, 2.16, 4, 0.075), [])
+  const panel = useMemo(() => new RoundedBoxGeometry(2.13, 2.13, 0.12, 4, 0.045), [])
   const texture = useMemo(() => {
     const size = 128
     const pixels = new Uint8Array(size * size * 4)
@@ -163,11 +146,20 @@ function Monolith() {
       <mesh geometry={geometry}>
         <meshPhysicalMaterial color="#39434a" metalness={0.18} roughness={0.58} bumpMap={texture} bumpScale={0.004} clearcoat={0.38} clearcoatRoughness={0.4} />
       </mesh>
-      {WHITE_EDGES.map(([from, to], index) => (
-        <Beam key={index} from={from} to={to} color="#66838e" radius={0.012} />
-      ))}
-      {CYAN_EDGES.map(([from, to], index) => (
-        <Beam key={index} from={from} to={to} color="#52eaff" radius={0.019} glow />
+      {([
+        [[0,0,1.105],[0,0,0]],
+        [[0,0,-1.105],[0,Math.PI,0]],
+        [[1.105,0,0],[0,Math.PI/2,0]],
+        [[-1.105,0,0],[0,-Math.PI/2,0]],
+        [[0,1.105,0],[-Math.PI/2,0,0]],
+        [[0,-1.105,0],[Math.PI/2,0,0]],
+      ] as [Point, Point][]).map(([position, rotation], index) => (
+        <group key={index} position={position} rotation={rotation}>
+          <mesh geometry={panel}>
+            <meshPhysicalMaterial color={index === 4 ? "#46545c" : "#28343c"} metalness={0.28} roughness={0.46} bumpMap={texture} bumpScale={0.003} clearcoat={0.35} />
+          </mesh>
+          <Beam from={[-0.92,-0.97,0.065]} to={[0.92,-0.97,0.065]} color="#65e4ef" radius={0.009} glow />
+        </group>
       ))}
     </group>
   )
