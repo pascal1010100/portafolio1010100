@@ -9,6 +9,7 @@ import {
   type ErrorInfo,
   type ReactNode,
 } from "react"
+import { Pause, Play } from "lucide-react"
 import { PascalMark } from "@/components/brand/PascalMark"
 
 const SpatialScene = dynamic(
@@ -153,9 +154,9 @@ export function SpatialSceneIsland() {
   return (
     <div
       ref={container}
-      className="hero-scene relative z-10 h-[20rem] min-w-0 overflow-hidden sm:h-[22rem] lg:h-[34rem] xl:h-[38rem]"
+      className="hero-scene relative z-10 h-[clamp(15rem,39svh,21rem)] min-w-0 overflow-hidden sm:h-[22rem] lg:h-[34rem] xl:h-[38rem]"
       role="group"
-      aria-label="Pascal.dev framed cube in white and cyan light over a graphite platform"
+      aria-label="Pascal.dev graphite monolith with cyan illuminated edges"
       data-scene-active={sceneActive ? "true" : "false"}
       data-scene-loaded={shouldRender ? "true" : "false"}
       data-scene-motion={shouldReduceMotion ? "reduced" : sceneActive ? "running" : "paused"}
@@ -170,9 +171,10 @@ export function SpatialSceneIsland() {
           type="button"
           onClick={() => setMotionPaused((paused) => !paused)}
           aria-pressed={motionPaused}
-          className="absolute bottom-2 right-4 z-10 inline-flex min-h-11 items-center rounded-lg border border-white/15 bg-black/40 px-3 text-xs text-white/75 transition-colors hover:border-white/35 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cyan-100"
+          aria-label={motionPaused ? "Resume motion" : "Pause motion"}
+          className="absolute bottom-2 right-4 z-10 inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/10 bg-black/20 text-white/75 transition-colors hover:border-white/35 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cyan-100"
         >
-          {motionPaused ? "Resume motion" : "Pause motion"}
+          {motionPaused ? <Play className="h-4 w-4" aria-hidden="true" /> : <Pause className="h-4 w-4" aria-hidden="true" />}
         </button>
       )}
       <div className="h-full w-full overflow-hidden">
