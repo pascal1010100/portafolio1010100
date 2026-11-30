@@ -6,9 +6,6 @@ import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeom
 import {
   AdditiveBlending,
   BufferGeometry,
-  Color,
-  Mesh,
-  MeshPhysicalMaterial,
   Float32BufferAttribute,
   Group,
   MathUtils,
@@ -27,7 +24,7 @@ const CUBE_ROTATION: [number, number, number] = [Math.atan(1 / Math.sqrt(2)), -M
 const COMPOSITION = {
   phone: {
     cubePosition: [0.04, 0.508, 0.16] as Point,
-    cubeScale: 0.84,
+    cubeScale: 0.94,
     pedestalPosition: [0.04, -1.42, 0.22] as Point,
     pedestalWidth: 3.5,
     pedestalDepth: 1.48,
@@ -36,7 +33,7 @@ const COMPOSITION = {
   },
   tablet: {
     cubePosition: [0.18, 0.387, 0.18] as Point,
-    cubeScale: 0.78,
+    cubeScale: 0.88,
     pedestalPosition: [0.18, -1.42, 0.22] as Point,
     pedestalWidth: 3.6,
     pedestalDepth: 1.54,
@@ -45,7 +42,7 @@ const COMPOSITION = {
   },
   desktop: {
     cubePosition: [0.34, 0.046, 0.2] as Point,
-    cubeScale: 0.61,
+    cubeScale: 0.95,
     pedestalPosition: [0.34, -1.42, 0.22] as Point,
     pedestalWidth: 3.3,
     pedestalDepth: 1.5,
@@ -136,45 +133,18 @@ function Beam({
   )
 }
 
-function WireCube({ active }: { active: boolean }) {
-  const root = useRef<Group>(null)
-  const phase = useRef(0)
-  const palette = useMemo(() => ({ white: new Color("#f7ffff"), cyan: new Color("#58dce7"), position: new Vector3() }), [])
-  useFrame((_state, delta) => {
-    if (!root.current) return
-    if (active) phase.current += Math.min(delta, 1 / 30) * 0.32
-    root.current.updateWorldMatrix(true, true)
-    root.current.traverse((node) => {
-      if (!(node instanceof Mesh) || !(node.material instanceof MeshPhysicalMaterial)) return
-      node.getWorldPosition(palette.position)
-      root.current!.worldToLocal(palette.position)
-      const angle = Math.atan2(palette.position.z, palette.position.x) + palette.position.y * 0.45
-      const blend = Math.pow((1 + Math.cos(angle - phase.current)) / 2, 4)
-      node.material.color.copy(palette.white).lerp(palette.cyan, blend)
-      node.material.emissive.copy(node.material.color)
-      node.material.emissiveIntensity = 0.025 + blend * 0.11
-    })
-  })
-  const joints = useMemo(() => {
-    const points = new Map<string, Point>()
-    for (const edge of [...WHITE_EDGES, ...CYAN_EDGES]) {
-      for (const point of edge) points.set(point.join(","), point)
-    }
-    return [...points.values()]
-  }, [])
-  const jointGeometry = useMemo(() => new RoundedBoxGeometry(0.104, 0.104, 0.104, 2, 0.01144), [])
+function Monolith() {
+  const geometry = useMemo(() => new RoundedBoxGeometry(2.29, 2.29, 2.29, 4, 0.045), [])
   return (
-    <group ref={root}>
+    <group>
+      <mesh geometry={geometry}>
+        <meshPhysicalMaterial color="#18252c" metalness={0.48} roughness={0.38} clearcoat={0.55} clearcoatRoughness={0.32} />
+      </mesh>
       {WHITE_EDGES.map(([from, to], index) => (
-        <Beam key={`white-${index}`} from={from} to={to} color="#f7ffff" radius={0.052} />
+        <Beam key={index} from={from} to={to} color="#66838e" radius={0.009} />
       ))}
       {CYAN_EDGES.map(([from, to], index) => (
-        <Beam key={`cyan-${index}`} from={from} to={to} color="#08e8f4" radius={0.052} />
-      ))}
-      {joints.map((point) => (
-        <mesh key={point.join(",")} position={point} geometry={jointGeometry}>
-          <meshPhysicalMaterial color={point[0] > 0 ? "#08e8f4" : "#f7ffff"} emissive={point[0] > 0 ? "#08e8f4" : "#f7ffff"} emissiveIntensity={point[0] > 0 ? 0.16 : 0.025} metalness={0.48} roughness={0.3} clearcoat={0.85} clearcoatRoughness={0.24} />
-        </mesh>
+        <Beam key={index} from={from} to={to} color="#52eaff" radius={0.016} glow />
       ))}
     </group>
   )
@@ -265,8 +235,8 @@ function BrandScene({
     const pointerY = pointerActive ? state.pointer.y : 0
     motionPhase.current += frameDelta
 
-    const yaw = motionPhase.current * 0.14
-    const pitch = motionPhase.current * 0.055
+    const yaw = motionPhase.current * 0.055
+    const pitch = motionPhase.current * 0.018
     const levitation = Math.sin(motionPhase.current * 0.52) * 0.026
 
     sculpture.current.rotation.y = MathUtils.lerp(sculpture.current.rotation.y, CUBE_ROTATION[1] + yaw + pointerX * 0.052, response)
@@ -286,7 +256,7 @@ function BrandScene({
       <fog attach="fog" args={["#020405", 5.8, 12]} />
       <ambientLight intensity={0.28} />
       <hemisphereLight args={["#e7ffff", "#010203", 0.4]} />
-      <directionalLight position={[-4, 6, 5]} color="#fffdf5" intensity={3.2} />
+      <directionalLight position={[-4, 6, 5]} color="#fffdf5" intensity={2.2} />
       <pointLight ref={cyanLight} position={[2.6, 1.1, 2.5]} color="#08e8f4" intensity={lowQuality ? 5 : 6} distance={4.8} />
       <pointLight position={[-2.4, -0.4, 1.5]} color="#d8ffff" intensity={2.4} distance={5.5} />
       <spotLight position={[-0.5, 5.1, 3.6]} color="#fffaf0" intensity={20} angle={0.5} penumbra={0.86} distance={10} />
@@ -297,7 +267,7 @@ function BrandScene({
         <meshBasicMaterial color="#0a777e" transparent opacity={0.025} blending={AdditiveBlending} depthWrite={false} />
       </mesh>
       <group ref={sculpture} position={cubePosition} rotation={CUBE_ROTATION} scale={cubeScale}>
-        <WireCube active={active && !reduceMotion} />
+        <Monolith />
       </group>
     </>
   )
