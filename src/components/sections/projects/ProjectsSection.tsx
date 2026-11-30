@@ -1,9 +1,14 @@
 import Image from "next/image"
+import mandalasImage from "../../../../public/images/mandalas.png"
+import nativaImage from "../../../../public/images/nativa-market.png"
+import narrativeImage from "../../../../public/images/opennarrative.png"
 import Link from "next/link"
 import { ArrowUpRight } from "lucide-react"
 import { SectionContainer } from "@/components/ui/section-container"
 import { SectionHeader } from "@/components/ui/SectionHeader"
 import { projects } from "@/data/projects"
+
+const projectImages = { "mandalas-hostal": mandalasImage, "nativa-market": nativaImage, "open-narrative": narrativeImage } as const
 
 const featuredOrder = ["mandalas-hostal", "nativa-market", "open-narrative"]
 
@@ -37,16 +42,17 @@ export function ProjectsSection() {
 }
 
 function ProjectCard({ project, index }: { project: (typeof projects)[number]; index: number }) {
+  const image = projectImages[project.slug as keyof typeof projectImages]
+  if (!image) return null
   return (
     <article className={index === 0 ? "lg:col-span-12" : index === 1 ? "lg:col-span-7" : "lg:col-span-5 lg:mt-24"}>
       <Link href={`/projects/${project.slug}`} aria-label={`Read ${project.title} case study`} className="group block rounded-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-8 focus-visible:outline-cyan-100">
-        <div className={`relative isolate overflow-hidden rounded-lg border border-white/10 bg-[#101a20] shadow-[0_24px_70px_-35px_rgba(0,0,0,0.85)] ${index === 0 ? "aspect-[4/3] sm:aspect-[16/9] lg:aspect-[16/9]" : "aspect-[4/3] sm:aspect-[16/10]"}`}>
+        <div className="relative isolate rounded-lg bg-[#101a20] shadow-[0_24px_70px_-35px_rgba(0,0,0,0.85)]">
           <Image
-            src={project.image}
+            src={image}
             alt={project.imageAlt}
-            fill
             sizes={index === 0 ? "(min-width: 1280px) 1280px, 100vw" : index === 1 ? "(min-width: 1024px) 58vw, 100vw" : "(min-width: 1024px) 42vw, 100vw"}
-            className="object-contain motion-safe:transition-transform motion-safe:duration-700 motion-safe:group-hover:scale-[1.015]"
+            className="block h-auto w-full rounded-lg"
           />
           <div className="pointer-events-none absolute inset-0 rounded-lg ring-1 ring-inset ring-white/10" aria-hidden="true" />
         </div>
