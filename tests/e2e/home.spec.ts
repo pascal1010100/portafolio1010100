@@ -16,6 +16,11 @@ test("presenta la propuesta y permite navegar por las secciones principales", as
     page.getByRole("heading", { name: "Real work, documented decisions, and evidence you can review" }),
   ).toBeVisible()
   await expect(page.locator("#projects article")).toHaveCount(3)
+  await expect(page.locator("#projects article h3")).toHaveText([
+    "Mandalas Hostal",
+    "Nativa Market",
+    "Open Narrative",
+  ])
   await page.locator(".hero-scene canvas").waitFor({ state: "visible" })
   await page.screenshot({ path: testInfo.outputPath("consolidated-desktop.png") })
   const sectionOrder = await page.locator("main > section").evaluateAll((sections) =>
