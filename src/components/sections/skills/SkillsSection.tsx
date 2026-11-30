@@ -6,7 +6,7 @@ export function SkillsSection() {
   return (
     <SectionContainer id="skills" className="py-16 sm:py-20 lg:py-32">
       <SectionHeader
-        subtitle="04 — Capabilities"
+        subtitle="Capabilities"
         title="Product judgment and full-stack delivery in one accountable practice"
         description="Product definition, interface engineering, full-stack development, and integrations remain connected from scope to delivery."
         className="sm:mb-10 lg:mb-14"
