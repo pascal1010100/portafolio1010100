@@ -6,7 +6,7 @@ import { SectionHeader } from "@/components/ui/SectionHeader"
 const services = [
   {
     number: "01",
-    title: "Conversion Launch",
+    title: "Websites & Experiences",
     description: "A focused commercial website for a business that needs to explain its offer and guide visitors toward bookings, inquiries, or sales.",
     scope: "Positioning · Responsive design · Development · Technical SEO",
     fit: "For a clearer commercial launch",
@@ -25,7 +25,7 @@ const services = [
   },
   {
     number: "02",
-    title: "Operations Flow",
+    title: "Digital Operations",
     description: "A scoped web tool for a process that currently depends on messages, spreadsheets, or manual coordination.",
     scope: "Process mapping · Data capture · Focused dashboard · Integrations",
     fit: "For a structured operational workflow",
@@ -44,7 +44,7 @@ const services = [
   },
   {
     number: "03",
-    title: "Product MVP",
+    title: "Digital Products",
     description: "A first operational version of a web product built to test a focused proposition without overbuilding the platform.",
     scope: "MVP definition · Full-stack development · Critical integrations · Launch",
     fit: "For a focused first release",
@@ -65,12 +65,12 @@ const services = [
 
 export function ServicesSection() {
   return (
-    <SectionContainer id="services" className="relative overflow-hidden border-y border-white/10 py-20 sm:py-28 lg:py-36">
+    <SectionContainer id="services" className="relative overflow-hidden py-20 sm:py-28 lg:py-36">
       <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_88%_20%,rgba(125,180,255,0.08),transparent_28%)]" />
       <div className="relative">
         <SectionHeader
-          subtitle="02 — Ways to work together"
-          title="Start with the problem closest to yours"
+          subtitle="Expertise"
+          title="Design meets engineering."
           description="Three focused engagements provide a clear starting point. Final scope, milestones, and investment are defined after an initial conversation."
         />
 
