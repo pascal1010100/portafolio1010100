@@ -65,75 +65,44 @@ const services = [
 
 export function ServicesSection() {
   return (
-    <SectionContainer id="services" className="relative overflow-hidden py-20 sm:py-28 lg:py-36">
-      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_88%_20%,rgba(125,180,255,0.08),transparent_28%)]" />
-      <div className="relative">
-        <SectionHeader
-          subtitle="Expertise"
-          title="Design meets engineering."
-          description="Three focused engagements provide a clear starting point. Final scope, milestones, and investment are defined after an initial conversation."
-        />
-
-        <div className="border-t border-white/12">
-          {services.map((service, index) => (
-            <article
-              key={service.title}
-              className="boutique-row group grid gap-5 border-b border-white/10 py-7 transition-colors sm:px-5 sm:py-8 lg:grid-cols-[4rem_1fr_0.9fr_auto] lg:items-center lg:gap-10"
-            >
-              <span className="text-xs tracking-[0.18em] text-white/65">{service.number}</span>
-              <div>
-                <h3 className="text-2xl font-medium tracking-[-0.035em] text-white transition-transform duration-500 group-hover:translate-x-1 sm:text-3xl">{service.title}</h3>
-                <p className="mt-3 max-w-xl text-sm leading-6 text-white/60">{service.description}</p>
-                <div className="mt-5 border-l border-cyan-100/20 pl-3">
-                  <p className="text-[0.68rem] font-medium uppercase tracking-[0.16em] text-cyan-100/60">
-                    Relevant work
-                  </p>
-                  <ul
-                    aria-label={`${service.title} relevant case studies`}
-                    className="mt-2 space-y-2"
-                  >
+    <SectionContainer id="services" className="relative py-20 sm:py-28 lg:py-36">
+      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_85%_40%,rgba(137,205,255,0.065),transparent_55%)]" aria-hidden="true" />
+      <div className="relative grid gap-12 lg:grid-cols-[0.85fr_1.15fr] lg:gap-20">
+        <div className="lg:sticky lg:top-32 lg:self-start">
+          <SectionHeader subtitle="Expertise" title="Beyond the interface." description="Design and engineering for businesses that need more than a website." />
+          <Link href="#contact" className="group inline-flex min-h-12 items-center gap-3 rounded-full border border-white/20 px-6 text-sm text-white transition-colors hover:bg-cyan-50 hover:text-black">
+            Discuss your project <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+          </Link>
+        </div>
+        <div className="border-t border-white/15">
+          {services.map((service) => (
+            <article key={service.title} className="group relative border-b border-white/15 py-9 sm:py-12">
+              <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-cyan-100/[0.035] to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100 group-focus-within:opacity-100" aria-hidden="true" />
+              <div className="relative">
+                <div className="flex items-baseline gap-4">
+                  <span className="text-xs tabular-nums text-cyan-100/65">{service.number}</span>
+                  <h3 className="font-display text-3xl font-medium tracking-[-0.045em] text-white sm:text-4xl">{service.title}</h3>
+                </div>
+                <p className="mt-5 max-w-[55ch] text-base leading-7 text-white/75">{service.description}</p>
+                <p className="mt-4 text-sm leading-6 text-white/60">{service.scope}</p>
+                <details className="mt-5">
+                  <summary className="min-h-11 cursor-pointer py-3 text-sm font-medium text-cyan-100/85">Explore relevant work</summary>
+                  <ul aria-label={`${service.title} relevant case studies`} className="space-y-2 pb-2">
                     {service.evidence.map((item) => (
-                      <li key={`${service.title}-${item.title}`}>
-                        <Link
-                          href={item.href}
-                          aria-label={`${item.title}: ${item.proof}`}
-                          className="group/evidence inline-flex min-h-11 items-center gap-2 text-sm text-white/70 transition-colors hover:text-cyan-100 focus-visible:text-cyan-100"
-                        >
-                          <span>
-                            <span className="font-medium text-white/90">{item.title}</span>
-                            <span className="text-white/45"> — {item.proof}</span>
-                          </span>
-                          <ArrowUpRight
-                            className="h-3.5 w-3.5 shrink-0 transition-transform group-hover/evidence:-translate-y-0.5 group-hover/evidence:translate-x-0.5"
-                            aria-hidden="true"
-                          />
+                      <li key={item.href}>
+                        <Link href={item.href} aria-label={`${item.title}: ${item.proof}`} className="inline-flex min-h-11 items-center gap-3 text-sm text-white/75 transition-colors hover:text-white">
+                          <span>{item.title} <span className="text-white/60">— {item.proof}</span></span>
+                          <ArrowUpRight className="h-4 w-4 shrink-0" aria-hidden="true" />
                         </Link>
                       </li>
                     ))}
                   </ul>
-                </div>
-              </div>
-              <div className="space-y-2 text-sm">
-                <p className="text-white/65">{service.scope}</p>
-                <p className="text-white/55">{service.fit}</p>
-              </div>
-              <div className="flex items-center justify-between gap-6 lg:justify-end">
-                <Link
-                  href="#contact"
-                  aria-label={`Discuss ${service.title}`}
-                  className="inline-flex min-h-11 shrink-0 items-center gap-2 rounded-full border border-white/15 px-4 py-2.5 text-sm font-medium text-white/65 transition group-hover:border-cyan-100/35 group-hover:bg-cyan-100 group-hover:text-black"
-                >
-                  Discuss {service.title}
-                  <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-                </Link>
+                </details>
               </div>
             </article>
           ))}
+          <p className="mt-6 text-sm leading-6 text-white/60">Every engagement begins with a conversation about your goals, scope and investment.</p>
         </div>
-
-        <p className="mt-6 text-xs leading-5 text-white/50">
-          Before work begins, each engagement defines its written scope, acceptance criteria, milestones, and responsibilities.
-        </p>
       </div>
     </SectionContainer>
   )
