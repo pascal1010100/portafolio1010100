@@ -11,10 +11,10 @@ const links = [
 
 export function FounderSection() {
   return (
-    <SectionContainer id="about" className="border-y border-white/10 bg-white/[0.012] py-20 sm:py-28">
+    <SectionContainer id="about" className="py-20 sm:py-28">
       <div className="grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:items-end lg:gap-16">
         <SectionHeader
-          subtitle="05 — Founder-led practice"
+          subtitle="Independent by design"
           title="One direct point of contact for product and engineering"
           description="I’m Pascal, the independent product engineer behind Pascal.dev. I work directly with founders, small teams, and businesses across product definition, interface design, full-stack development, and the delivery agreed for each engagement."
           className="mb-0"
