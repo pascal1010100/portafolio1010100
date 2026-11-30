@@ -161,13 +161,13 @@ function Monolith() {
   return (
     <group>
       <mesh geometry={geometry}>
-        <meshPhysicalMaterial color="#263740" metalness={0.32} roughness={0.48} roughnessMap={texture} bumpMap={texture} bumpScale={0.018} clearcoat={0.38} clearcoatRoughness={0.4} />
+        <meshPhysicalMaterial color="#263740" metalness={0.32} roughness={0.58} bumpMap={texture} bumpScale={0.004} clearcoat={0.38} clearcoatRoughness={0.4} />
       </mesh>
       {WHITE_EDGES.map(([from, to], index) => (
-        <Beam key={index} from={from} to={to} color="#66838e" radius={0.009} />
+        <Beam key={index} from={from} to={to} color="#66838e" radius={0.012} />
       ))}
       {CYAN_EDGES.map(([from, to], index) => (
-        <Beam key={index} from={from} to={to} color="#52eaff" radius={0.016} glow />
+        <Beam key={index} from={from} to={to} color="#52eaff" radius={0.019} glow />
       ))}
     </group>
   )
@@ -285,11 +285,7 @@ function BrandScene({
       <spotLight position={[-0.5, 5.1, 3.6]} color="#fffaf0" intensity={20} angle={0.5} penumbra={0.86} distance={10} />
       <directionalLight position={[1.5, 3, -3]} color="#8dd8ff" intensity={3.1} />
       <Dust lowQuality={lowQuality} />
-      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -1.75, 0]}>
-        <planeGeometry args={[32, 32]} />
-        <meshPhysicalMaterial color="#08151c" roughness={0.38} metalness={0.25} clearcoat={0.5} />
-      </mesh>
-      <pointLight position={[0.8, -1.1, 0.5]} color="#16b9df" intensity={2.8} distance={5} />
+
       <mesh position={[0.72, -0.18, -3.9]}>
         <planeGeometry args={[4.8, 3.4]} />
         <meshBasicMaterial color="#0a777e" transparent opacity={0.025} blending={AdditiveBlending} depthWrite={false} />
@@ -315,7 +311,7 @@ export function SpatialScene({
   reduceMotion: boolean
 }) {
   const dpr: number | [number, number] = lowQuality
-    ? 1
+    ? 1.25
     : composition === "phone"
       ? [1, 1.25]
       : composition === "tablet"
@@ -327,7 +323,7 @@ export function SpatialScene({
       dpr={dpr}
       camera={{ position: COMPOSITION[composition].cameraPosition, fov: COMPOSITION[composition].cameraFov }}
       frameloop={active ? "always" : "demand"}
-      gl={{ alpha: true, antialias: !lowQuality, powerPreference: "high-performance" }}
+      gl={{ alpha: true, antialias: true, powerPreference: "high-performance" }}
     >
       <BrandScene
         active={active}
