@@ -244,16 +244,7 @@
       animation: observatory-aperture 720ms 70ms cubic-bezier(0.16, 1, 0.3, 1) both;
     }
 
-    .hero-title::after {
-      position: absolute;
-      inset: 48% -4% auto;
-      height: 1px;
-      content: "";
-      pointer-events: none;
-      background: linear-gradient(90deg, transparent, rgba(var(--observatory-polar-glint-rgb), 0.72), transparent);
-      transform-origin: left;
-      animation: observatory-scan 640ms 110ms cubic-bezier(0.16, 1, 0.3, 1) both;
-    }
+
 
     .hero-subheadline {
       animation: observatory-resolve 520ms 170ms cubic-bezier(0.16, 1, 0.3, 1) both;
@@ -308,16 +299,8 @@
 }
 
 @keyframes observatory-aperture {
-  from {
-    opacity: 0.65;
-    clip-path: inset(0 100% 0 0);
-    filter: blur(5px);
-  }
-  to {
-    opacity: 1;
-    clip-path: inset(0);
-    filter: blur(0);
-  }
+  from { opacity: 0.7; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 
 @keyframes observatory-scan {
@@ -335,14 +318,8 @@
 }
 
 @keyframes observatory-resolve {
-  from {
-    opacity: 0;
-    filter: blur(5px);
-  }
-  to {
-    opacity: 1;
-    filter: blur(0);
-  }
+  from { opacity: 0.65; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 
 @keyframes observatory-lens {
@@ -375,4 +352,26 @@
   .animate-ping {
     animation: none !important;
   }
+}
+
+/* Progressive enhancement: content stays visible without scroll timelines. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    #projects article,
+    #services article {
+      animation: studio-arrival linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 85%;
+    }
+  }
+}
+@keyframes studio-arrival {
+  from { transform: translateY(16px); }
+  to { transform: translateY(0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .liquid-sheen, .liquid-sheen::after, .boutique-row {
+    transition: none;
+  }
+  .liquid-sheen:active { transform: none; }
 }
