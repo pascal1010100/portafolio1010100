@@ -154,7 +154,7 @@ export function SpatialSceneIsland() {
   return (
     <div
       ref={container}
-      className="hero-scene relative z-10 h-[clamp(15rem,39svh,21rem)] min-w-0 overflow-hidden sm:h-[22rem] lg:h-[34rem] xl:h-[38rem]"
+      className="hero-scene relative z-10 h-[clamp(14rem,34svh,19rem)] min-w-0 overflow-hidden sm:h-[22rem] lg:h-[34rem] xl:h-[38rem]"
       role="group"
       aria-label="Pascal.dev graphite monolith with cyan illuminated edges"
       data-scene-active={sceneActive ? "true" : "false"}
@@ -172,7 +172,7 @@ export function SpatialSceneIsland() {
           onClick={() => setMotionPaused((paused) => !paused)}
           aria-pressed={motionPaused}
           aria-label={motionPaused ? "Resume motion" : "Pause motion"}
-          className="absolute bottom-2 right-4 z-10 inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/10 bg-black/20 text-white/75 transition-colors hover:border-white/35 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cyan-100"
+          className="absolute bottom-6 right-4 z-10 inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/10 bg-transparent text-white/75 transition-colors hover:border-white/35 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cyan-100"
         >
           {motionPaused ? <Play className="h-4 w-4" aria-hidden="true" /> : <Pause className="h-4 w-4" aria-hidden="true" />}
         </button>
