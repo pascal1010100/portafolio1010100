@@ -161,7 +161,7 @@ function Monolith() {
   return (
     <group>
       <mesh geometry={geometry}>
-        <meshPhysicalMaterial color="#263740" metalness={0.32} roughness={0.58} bumpMap={texture} bumpScale={0.004} clearcoat={0.38} clearcoatRoughness={0.4} />
+        <meshPhysicalMaterial color="#39434a" metalness={0.18} roughness={0.58} bumpMap={texture} bumpScale={0.004} clearcoat={0.38} clearcoatRoughness={0.4} />
       </mesh>
       {WHITE_EDGES.map(([from, to], index) => (
         <Beam key={index} from={from} to={to} color="#66838e" radius={0.012} />
@@ -277,13 +277,13 @@ function BrandScene({
     <>
       <CameraRig composition={composition} />
       <fog attach="fog" args={["#020405", 5.8, 12]} />
-      <ambientLight intensity={0.16} />
+      <ambientLight intensity={0.38} />
       <hemisphereLight args={["#e7ffff", "#010203", 0.4]} />
-      <directionalLight position={[-4, 6, 5]} color="#c6e6ff" intensity={2.6} />
-      <pointLight ref={cyanLight} position={[2.6, 1.1, 2.5]} color="#08e8f4" intensity={lowQuality ? 5 : 6} distance={4.8} />
-      <pointLight position={[-2.4, -0.4, 1.5]} color="#d8ffff" intensity={2.4} distance={5.5} />
+      <directionalLight position={[-4, 6, 5]} color="#e1e9f2" intensity={3.4} />
+      <pointLight ref={cyanLight} position={[2.6, 1.1, 2.5]} color="#46c9df" intensity={lowQuality ? 2.5 : 3} distance={4.8} />
+      <pointLight position={[-2.4, -0.4, 1.5]} color="#d8e3ef" intensity={3.2} distance={5.5} />
       <spotLight position={[-0.5, 5.1, 3.6]} color="#fffaf0" intensity={20} angle={0.5} penumbra={0.86} distance={10} />
-      <directionalLight position={[1.5, 3, -3]} color="#8dd8ff" intensity={3.1} />
+      <directionalLight position={[1.5, 3, -3]} color="#b1d4e0" intensity={2.4} />
       <Dust lowQuality={lowQuality} />
 
       <mesh position={[0.72, -0.18, -3.9]}>
