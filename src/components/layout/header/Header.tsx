@@ -83,7 +83,7 @@ export function Navbar({ context = "home" }: NavbarProps) {
           className="inline-flex items-center gap-2 font-display text-xl font-medium tracking-[-0.035em] text-[#ecfeff]"
           aria-label="Pascal.dev home"
         >
-          <PascalMark compact />
+          <PascalMark compact className="border-0 bg-transparent" />
           <span>Pascal<span className="text-white/55">.dev</span></span>
         </Link>
 
