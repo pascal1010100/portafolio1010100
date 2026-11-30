@@ -20,7 +20,7 @@ export function ProjectsSection() {
         description="A selection of websites and applications, from the first idea to the delivered experience."
       />
 
-      <div className="grid gap-x-8 gap-y-12 lg:grid-cols-2 lg:gap-y-16">
+      <div className="grid gap-y-14 lg:grid-cols-12 lg:gap-x-10 lg:gap-y-24">
         {selectedProjects.map((project, index) => (
           <ProjectCard key={project.slug} project={project} index={index} />
         ))}
@@ -38,21 +38,22 @@ export function ProjectsSection() {
 
 function ProjectCard({ project, index }: { project: (typeof projects)[number]; index: number }) {
   return (
-    <article className={index === 0 ? "lg:col-span-2" : undefined}>
-      <Link href={`/projects/${project.slug}`} aria-label={`Read ${project.title} case study`} className="group block rounded-xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-8 focus-visible:outline-cyan-100">
-        <div className={`relative overflow-hidden rounded-lg bg-[#101a20] ${index === 0 ? "aspect-[4/3] sm:aspect-[16/9] lg:aspect-[2/1]" : "aspect-[4/3] sm:aspect-[16/10]"}`}>
+    <article className={index === 0 ? "lg:col-span-12" : index === 1 ? "lg:col-span-7" : "lg:col-span-5 lg:mt-24"}>
+      <Link href={`/projects/${project.slug}`} aria-label={`Read ${project.title} case study`} className="group block rounded-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-8 focus-visible:outline-cyan-100">
+        <div className={`relative isolate overflow-hidden rounded-lg border border-white/10 bg-[#101a20] shadow-[0_24px_70px_-35px_rgba(0,0,0,0.85)] ${index === 0 ? "aspect-[4/3] sm:aspect-[16/9] lg:aspect-[16/9]" : "aspect-[4/3] sm:aspect-[16/10]"}`}>
           <Image
             src={project.image}
             alt={project.imageAlt}
             fill
-            sizes={index === 0 ? "(min-width: 1280px) 1280px, 100vw" : "(min-width: 1024px) 50vw, 100vw"}
-            className="object-cover motion-safe:transition-transform motion-safe:duration-700 motion-safe:group-hover:scale-[1.025]"
+            sizes={index === 0 ? "(min-width: 1280px) 1280px, 100vw" : index === 1 ? "(min-width: 1024px) 58vw, 100vw" : "(min-width: 1024px) 42vw, 100vw"}
+            className="object-contain motion-safe:transition-transform motion-safe:duration-700 motion-safe:group-hover:scale-[1.015]"
           />
+          <div className="pointer-events-none absolute inset-0 rounded-lg ring-1 ring-inset ring-white/10" aria-hidden="true" />
         </div>
-        <div className="flex items-start justify-between gap-4 border-b border-white/10 py-5 sm:py-7">
+        <div className="flex items-start justify-between gap-4 py-5 sm:py-7">
           <div className="min-w-0">
             <p className="text-xs uppercase tracking-[0.14em] text-cyan-100/75">{project.category}</p>
-            <h3 className="mt-2 text-2xl font-medium tracking-[-0.035em] text-white sm:text-3xl">{project.title}</h3>
+            <h3 className="mt-2 text-3xl font-medium tracking-[-0.045em] text-white sm:text-4xl">{project.title}</h3>
             <p className="mt-2 max-w-2xl text-sm leading-6 text-white/70">{project.description}</p>
             <p className="mt-3 text-xs leading-5 text-white/65">{project.status}</p>
           </div>
