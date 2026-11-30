@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react"
 import Link from "next/link"
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion"
-import { Menu, X } from "lucide-react"
+import { ArrowUpRight, X } from "lucide-react"
 import { PascalMark } from "@/components/brand/PascalMark"
 import { cn } from "@/lib/utils"
 
@@ -72,16 +72,15 @@ export function Navbar({ context = "home" }: NavbarProps) {
   return (
     <header className={cn(
       "fixed inset-x-0 top-0 z-50 transition duration-300",
-      scrolled ? "border-b border-white/10 bg-black/80 shadow-2xl shadow-black/20 backdrop-blur-2xl" : "bg-transparent",
+      scrolled || isMobileMenuOpen ? "border-b border-white/10 bg-[#030506]/95 backdrop-blur-xl" : "bg-[#030506]/80 backdrop-blur-md",
     )}>
       <div className={cn(
-        "mx-auto mt-3 flex h-[66px] max-w-[1360px] items-center justify-between px-5 transition sm:px-6 lg:px-8",
-        !scrolled && "rounded-[18px] border border-white/10 bg-[#030506]/55 shadow-[0_10px_24px_-12px_rgba(0,0,0,0.3)] backdrop-blur-xl",
+        "mx-auto flex h-16 max-w-[1360px] items-center justify-between px-5 sm:px-8 lg:h-20",
       )}>
         <Link
           href={context === "home" ? "#home" : "/"}
           onClick={context === "home" ? () => handleHomeAnchor("#home") : undefined}
-          className="inline-flex items-center gap-3 font-display text-2xl font-medium tracking-[-0.035em] text-[#ecfeff]"
+          className="inline-flex items-center gap-2 font-display text-xl font-medium tracking-[-0.035em] text-[#ecfeff]"
           aria-label="Pascal.dev home"
         >
           <PascalMark compact />
@@ -111,7 +110,7 @@ export function Navbar({ context = "home" }: NavbarProps) {
             href={cta.href}
             aria-current={context === "home" && activeSection === "contact" ? "location" : undefined}
             onClick={context === "home" ? () => handleHomeAnchor("#contact") : undefined}
-            className="ml-3 inline-flex min-h-11 items-center rounded-xl border border-[#203038] bg-[#101a20] px-5 py-2.5 text-sm font-medium text-[#ecfeff] transition hover:border-[#89cdff]/45 hover:bg-[#132129]"
+            className="ml-3 inline-flex min-h-11 items-center rounded-full border border-white/20 bg-transparent px-5 py-2.5 text-sm font-medium text-[#ecfeff] transition hover:border-[#89cdff]/45 hover:bg-[#132129]"
           >
             {cta.long}
           </a>
@@ -129,13 +128,14 @@ export function Navbar({ context = "home" }: NavbarProps) {
           <button
             ref={menuButtonRef}
             type="button"
-            className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-white/15 bg-white/[0.04] text-white"
+            className="inline-flex min-h-11 items-center gap-3 px-2 text-xs font-medium uppercase tracking-[0.14em] text-white"
             onClick={() => setIsMobileMenuOpen((open) => !open)}
             aria-label={isMobileMenuOpen ? "Close menu" : "Open menu"}
             aria-expanded={isMobileMenuOpen}
             aria-controls="mobile-navigation"
           >
-            {isMobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+            {isMobileMenuOpen ? "Close" : "Menu"}
+            {isMobileMenuOpen ? <X className="h-5 w-5" /> : <span className="flex w-6 flex-col items-end gap-1.5" aria-hidden="true"><span className="h-px w-6 bg-white" /><span className="h-px w-4 bg-cyan-100" /></span>}
           </button>
         </div>
       </div>
@@ -148,7 +148,7 @@ export function Navbar({ context = "home" }: NavbarProps) {
             animate={{ opacity: 1, y: 0 }}
             exit={shouldReduceMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: -8 }}
             transition={{ duration: shouldReduceMotion ? 0 : 0.24, ease: [0.16, 1, 0.3, 1] }}
-            className="border-y border-white/10 bg-black/95 px-4 py-5 backdrop-blur-2xl lg:hidden"
+            className="max-h-[calc(100dvh-4rem)] overflow-y-auto border-t border-white/10 bg-[#030506] px-6 pb-8 pt-5 lg:hidden"
             aria-label="Mobile navigation"
           >
             <div className="mx-auto flex max-w-7xl flex-col gap-1">
@@ -162,16 +162,16 @@ export function Navbar({ context = "home" }: NavbarProps) {
                     onClick={context === "home" ? () => handleHomeAnchor(item.homeHref) : closeMobileMenu}
                     aria-current={isActive ? (context === "home" ? "location" : "page") : undefined}
                     className={cn(
-                      "rounded-xl px-4 py-3 text-base font-medium transition hover:bg-white/[0.06] hover:text-white",
-                      isActive ? "bg-white/[0.06] text-white underline decoration-[#89cdff] underline-offset-8" : "text-white/75",
+                      "border-b border-white/10 py-5 font-display text-3xl font-medium tracking-tight transition-colors hover:text-white",
+                      isActive ? "text-white" : "text-white/75",
                     )}
                   >
                     {item.name}
                   </Link>
                 )
               })}
-              <a href={cta.href} aria-current={context === "home" && activeSection === "contact" ? "location" : undefined} onClick={context === "home" ? () => handleHomeAnchor("#contact") : closeMobileMenu} className="mt-2 rounded-xl bg-[#ecfeff] px-4 py-3 text-center font-semibold text-[#030506]">
-                {cta.long}
+              <a href={cta.href} aria-current={context === "home" && activeSection === "contact" ? "location" : undefined} onClick={context === "home" ? () => handleHomeAnchor("#contact") : closeMobileMenu} className="mt-6 inline-flex min-h-12 items-center justify-between rounded-full bg-[#ecfeff] px-6 py-3 font-medium text-[#030506]">
+                {cta.long}<ArrowUpRight className="h-5 w-5" aria-hidden="true" />
               </a>
             </div>
           </motion.nav>
