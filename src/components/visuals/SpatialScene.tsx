@@ -6,6 +6,9 @@ import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeom
 import {
   AdditiveBlending,
   BufferGeometry,
+  DataTexture,
+  RepeatWrapping,
+  RGBAFormat,
   Float32BufferAttribute,
   Group,
   MathUtils,
@@ -135,10 +138,30 @@ function Beam({
 
 function Monolith() {
   const geometry = useMemo(() => new RoundedBoxGeometry(2.29, 2.29, 2.29, 4, 0.045), [])
+  const texture = useMemo(() => {
+    const size = 128
+    const pixels = new Uint8Array(size * size * 4)
+    for (let y = 0; y < size; y++) {
+      for (let x = 0; x < size; x++) {
+        const noise = Math.sin(x * 127.1 + y * 311.7) * 43758.5453
+        const grain = noise - Math.floor(noise)
+        const value = Math.round(135 + grain * 75 + Math.sin(x * 0.17 + y * 0.08) * 18)
+        const i = (y * size + x) * 4
+        pixels[i] = pixels[i + 1] = pixels[i + 2] = value
+        pixels[i + 3] = 255
+      }
+    }
+    const map = new DataTexture(pixels, size, size, RGBAFormat)
+    map.wrapS = map.wrapT = RepeatWrapping
+    map.repeat.set(3, 3)
+    map.needsUpdate = true
+    return map
+  }, [])
+  useEffect(() => () => texture.dispose(), [texture])
   return (
     <group>
       <mesh geometry={geometry}>
-        <meshPhysicalMaterial color="#18252c" metalness={0.48} roughness={0.38} clearcoat={0.55} clearcoatRoughness={0.32} />
+        <meshPhysicalMaterial color="#263740" metalness={0.32} roughness={0.48} roughnessMap={texture} bumpMap={texture} bumpScale={0.018} clearcoat={0.38} clearcoatRoughness={0.4} />
       </mesh>
       {WHITE_EDGES.map(([from, to], index) => (
         <Beam key={index} from={from} to={to} color="#66838e" radius={0.009} />
@@ -254,14 +277,19 @@ function BrandScene({
     <>
       <CameraRig composition={composition} />
       <fog attach="fog" args={["#020405", 5.8, 12]} />
-      <ambientLight intensity={0.28} />
+      <ambientLight intensity={0.16} />
       <hemisphereLight args={["#e7ffff", "#010203", 0.4]} />
-      <directionalLight position={[-4, 6, 5]} color="#fffdf5" intensity={2.2} />
+      <directionalLight position={[-4, 6, 5]} color="#c6e6ff" intensity={2.6} />
       <pointLight ref={cyanLight} position={[2.6, 1.1, 2.5]} color="#08e8f4" intensity={lowQuality ? 5 : 6} distance={4.8} />
       <pointLight position={[-2.4, -0.4, 1.5]} color="#d8ffff" intensity={2.4} distance={5.5} />
       <spotLight position={[-0.5, 5.1, 3.6]} color="#fffaf0" intensity={20} angle={0.5} penumbra={0.86} distance={10} />
-      <directionalLight position={[1.5, 3, -3]} color="#a4e9ef" intensity={2.1} />
+      <directionalLight position={[1.5, 3, -3]} color="#8dd8ff" intensity={3.1} />
       <Dust lowQuality={lowQuality} />
+      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -1.75, 0]}>
+        <planeGeometry args={[32, 32]} />
+        <meshPhysicalMaterial color="#08151c" roughness={0.38} metalness={0.25} clearcoat={0.5} />
+      </mesh>
+      <pointLight position={[0.8, -1.1, 0.5]} color="#16b9df" intensity={2.8} distance={5} />
       <mesh position={[0.72, -0.18, -3.9]}>
         <planeGeometry args={[4.8, 3.4]} />
         <meshBasicMaterial color="#0a777e" transparent opacity={0.025} blending={AdditiveBlending} depthWrite={false} />
