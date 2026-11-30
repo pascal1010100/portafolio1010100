@@ -72,10 +72,10 @@ export function Navbar({ context = "home" }: NavbarProps) {
   return (
     <header className={cn(
       "fixed inset-x-0 top-0 z-50 transition duration-300",
-      scrolled || isMobileMenuOpen ? "border-b border-white/10 bg-[#080b0e]/95 backdrop-blur-xl" : "bg-[#080b0e]/80 backdrop-blur-md",
+      scrolled || isMobileMenuOpen ? "border-b border-white/10 bg-[#080b0e]/95 backdrop-blur-xl" : "bg-gradient-to-b from-[#05090d]/90 to-transparent",
     )}>
       <div className={cn(
-        "mx-auto flex h-16 max-w-[1360px] items-center justify-between px-5 sm:px-8 lg:h-20",
+        "mx-auto flex h-16 max-w-[1440px] items-center justify-between px-5 sm:px-8 lg:h-20 lg:px-12",
       )}>
         <Link
           href={context === "home" ? "#home" : "/"}
@@ -87,7 +87,7 @@ export function Navbar({ context = "home" }: NavbarProps) {
           <span>Pascal<span className="text-white/55">.dev</span></span>
         </Link>
 
-        <nav className="hidden items-center gap-1 lg:flex" aria-label="Primary navigation">
+        <nav className="hidden items-center gap-4 lg:flex" aria-label="Primary navigation">
           {navItems.map((item) => {
             const href = context === "home" ? item.homeHref : item.siteHref
             const isActive = context === "home" ? activeSection === item.id : context === "work" && item.id === "projects"
@@ -110,9 +110,9 @@ export function Navbar({ context = "home" }: NavbarProps) {
             href={cta.href}
             aria-current={context === "home" && activeSection === "contact" ? "location" : undefined}
             onClick={context === "home" ? () => handleHomeAnchor("#contact") : undefined}
-            className="ml-3 inline-flex min-h-11 items-center rounded-full border border-white/20 bg-transparent px-5 py-2.5 text-sm font-medium text-[#ecfeff] transition hover:border-[#89cdff]/45 hover:bg-[#132129]"
+            className="ml-5 inline-flex min-h-11 items-center gap-3 border-b border-white/35 px-1 py-2.5 text-sm font-medium text-[#ecfeff] transition hover:border-cyan-100 hover:text-cyan-100"
           >
-            {cta.long}
+            {cta.long}<ArrowUpRight className="h-4 w-4" aria-hidden="true" />
           </a>
         </nav>
 
