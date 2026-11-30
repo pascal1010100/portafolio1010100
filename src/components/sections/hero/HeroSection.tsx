@@ -5,8 +5,8 @@ import { profile } from "@/data/profile"
 
 export function HeroSection() {
   return (
-    <section id="home" className="relative isolate overflow-hidden bg-[var(--observatory-graphite)] px-3 pb-4 pt-24 sm:px-5 sm:pb-6 sm:pt-28 lg:px-8">
-      <div className="hero-premium relative mx-auto min-h-[calc(100svh-7.5rem)] max-w-[1440px] overflow-hidden rounded-[1.5rem] border border-[#203038]/70 bg-[#030506] shadow-[0_26px_64px_-18px_rgba(0,0,0,0.68)] sm:min-h-[720px] lg:grid lg:grid-cols-[1.08fr_1fr] lg:items-center">
+    <section id="home" className="relative isolate overflow-hidden bg-[var(--observatory-graphite)] pt-24 sm:pt-28">
+      <div className="hero-premium relative mx-auto min-h-[calc(100svh-7rem)] max-w-[1600px] overflow-hidden bg-[#030506] sm:min-h-[680px] lg:grid lg:grid-cols-[1.08fr_1fr] lg:items-center">
         <div className="absolute inset-0 bg-[url('/images/pascal-hero-environment-v2.png')] bg-cover bg-[62%_center] sm:bg-center" aria-hidden="true" />
         <div className="absolute inset-0 bg-[linear-gradient(90deg,#030506_0%,rgba(3,5,6,0.97)_36%,rgba(3,5,6,0.69)_58%,rgba(3,5,6,0.12)_82%,rgba(3,5,6,0)_100%)] max-lg:bg-[linear-gradient(180deg,rgba(3,5,6,0.92)_0%,rgba(3,5,6,0.84)_54%,rgba(3,5,6,0.22)_100%)]" aria-hidden="true" />
         <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(3,5,6,0.76)_0%,rgba(3,5,6,0.04)_28%,rgba(3,5,6,0.04)_72%,rgba(3,5,6,0.76)_100%)]" aria-hidden="true" />
@@ -46,6 +46,7 @@ export function HeroSection() {
 
         <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_76%_48%,rgba(92,181,210,0.08),transparent_48%)]" aria-hidden="true" />
         <SpatialSceneIsland />
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-24 bg-gradient-to-t from-[#030506] to-transparent" aria-hidden="true" />
       </div>
     </section>
   )
