@@ -162,17 +162,29 @@ export default function ContinuumHero(){
  {!error&&<button type="button" className="min-h-11 px-2 text-[#c5dce4] focus-visible:outline focus-visible:outline-2" onClick={()=>setMotion(motion===0?22:0)}>{motion===0?"Play motion":"Pause motion"}</button>}
  </footer>
  </div>
- <section id="selected-work" aria-labelledby="work-title" className="mx-auto w-[88%] max-w-[1440px] scroll-mt-8 pb-24 pt-20 sm:pt-28">
- <div className="mb-10 flex flex-wrap items-end justify-between gap-6 border-b border-white/15 pb-8 sm:mb-16">
- <div><p className="mb-5 text-[10px] tracking-[.24em] text-[#8ecedc]">02 — SELECTED WORK</p><h2 id="work-title" className="text-[clamp(2.5rem,5vw,5rem)] font-medium leading-none tracking-[-.055em]">Work with purpose.</h2></div>
- <p className="max-w-[30ch] text-sm leading-relaxed text-[#b1c1ca]">Digital experiences built around real businesses and real needs.</p>
+ <section id="selected-work" aria-labelledby="work-title" className="mx-auto w-[88%] max-w-[1440px] scroll-mt-8 pb-24 pt-20 sm:pb-32 sm:pt-32">
+ <div className="mb-12 grid items-end gap-6 sm:mb-16 lg:grid-cols-[1.6fr_1fr]">
+ <div><p className="mb-6 text-[10px] tracking-[.24em] text-[#8ecedc]">02 — SELECTED WORK</p><h2 id="work-title" className="max-w-[12ch] text-[clamp(2.8rem,6.5vw,6.5rem)] font-medium leading-[.98] tracking-[-.06em]">From thought to form<span className="text-[#8ecedc]">.</span></h2></div>
+ <p className="max-w-[34ch] text-sm leading-relaxed text-[#b1c1ca] lg:justify-self-end">Digital experiences built around real businesses and real needs.</p>
  </div>
- <div className="grid gap-x-10 gap-y-16 md:grid-cols-2 lg:gap-y-24">
- {selection.map((item,index)=>{const project=projects.find(p=>p.slug===item.slug);if(!project)return null;return <article key={item.slug} className={index===0?"md:col-span-2":""}>
- <Link href={`/projects/${project.slug}`} className="group block focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4">
- <div className="overflow-hidden rounded-sm border border-white/10 bg-[#0b151e] transition-colors duration-300 group-hover:border-[#8ecedc]/40"><Image src={item.image} alt={project.imageAlt} sizes={index===0?"88vw":"(min-width: 768px) 44vw, 88vw"} className="block h-auto w-full"/></div>
- <div className="mt-6 flex items-start justify-between gap-4 border-b border-white/10 pb-7"><div><p className="mb-2 text-[10px] tracking-[.15em] text-[#8ecedc]">{String(index+1).padStart(2,"0")} / {project.category}</p><h3 className="text-2xl font-medium tracking-[-.035em] sm:text-3xl lg:text-4xl">{project.title}</h3><p className="mt-3 max-w-[60ch] text-sm leading-relaxed text-[#b1c1ca]">{project.description}</p></div><span aria-hidden="true" className="text-xl text-[#8ecedc] motion-safe:transition-transform motion-safe:group-hover:translate-x-1 motion-safe:group-hover:-translate-y-1">↗</span></div>
+ <div aria-hidden="true" className="mb-14 h-px bg-gradient-to-r from-transparent via-[#8ecedc]/60 to-transparent sm:mb-24"/>
+ <div className="grid gap-y-16 sm:gap-y-24 lg:gap-y-32">
+ {selection.map((item,index)=>{const project=projects.find(p=>p.slug===item.slug);if(!project)return null;return <article key={item.slug}>
+ <Link href={`/projects/${project.slug}`} className="group grid min-w-0 items-end gap-6 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-8 lg:grid-cols-12 lg:gap-10">
+ <div className={`min-w-0 lg:col-span-8 ${index%2===0?"lg:col-start-5 lg:row-start-1":"lg:col-start-1 lg:row-start-1"}`}>
+ <div className="overflow-hidden rounded-sm border border-white/10 bg-[#0b151e] transition-colors duration-300 group-hover:border-[#8ecedc]/40"><Image src={item.image} alt={project.imageAlt} sizes="(min-width: 1024px) 59vw, 88vw" className="block h-auto w-full"/></div>
+ </div>
+ <div className={`min-w-0 border-b border-white/15 pb-6 lg:col-span-4 lg:pb-8 ${index%2===0?"lg:col-start-1 lg:row-start-1":"lg:col-start-9 lg:row-start-1"}`}>
+ <p className="mb-4 text-[10px] tracking-[.18em] text-[#8ecedc]">{String(index+1).padStart(2,"0")} / {project.category}</p>
+ <h3 className="text-[clamp(1.8rem,3.5vw,3.5rem)] font-medium leading-[1.05] tracking-[-.045em]">{project.title}</h3>
+ <p className="mt-4 max-w-[38ch] text-sm leading-relaxed text-[#b1c1ca]">{project.description}</p>
+ <span className="mt-7 inline-flex items-center gap-4 text-xs tracking-[.12em] text-[#c5dce4]">CASE STUDY <span aria-hidden="true" className="text-lg text-[#8ecedc] motion-safe:transition-transform motion-safe:group-hover:translate-x-1 motion-safe:group-hover:-translate-y-1">↗</span></span>
+ </div>
  </Link></article>})}
+ </div>
+ <div className="mt-16 flex flex-wrap items-center justify-between gap-5 border-t border-white/15 pt-6 sm:mt-24">
+ <span className="text-[10px] tracking-[.18em] text-[#a0b5bf]">SELECTED PROJECTS / 003</span>
+ <Link href="/projects" className="inline-flex min-h-11 items-center gap-4 text-sm text-[#c5dce4] hover:text-white focus-visible:outline focus-visible:outline-2">Explore all work <span aria-hidden="true">↗</span></Link>
  </div>
  </section>
  <section id="contact" aria-labelledby="contact-title" className="mx-auto w-[88%] max-w-[1440px] scroll-mt-8 border-t border-white/15 py-24 sm:py-32">
