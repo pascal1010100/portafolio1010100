@@ -2,10 +2,12 @@ import { expect, test } from "@playwright/test"
 
 const route = "/lab/continuum-hero"
 
-test("connects Continuum, selected projects, and contact without leaving the preview", async ({ page }) => {
+test("connects Continuum, selected projects, and contact without leaving the preview", async ({ page }, testInfo) => {
+  await page.setViewportSize({ width: 1440, height: 900 })
   await page.goto(route)
 
   await expect(page.getByRole("heading", { level: 1 })).toContainText("Digital experiences with intention")
+  await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", /noindex/)
 
   const navigation = page.getByRole("navigation", { name: "Main navigation" })
   await expect(navigation.getByRole("link", { name: "Work" })).toHaveAttribute("href", "#selected-work")
@@ -21,9 +23,10 @@ test("connects Continuum, selected projects, and contact without leaving the pre
   await navigation.getByRole("link", { name: /Contact/ }).click()
   await expect(page).toHaveURL(/#contact$/)
   await expect(page.getByRole("heading", { name: /What shall we build/ })).toBeVisible()
+  await testInfo.attach("continuum-desktop", { body: await page.screenshot({ fullPage: true }), contentType: "image/png" })
 })
 
-test("preserves a readable layout without horizontal overflow on compact screens", async ({ page }) => {
+test("preserves a readable layout without horizontal overflow on compact screens", async ({ page }, testInfo) => {
   for (const viewport of [
     { width: 320, height: 568 },
     { width: 390, height: 844 },
@@ -41,6 +44,9 @@ test("preserves a readable layout without horizontal overflow on compact screens
     await expect(page.locator("#selected-work article")).toHaveCount(3)
     await expect(page.locator("#contact")).toBeAttached()
   }
+  await page.setViewportSize({ width: 390, height: 844 })
+  await page.goto(route)
+  await testInfo.attach("continuum-mobile", { body: await page.screenshot({ fullPage: true }), contentType: "image/png" })
 })
 
 test("keeps content and actions accessible when WebGL is unavailable", async ({ page }) => {
