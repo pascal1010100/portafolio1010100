@@ -1,4 +1,5 @@
 "use client";
+import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 
 const fragment = `precision highp float;
@@ -136,14 +137,14 @@ export default function ContinuumHero(){
  <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 bg-[linear-gradient(90deg,rgba(3,6,9,.97),rgba(3,6,9,.76)_32%,rgba(3,6,9,.08)_100%)]"/>
  <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-t from-[#030609] via-transparent to-transparent"/>
  <header className="mx-auto flex w-[88%] max-w-[1440px] items-center justify-between gap-4 border-b border-white/10 py-7">
- <a href="/" className="text-lg font-semibold tracking-[.12em]">pascal<span className="text-[#8ecedc]">.</span>dev</a>
+ <Link href="/" className="text-lg font-semibold tracking-[.12em]">pascal<span className="text-[#8ecedc]">.</span>dev</Link>
  <span className="text-right text-[9px] tracking-[.18em] text-[#bacbd4] sm:text-xs">DESIGN &amp; ENGINEERING</span>
  </header>
  <section className="mx-auto flex w-[88%] max-w-[1440px] flex-1 flex-col items-start justify-center py-20 sm:py-28">
  <p className="mb-6 text-[10px] tracking-[.24em] text-[#8ecedc]">INDEPENDENT DIGITAL STUDIO</p>
  <h1 className="max-w-[13ch] text-[clamp(2.75rem,6.5vw,6.5rem)] font-medium leading-[1.04] tracking-[-.055em]">Digital experiences with intention<span className="text-[#8ecedc]">.</span></h1>
  <p className="mb-8 mt-6 max-w-[36ch] text-sm leading-relaxed text-[#b1c1ca] sm:text-base">Thoughtful design. Precise engineering. Digital products built to make a difference.</p>
- <a href="/#projects" className="inline-flex min-h-12 items-center gap-5 rounded-sm border border-white/40 px-6 py-3 text-sm transition-colors hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4">Explore selected work <span aria-hidden="true">↗</span></a>
+ <Link href="/#projects" className="inline-flex min-h-12 items-center gap-5 rounded-sm border border-white/40 px-6 py-3 text-sm transition-colors hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4">Explore selected work <span aria-hidden="true">↗</span></Link>
  </section>
  <footer className="mx-auto flex w-[88%] max-w-[1440px] flex-wrap items-center justify-between gap-4 border-t border-white/15 py-5 text-[9px] tracking-[.15em] text-[#a0b5bf]">
  <span>01 — INTRODUCTION</span><span>GUATEMALA / WORLDWIDE</span>
