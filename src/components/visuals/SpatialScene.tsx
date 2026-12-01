@@ -48,10 +48,23 @@ function Organism({ active, lowQuality, reduceMotion }: { active: boolean; lowQu
         float x = r*cos(u)*(.88+.24*sin(a))+.18*sin(a+u*2.0+phase);
         float y = r*sin(u)*(.74+.16*cos(a))+.12*cos(a+u*3.0);
         float z = .20*sin(a+2.0*u+phase*.45)+.12*cos(3.0*u-a);
+        // Each closed filament begins as a square slice of a rotating cube.
+        float squareRadius = .68/max(abs(cos(u)),abs(sin(u)));
+        vec3 cube = vec3(squareRadius*cos(u),squareRadius*sin(u),mix(-.68,.68,strand/47.0));
+        float yaw = .55 + .15*sin(phase*.5);
+        float pitch = .38;
+        cube = vec3(cube.x*cos(yaw)+cube.z*sin(yaw),cube.y,-cube.x*sin(yaw)+cube.z*cos(yaw));
+        cube = vec3(cube.x,cube.y*cos(pitch)-cube.z*sin(pitch),cube.y*sin(pitch)+cube.z*cos(pitch));
+        // Hold both endpoints and ease through the transformation.
+        float morph = smoothstep(.18,.82,.5+.5*cos(phase));
+        vec3 form = mix(cube,vec3(x,y,z),morph);
+        x = form.x;
+        y = form.y;
+        z = form.z;
         float perspective = 1.0/(1.0-z*.16);
         float scale = .62*perspective;
         gl_Position = vec4(x*scale/max(aspect,1.0), -y*scale*min(aspect,1.0), z*.25, 1.0);
-        vDepth = smoothstep(-.32,.32,z);
+        vDepth = smoothstep(-.75,.75,z);
         vLight = .5+.5*cos(u-1.1);
         vStrand = strand;
       }
