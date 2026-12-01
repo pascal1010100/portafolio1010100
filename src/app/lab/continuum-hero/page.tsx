@@ -200,8 +200,20 @@ export default function ContinuumHero(){
  </div>
  </div>
  </section>
+ <section id="philosophy" aria-labelledby="philosophy-title" className="relative isolate overflow-hidden border-t border-white/10 py-28 sm:py-40">
+ <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_80%_100%,#172631_0%,transparent_60%)] opacity-60"/>
+ <div className="mx-auto w-[88%] max-w-[1440px]">
+ <p className="mb-12 text-[10px] tracking-[.24em] text-[#8ecedc]">04 — PHILOSOPHY</p>
+ <h2 id="philosophy-title" className="max-w-[19ch] text-[clamp(2.6rem,6vw,6rem)] font-medium leading-[1.06] tracking-[-.055em]">Every detail should have a reason<span className="text-[#8ecedc]">.</span></h2>
+ <div aria-hidden="true" className="my-10 h-px max-w-xl bg-gradient-to-r from-[#8ecedc]/60 via-[#8f87b3]/30 to-transparent sm:my-14"/>
+ <div className="grid gap-6 lg:grid-cols-2">
+ <p className="max-w-[40ch] text-base leading-relaxed text-[#b1c1ca] sm:text-lg">Good design begins with understanding what matters. Technology gives that understanding a tangible form.</p>
+ <p className="max-w-[44ch] text-sm leading-relaxed text-[#b1c1ca] lg:justify-self-end">As an independent practice, Pascal.dev brings design and development together, with direct communication and attention to the details that make a product useful, coherent and lasting.</p>
+ </div>
+ </div>
+ </section>
  <section id="contact" aria-labelledby="contact-title" className="mx-auto w-[88%] max-w-[1440px] scroll-mt-8 border-t border-white/15 py-24 sm:py-32">
- <p className="mb-8 text-[10px] tracking-[.24em] text-[#8ecedc]">04 — START A CONVERSATION</p>
+ <p className="mb-8 text-[10px] tracking-[.24em] text-[#8ecedc]">05 — START A CONVERSATION</p>
  <div className="grid items-end gap-10 lg:grid-cols-[1.4fr_1fr]">
  <h2 id="contact-title" className="max-w-[14ch] text-[clamp(2.8rem,6vw,6rem)] font-medium leading-[1.05] tracking-[-.055em]">What shall we build<span className="text-[#8ecedc]">?</span></h2>
  <div><p className="mb-7 max-w-[38ch] text-base leading-relaxed text-[#b1c1ca]">Tell me what you need to launch, improve, or simplify. Let&apos;s discuss the goal and the right next step.</p>
