@@ -122,6 +122,24 @@ export default function ContinuumRenderer(){
  let t=0,last=0,lastDraw=0;
  let previousDepth=-1,previousColor=-1;
  const frameInterval=1000/30;
+ const resolutions=[[960,600],[768,480],[640,400],[480,300]] as const;
+ let quality=0,windowStart=0,drawCount=0;
+ function resetSample(){windowStart=0;drawCount=0;}
+ function adapt(now:number){
+ if(!windowStart){windowStart=now;drawCount=0;return;}
+ drawCount++;
+ const elapsed=now-windowStart;
+ if(elapsed<3000)return;
+ const fps=drawCount*1000/elapsed;
+ resetSample();
+ if(fps>=24||quality>=resolutions.length-1)return;
+ quality++;
+ const [width,height]=resolutions[quality];
+ c!.width=width;c!.height=height;
+ gl!.viewport(0,0,width,height);
+ gl!.uniform2f(u.res,width,height);
+ }
+
  if(window.matchMedia("(prefers-reduced-motion: reduce)").matches){params.current.motion=0;setMotion(0);}
  function frame(now:number){
  raf=0;
@@ -132,6 +150,7 @@ export default function ContinuumRenderer(){
  t+=dt*v.motion/100*2;
  const changed=v.depth!==previousDepth||v.color!==previousColor;
  if(!lastDraw||changed||(v.motion>0&&now-lastDraw>=frameInterval-1)){
+ if(v.motion>0)adapt(now);
  lastDraw=now;
  previousDepth=v.depth;previousColor=v.color;
  gl!.uniform1f(u.t,t);gl!.uniform1f(u.amp,v.depth/100);gl!.uniform1f(u.iri,v.color/100);
@@ -143,7 +162,7 @@ export default function ContinuumRenderer(){
  sync=()=>{
  if(disposed)return;
  if(!visible||document.hidden||(!params.current.motion&&lastDraw)){
- cancelAnimationFrame(raf);raf=0;last=0;
+ cancelAnimationFrame(raf);raf=0;last=0;resetSample();
  return;
  }
  if(!raf){last=0;raf=requestAnimationFrame(frame);}
