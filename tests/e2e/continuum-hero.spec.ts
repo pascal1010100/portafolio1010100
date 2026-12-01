@@ -1,0 +1,64 @@
+import { expect, test } from "@playwright/test"
+
+const route = "/lab/continuum-hero"
+
+test("connects Continuum, selected projects, and contact without leaving the preview", async ({ page }) => {
+  await page.goto(route)
+
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("Digital experiences with intention")
+
+  const navigation = page.getByRole("navigation", { name: "Main navigation" })
+  await expect(navigation.getByRole("link", { name: "Work" })).toHaveAttribute("href", "#selected-work")
+  await expect(navigation.getByRole("link", { name: /Contact/ })).toHaveAttribute("href", "#contact")
+  await expect(page.getByRole("link", { name: "pascal.dev" })).toHaveAttribute("href", "#top")
+
+  const work = page.locator("#selected-work")
+  await expect(work.locator("article")).toHaveCount(3)
+  await expect(work.locator("h3")).toHaveText(["Mandalas Hostal", "Nativa Market", "Open Narrative"])
+  await expect(page.getByRole("link", { name: /Explore selected work/ })).toHaveAttribute("href", "#selected-work")
+  await expect(page.locator("#contact a[href='https://wa.me/50242900009']")).toBeVisible()
+
+  await navigation.getByRole("link", { name: /Contact/ }).click()
+  await expect(page).toHaveURL(/#contact$/)
+  await expect(page.getByRole("heading", { name: /What shall we build/ })).toBeVisible()
+})
+
+test("preserves a readable layout without horizontal overflow on compact screens", async ({ page }) => {
+  for (const viewport of [
+    { width: 320, height: 568 },
+    { width: 390, height: 844 },
+    { width: 768, height: 1024 },
+  ]) {
+    await page.setViewportSize(viewport)
+    await page.goto(route)
+
+    const dimensions = await page.evaluate(() => ({
+      clientWidth: document.documentElement.clientWidth,
+      scrollWidth: document.documentElement.scrollWidth,
+    }))
+    expect(dimensions.scrollWidth).toBeLessThanOrEqual(dimensions.clientWidth + 1)
+    await expect(page.getByRole("heading", { level: 1 })).toBeVisible()
+    await expect(page.locator("#selected-work article")).toHaveCount(3)
+    await expect(page.locator("#contact")).toBeAttached()
+  }
+})
+
+test("keeps content and actions accessible when WebGL is unavailable", async ({ page }) => {
+  await page.addInitScript(() => {
+    const original = HTMLCanvasElement.prototype.getContext
+    HTMLCanvasElement.prototype.getContext = function getContext(
+      this: HTMLCanvasElement,
+      contextId: string,
+      ...args: unknown[]
+    ) {
+      if (contextId === "webgl" || contextId === "webgl2") return null
+      return original.call(this, contextId, ...args)
+    } as typeof HTMLCanvasElement.prototype.getContext
+  })
+
+  await page.goto(route)
+  await expect(page.getByRole("heading", { level: 1 })).toBeVisible()
+  await expect(page.getByRole("link", { name: /Explore selected work/ })).toBeVisible()
+  await expect(page.locator("canvas")).toHaveCSS("visibility", "hidden")
+  await expect(page.locator("body")).not.toContainText("Application error")
+})
