@@ -1,5 +1,11 @@
 "use client";
 import Link from "next/link";
+import Image from "next/image";
+import { projects } from "@/data/projects";
+import mandalas from "../../../../public/images/mandalas.png";
+import nativa from "../../../../public/images/nativa-market.png";
+import narrative from "../../../../public/images/opennarrative.png";
+const selection = [{slug:"mandalas-hostal",image:mandalas},{slug:"nativa-market",image:nativa},{slug:"open-narrative",image:narrative}];
 import { useEffect, useRef, useState } from "react";
 
 const fragment = `precision highp float;
@@ -132,7 +138,8 @@ export default function ContinuumHero(){
  return cleanup;
  },[]);
  return (
- <main className="relative isolate flex min-h-[100svh] flex-col overflow-hidden bg-[#030609] text-[#edf4f7]">
+ <main className="bg-[#030609] text-[#edf4f7]">
+ <div className="relative isolate flex min-h-[100svh] flex-col overflow-hidden bg-[#030609] text-[#edf4f7]">
  <canvas ref={canvas} width={960} height={600} aria-hidden="true" className="pointer-events-none absolute inset-0 -z-20 h-full w-full object-cover object-[65%_center] sm:object-center" style={{visibility:error?"hidden":"visible"}}/>
  <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 bg-[linear-gradient(90deg,rgba(3,6,9,.97),rgba(3,6,9,.76)_32%,rgba(3,6,9,.08)_100%)]"/>
  <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-t from-[#030609] via-transparent to-transparent"/>
@@ -144,12 +151,26 @@ export default function ContinuumHero(){
  <p className="mb-6 text-[10px] tracking-[.24em] text-[#8ecedc]">INDEPENDENT DIGITAL STUDIO</p>
  <h1 className="max-w-[13ch] text-[clamp(2.75rem,6.5vw,6.5rem)] font-medium leading-[1.04] tracking-[-.055em]">Digital experiences with intention<span className="text-[#8ecedc]">.</span></h1>
  <p className="mb-8 mt-6 max-w-[36ch] text-sm leading-relaxed text-[#b1c1ca] sm:text-base">Thoughtful design. Precise engineering. Digital products built to make a difference.</p>
- <Link href="/#projects" className="inline-flex min-h-12 items-center gap-5 rounded-sm border border-white/40 px-6 py-3 text-sm transition-colors hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4">Explore selected work <span aria-hidden="true">↗</span></Link>
+ <Link href="#selected-work" className="inline-flex min-h-12 items-center gap-5 rounded-sm border border-white/40 px-6 py-3 text-sm transition-colors hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4">Explore selected work <span aria-hidden="true">↗</span></Link>
  </section>
  <footer className="mx-auto flex w-[88%] max-w-[1440px] flex-wrap items-center justify-between gap-4 border-t border-white/15 py-5 text-[9px] tracking-[.15em] text-[#a0b5bf]">
  <span>01 — INTRODUCTION</span><span>GUATEMALA / WORLDWIDE</span>
  {!error&&<button type="button" className="min-h-11 px-2 text-[#c5dce4] focus-visible:outline focus-visible:outline-2" onClick={()=>setMotion(motion===0?22:0)}>{motion===0?"Play motion":"Pause motion"}</button>}
  </footer>
+ </div>
+ <section id="selected-work" aria-labelledby="work-title" className="mx-auto w-[88%] max-w-[1440px] scroll-mt-8 pb-24 pt-20 sm:pt-28">
+ <div className="mb-12 flex flex-wrap items-end justify-between gap-6 border-b border-white/15 pb-8">
+ <div><p className="mb-5 text-[10px] tracking-[.24em] text-[#8ecedc]">02 — SELECTED WORK</p><h2 id="work-title" className="text-[clamp(2.5rem,5vw,5rem)] font-medium leading-none tracking-[-.055em]">Work with purpose.</h2></div>
+ <p className="max-w-[30ch] text-sm leading-relaxed text-[#b1c1ca]">Digital experiences built around real businesses and real needs.</p>
+ </div>
+ <div className="grid gap-x-8 gap-y-14 md:grid-cols-2">
+ {selection.map((item,index)=>{const project=projects.find(p=>p.slug===item.slug);if(!project)return null;return <article key={item.slug} className={index===0?"md:col-span-2":""}>
+ <Link href={`/projects/${project.slug}`} className="group block focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4">
+ <div className="overflow-hidden rounded-sm border border-white/10 bg-[#0b151e]"><Image src={item.image} alt={project.imageAlt} sizes={index===0?"88vw":"(min-width: 768px) 44vw, 88vw"} className="block h-auto w-full"/></div>
+ <div className="mt-5 flex items-start justify-between gap-4 border-b border-white/10 pb-5"><div><p className="mb-2 text-[10px] tracking-[.15em] text-[#8ecedc]">{String(index+1).padStart(2,"0")} / {project.category}</p><h3 className="text-2xl font-medium tracking-tight sm:text-3xl">{project.title}</h3><p className="mt-3 max-w-[60ch] text-sm leading-relaxed text-[#b1c1ca]">{project.description}</p></div><span aria-hidden="true" className="text-xl text-[#8ecedc] transition-transform group-hover:translate-x-1">↗</span></div>
+ </Link></article>})}
+ </div>
+ </section>
  </main>
  );
 }
