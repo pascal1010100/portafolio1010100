@@ -60,6 +60,7 @@ col=mix(vec3(.004,.009,.016),col,.24+.76*veil);
 col*=1.-.42*smoothstep(.25,1.05,length(p*vec2(.8,1.)));
 col=clamp((col*(2.51*col+.03))/(col*(2.43*col+.59)+.14),0.,1.);
 gl_FragColor=vec4(pow(col,vec3(.4545)),1.);
+}
 `;
 
 export default function ContinuumLab(){
