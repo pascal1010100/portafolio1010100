@@ -175,7 +175,7 @@ export default function ContinuumHero(){
  <p className="mb-8 text-[10px] tracking-[.24em] text-[#8ecedc]">03 — START A CONVERSATION</p>
  <div className="grid items-end gap-10 lg:grid-cols-[1.4fr_1fr]">
  <h2 id="contact-title" className="max-w-[14ch] text-[clamp(2.8rem,6vw,6rem)] font-medium leading-[1.05] tracking-[-.055em]">What shall we build<span className="text-[#8ecedc]">?</span></h2>
- <div><p className="mb-7 max-w-[38ch] text-base leading-relaxed text-[#b1c1ca]">Tell me what you need to launch, improve, or simplify. Let's discuss the goal and the right next step.</p>
+ <div><p className="mb-7 max-w-[38ch] text-base leading-relaxed text-[#b1c1ca]">Tell me what you need to launch, improve, or simplify. Let&apos;s discuss the goal and the right next step.</p>
  <a href="https://wa.me/50242900009" target="_blank" rel="noopener noreferrer" className="inline-flex min-h-12 items-center gap-8 border-b border-[#8ecedc] py-3 text-lg hover:text-[#8ecedc] focus-visible:outline focus-visible:outline-2">Start a conversation <span aria-hidden="true">↗</span></a>
  <p className="mt-4 text-xs text-[#a0b5bf]">Direct contact via WhatsApp.</p></div>
  </div>
