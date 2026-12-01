@@ -142,13 +142,13 @@ export default function ContinuumHero(){
  return cleanup;
  },[]);
  return (
- <main className="bg-[#030609] text-[#edf4f7]">
+ <main id="top" className="bg-[#030609] text-[#edf4f7]">
  <div className="relative isolate flex min-h-[100svh] flex-col overflow-hidden bg-[#030609] text-[#edf4f7]">
  <canvas ref={canvas} width={960} height={600} aria-hidden="true" className="pointer-events-none absolute inset-0 -z-20 h-full w-full object-cover object-[65%_center] sm:object-center" style={{visibility:error?"hidden":"visible"}}/>
  <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 bg-[linear-gradient(90deg,rgba(3,6,9,.97),rgba(3,6,9,.76)_32%,rgba(3,6,9,.08)_100%)]"/>
  <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-t from-[#030609] via-transparent to-transparent"/>
  <header className="mx-auto flex w-[88%] max-w-[1440px] items-center justify-between gap-4 border-b border-white/10 py-7">
- <Link href="/" className="text-lg font-semibold tracking-[.12em]">pascal<span className="text-[#8ecedc]">.</span>dev</Link>
+ <Link href="#top" className="text-lg font-semibold tracking-[.12em]">pascal<span className="text-[#8ecedc]">.</span>dev</Link>
  <nav aria-label="Main navigation" className="flex items-center gap-4 text-xs text-[#bacbd4] sm:gap-8 sm:text-sm"><Link href="#selected-work" className="py-3 transition-colors hover:text-white focus-visible:outline focus-visible:outline-2">Work</Link><Link href="#contact" className="inline-flex min-h-11 items-center gap-2 border-b border-[#8ecedc]/50 py-2 text-[#edf4f7] hover:border-[#8ecedc] focus-visible:outline focus-visible:outline-2">Contact <span aria-hidden="true">↗</span></Link></nav>
  </header>
  <section className="mx-auto flex w-[88%] max-w-[1440px] flex-1 flex-col items-start justify-center py-20 sm:py-28">
