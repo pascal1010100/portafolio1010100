@@ -187,8 +187,21 @@ export default function ContinuumHero(){
  <Link href="/projects" className="inline-flex min-h-11 items-center gap-4 text-sm text-[#c5dce4] hover:text-white focus-visible:outline focus-visible:outline-2">Explore all work <span aria-hidden="true">↗</span></Link>
  </div>
  </section>
+ <section id="expertise" aria-labelledby="expertise-title" className="mx-auto w-[88%] max-w-[1440px] scroll-mt-8 border-t border-white/15 py-24 sm:py-32">
+ <p className="mb-8 text-[10px] tracking-[.24em] text-[#8ecedc]">03 — EXPERTISE</p>
+ <div className="grid gap-12 lg:grid-cols-[1fr_1.25fr] lg:gap-20">
+ <div><h2 id="expertise-title" className="max-w-[12ch] text-[clamp(2.8rem,5.5vw,5.5rem)] font-medium leading-[1.02] tracking-[-.055em]">Design. Engineering. Systems<span className="text-[#8ecedc]">.</span></h2><p className="mt-6 max-w-[36ch] text-sm leading-relaxed text-[#b1c1ca]">From the first idea to the working product, design and technology serve the same purpose.</p></div>
+ <div className="border-t border-white/15">
+ {[
+ {title:"Digital experiences",description:"Commercial websites and interfaces that communicate clearly, reflect the business and make it easier to take the next step."},
+ {title:"Product engineering",description:"Focused web MVPs that turn an idea into a usable product, with a clear scope and a foundation for future development."},
+ {title:"Operational systems",description:"Web tools that support everyday business workflows, reduce unnecessary manual work and connect the right information."}
+ ].map((capability,index)=><article key={capability.title} className="grid grid-cols-[2rem_1fr] gap-4 border-b border-white/15 py-7 sm:gap-6 sm:py-9"><span className="pt-1 text-[10px] tracking-[.15em] text-[#8ecedc]">{String(index+1).padStart(2,"0")}</span><div><h3 className="text-2xl font-medium tracking-[-.035em] sm:text-3xl">{capability.title}</h3><p className="mt-3 max-w-[48ch] text-sm leading-relaxed text-[#b1c1ca]">{capability.description}</p></div></article>)}
+ </div>
+ </div>
+ </section>
  <section id="contact" aria-labelledby="contact-title" className="mx-auto w-[88%] max-w-[1440px] scroll-mt-8 border-t border-white/15 py-24 sm:py-32">
- <p className="mb-8 text-[10px] tracking-[.24em] text-[#8ecedc]">03 — START A CONVERSATION</p>
+ <p className="mb-8 text-[10px] tracking-[.24em] text-[#8ecedc]">04 — START A CONVERSATION</p>
  <div className="grid items-end gap-10 lg:grid-cols-[1.4fr_1fr]">
  <h2 id="contact-title" className="max-w-[14ch] text-[clamp(2.8rem,6vw,6rem)] font-medium leading-[1.05] tracking-[-.055em]">What shall we build<span className="text-[#8ecedc]">?</span></h2>
  <div><p className="mb-7 max-w-[38ch] text-base leading-relaxed text-[#b1c1ca]">Tell me what you need to launch, improve, or simplify. Let&apos;s discuss the goal and the right next step.</p>
