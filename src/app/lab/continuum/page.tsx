@@ -108,14 +108,23 @@ export default function ContinuumLab(){
  const p=gl.getAttribLocation(pr,"p");gl.enableVertexAttribArray(p);gl.vertexAttribPointer(p,2,gl.FLOAT,false,0,0);
  const u={res:gl.getUniformLocation(pr,"res"),t:gl.getUniformLocation(pr,"t"),amp:gl.getUniformLocation(pr,"amp"),iri:gl.getUniformLocation(pr,"iri")};
  gl.viewport(0,0,c.width,c.height);gl.uniform2f(u.res,c.width,c.height);
- let t=0,last=0;
+ let t=0,last=0,lastDraw=0;
+ let previousDepth=-1,previousColor=-1;
+ const frameInterval=1000/30;
  if(window.matchMedia("(prefers-reduced-motion: reduce)").matches){params.current.motion=0;setMotion(0);}
  function frame(now:number){
- if(!last||now-last>=32){
  const v=params.current;
- t+=last?Math.min(.08,(now-last)/1000)*v.motion/100*2:0;last=now;
+ const dt=last?Math.min(.08,(now-last)/1000):0;
+ last=now;
+ if(!document.hidden){
+ t+=dt*v.motion/100*2;
+ const changed=v.depth!==previousDepth||v.color!==previousColor;
+ if(!lastDraw||changed||(v.motion>0&&now-lastDraw>=frameInterval-1)){
+ lastDraw=now;
+ previousDepth=v.depth;previousColor=v.color;
  gl!.uniform1f(u.t,t);gl!.uniform1f(u.amp,v.depth/100);gl!.uniform1f(u.iri,v.color/100);
  gl!.drawArrays(gl!.TRIANGLE_STRIP,0,4);
+ }
  }
  raf=requestAnimationFrame(frame);
  }
@@ -132,9 +141,9 @@ export default function ContinuumLab(){
  {error&&<p role="alert" className="absolute bottom-12 left-5 right-5 text-xs">{error}</p>}
  </div>
  <div className="mt-6 grid gap-4 sm:grid-cols-3">
- <label className="grid gap-2 text-sm">Movimiento — {motion}%<input type="range" min="0" max="100" value={motion} onChange={e=>setMotion(Number(e.target.value))}/></label>
- <label className="grid gap-2 text-sm">Profundidad — {depth}%<input type="range" min="0" max="100" value={depth} onChange={e=>setDepth(Number(e.target.value))}/></label>
- <label className="grid gap-2 text-sm">Tornasol — {color}%<input type="range" min="0" max="100" value={color} onChange={e=>setColor(Number(e.target.value))}/></label>
+ <label className="grid gap-2 text-sm">Movimiento — {motion}%<input type="range" className="accent-[#8ecedc]" min="0" max="100" value={motion} onChange={e=>setMotion(Number(e.target.value))}/></label>
+ <label className="grid gap-2 text-sm">Profundidad — {depth}%<input type="range" className="accent-[#8ecedc]" min="0" max="100" value={depth} onChange={e=>setDepth(Number(e.target.value))}/></label>
+ <label className="grid gap-2 text-sm">Tornasol — {color}%<input type="range" className="accent-[#8ecedc]" min="0" max="100" value={color} onChange={e=>setColor(Number(e.target.value))}/></label>
  </div>
  <div className="mt-5 flex gap-3">
  <button className="rounded-full border border-white/30 px-5 py-3 text-sm" onClick={()=>setMotion(motion===0?22:0)}>{motion===0?"Reanudar":"Pausar"}</button>
