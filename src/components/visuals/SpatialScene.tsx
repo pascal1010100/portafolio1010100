@@ -61,8 +61,8 @@ function Organism({ active, lowQuality, reduceMotion }: { active: boolean; lowQu
       varying float vDepth;
       varying float vLight;
       void main() {
-        vec3 tint = mod(vStrand,4.0)<.5 ? vec3(.59,.87,.83) : vec3(.82,.86,.82);
-        tint = mix(tint*vec3(.72,.85,.82), vec3(.89,.91,.85), vLight*.42);
+        vec3 tint = mod(vStrand,4.0)<.5 ? vec3(.45,.82,.94) : vec3(.78,.87,.92);
+        tint = mix(tint*vec3(.72,.85,.95), vec3(.89,.94,.98), vLight*.42);
         float opacity = (.065+.15*vStrand/48.0)*mix(.55,1.35,vDepth)*mix(.75,1.2,vLight);
         gl_FragColor = vec4(tint, opacity);
       }
@@ -98,7 +98,7 @@ export function SpatialScene({ active, composition, lowQuality, reduceMotion }: 
 }) {
   const dpr: number | [number, number] = lowQuality ? 1 : composition === "desktop" ? [1, 1.55] : [1, 1.25]
   return (
-    <div className="relative h-full w-full" style={{ background: "radial-gradient(ellipse at 48% 46%, rgba(48,69,61,.48) 0%, rgba(28,47,43,.28) 32%, transparent 72%)" }}>
+    <div className="relative h-full w-full" style={{ background: "radial-gradient(ellipse at 48% 46%, rgba(25,67,84,.36) 0%, rgba(7,30,39,.20) 32%, transparent 72%)" }}>
       <Canvas dpr={dpr} frameloop={active && !reduceMotion ? "always" : "demand"} gl={{ alpha: true, antialias: true, powerPreference: "low-power" }}>
         <Organism active={active} lowQuality={lowQuality} reduceMotion={reduceMotion} />
       </Canvas>
