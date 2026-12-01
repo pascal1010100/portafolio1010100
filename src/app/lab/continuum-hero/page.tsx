@@ -82,11 +82,15 @@ export default function ContinuumHero(){
  const gl=c.getContext("webgl",{alpha:false});
  if(!gl){setError("WebGL no disponible");return;}
  let raf=0;
+ let visible=true;
+ const observer=new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;});
+ observer.observe(c);
  const shaders:WebGLShader[]=[];
  let program:WebGLProgram|null=null;
  let buffer:WebGLBuffer|null=null;
  const cleanup=()=>{
  cancelAnimationFrame(raf);
+ observer.disconnect();
  if(buffer)gl.deleteBuffer(buffer);
  if(program)gl.deleteProgram(program);
  shaders.forEach(s=>gl.deleteShader(s));
@@ -121,7 +125,7 @@ export default function ContinuumHero(){
  const v=params.current;
  const dt=last?Math.min(.08,(now-last)/1000):0;
  last=now;
- if(!document.hidden){
+ if(visible&&!document.hidden){
  t+=dt*v.motion/100*2;
  const changed=v.depth!==previousDepth||v.color!==previousColor;
  if(!lastDraw||changed||(v.motion>0&&now-lastDraw>=frameInterval-1)){
