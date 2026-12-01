@@ -145,7 +145,7 @@ export default function ContinuumHero(){
  <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-t from-[#030609] via-transparent to-transparent"/>
  <header className="mx-auto flex w-[88%] max-w-[1440px] items-center justify-between gap-4 border-b border-white/10 py-7">
  <Link href="/" className="text-lg font-semibold tracking-[.12em]">pascal<span className="text-[#8ecedc]">.</span>dev</Link>
- <nav aria-label="Main navigation" className="flex items-center gap-4 text-xs text-[#bacbd4] sm:gap-8 sm:text-sm"><Link href="#selected-work" className="py-3 transition-colors hover:text-white focus-visible:outline focus-visible:outline-2">Work</Link><Link href="/#contact" className="inline-flex min-h-11 items-center gap-2 border-b border-[#8ecedc]/50 py-2 text-[#edf4f7] hover:border-[#8ecedc] focus-visible:outline focus-visible:outline-2">Contact <span aria-hidden="true">↗</span></Link></nav>
+ <nav aria-label="Main navigation" className="flex items-center gap-4 text-xs text-[#bacbd4] sm:gap-8 sm:text-sm"><Link href="#selected-work" className="py-3 transition-colors hover:text-white focus-visible:outline focus-visible:outline-2">Work</Link><Link href="#contact" className="inline-flex min-h-11 items-center gap-2 border-b border-[#8ecedc]/50 py-2 text-[#edf4f7] hover:border-[#8ecedc] focus-visible:outline focus-visible:outline-2">Contact <span aria-hidden="true">↗</span></Link></nav>
  </header>
  <section className="mx-auto flex w-[88%] max-w-[1440px] flex-1 flex-col items-start justify-center py-20 sm:py-28">
  <p className="mb-6 text-[10px] tracking-[.24em] text-[#8ecedc]">INDEPENDENT DIGITAL STUDIO</p>
@@ -171,6 +171,18 @@ export default function ContinuumHero(){
  </Link></article>})}
  </div>
  </section>
+ <section id="contact" aria-labelledby="contact-title" className="mx-auto w-[88%] max-w-[1440px] scroll-mt-8 border-t border-white/15 py-20 sm:py-28">
+ <p className="mb-8 text-[10px] tracking-[.24em] text-[#8ecedc]">03 — START A CONVERSATION</p>
+ <div className="grid items-end gap-10 lg:grid-cols-[1.4fr_1fr]">
+ <h2 id="contact-title" className="max-w-[14ch] text-[clamp(2.8rem,6vw,6rem)] font-medium leading-[1.05] tracking-[-.055em]">What shall we build<span className="text-[#8ecedc]">?</span></h2>
+ <div><p className="mb-7 max-w-[38ch] text-base leading-relaxed text-[#b1c1ca]">Tell me what you need to launch, improve, or simplify. Let's discuss the goal and the right next step.</p>
+ <a href="https://wa.me/50242900009" target="_blank" rel="noopener noreferrer" className="inline-flex min-h-12 items-center gap-8 border-b border-[#8ecedc] py-3 text-lg hover:text-[#8ecedc] focus-visible:outline focus-visible:outline-2">Start a conversation <span aria-hidden="true">↗</span></a>
+ <p className="mt-4 text-xs text-[#a0b5bf]">Direct contact via WhatsApp.</p></div>
+ </div>
+ </section>
+ <footer className="mx-auto flex w-[88%] max-w-[1440px] flex-wrap items-center justify-between gap-5 border-t border-white/15 py-8 text-xs text-[#a0b5bf]">
+ <span>Pascal.dev — Independent digital studio</span><a href="https://www.linkedin.com/in/josema-aguilar-dev" target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center hover:text-white focus-visible:outline focus-visible:outline-2">LinkedIn ↗</a>
+ </footer>
  </main>
  );
 }
