@@ -163,19 +163,19 @@ export default function ContinuumHero(){
  </footer>
  </div>
  <section id="selected-work" aria-labelledby="work-title" className="mx-auto w-[88%] max-w-[1440px] scroll-mt-8 pb-24 pt-20 sm:pt-28">
- <div className="mb-12 flex flex-wrap items-end justify-between gap-6 border-b border-white/15 pb-8">
+ <div className="mb-10 flex flex-wrap items-end justify-between gap-6 border-b border-white/15 pb-8 sm:mb-16">
  <div><p className="mb-5 text-[10px] tracking-[.24em] text-[#8ecedc]">02 — SELECTED WORK</p><h2 id="work-title" className="text-[clamp(2.5rem,5vw,5rem)] font-medium leading-none tracking-[-.055em]">Work with purpose.</h2></div>
  <p className="max-w-[30ch] text-sm leading-relaxed text-[#b1c1ca]">Digital experiences built around real businesses and real needs.</p>
  </div>
- <div className="grid gap-x-8 gap-y-14 md:grid-cols-2">
+ <div className="grid gap-x-10 gap-y-16 md:grid-cols-2 lg:gap-y-24">
  {selection.map((item,index)=>{const project=projects.find(p=>p.slug===item.slug);if(!project)return null;return <article key={item.slug} className={index===0?"md:col-span-2":""}>
  <Link href={`/projects/${project.slug}`} className="group block focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4">
- <div className="overflow-hidden rounded-sm border border-white/10 bg-[#0b151e]"><Image src={item.image} alt={project.imageAlt} sizes={index===0?"88vw":"(min-width: 768px) 44vw, 88vw"} className="block h-auto w-full"/></div>
- <div className="mt-5 flex items-start justify-between gap-4 border-b border-white/10 pb-5"><div><p className="mb-2 text-[10px] tracking-[.15em] text-[#8ecedc]">{String(index+1).padStart(2,"0")} / {project.category}</p><h3 className="text-2xl font-medium tracking-tight sm:text-3xl">{project.title}</h3><p className="mt-3 max-w-[60ch] text-sm leading-relaxed text-[#b1c1ca]">{project.description}</p></div><span aria-hidden="true" className="text-xl text-[#8ecedc] transition-transform group-hover:translate-x-1">↗</span></div>
+ <div className="overflow-hidden rounded-sm border border-white/10 bg-[#0b151e] transition-colors duration-300 group-hover:border-[#8ecedc]/40"><Image src={item.image} alt={project.imageAlt} sizes={index===0?"88vw":"(min-width: 768px) 44vw, 88vw"} className="block h-auto w-full"/></div>
+ <div className="mt-6 flex items-start justify-between gap-4 border-b border-white/10 pb-7"><div><p className="mb-2 text-[10px] tracking-[.15em] text-[#8ecedc]">{String(index+1).padStart(2,"0")} / {project.category}</p><h3 className="text-2xl font-medium tracking-[-.035em] sm:text-3xl lg:text-4xl">{project.title}</h3><p className="mt-3 max-w-[60ch] text-sm leading-relaxed text-[#b1c1ca]">{project.description}</p></div><span aria-hidden="true" className="text-xl text-[#8ecedc] motion-safe:transition-transform motion-safe:group-hover:translate-x-1 motion-safe:group-hover:-translate-y-1">↗</span></div>
  </Link></article>})}
  </div>
  </section>
- <section id="contact" aria-labelledby="contact-title" className="mx-auto w-[88%] max-w-[1440px] scroll-mt-8 border-t border-white/15 py-20 sm:py-28">
+ <section id="contact" aria-labelledby="contact-title" className="mx-auto w-[88%] max-w-[1440px] scroll-mt-8 border-t border-white/15 py-24 sm:py-32">
  <p className="mb-8 text-[10px] tracking-[.24em] text-[#8ecedc]">03 — START A CONVERSATION</p>
  <div className="grid items-end gap-10 lg:grid-cols-[1.4fr_1fr]">
  <h2 id="contact-title" className="max-w-[14ch] text-[clamp(2.8rem,6vw,6rem)] font-medium leading-[1.05] tracking-[-.055em]">What shall we build<span className="text-[#8ecedc]">?</span></h2>
