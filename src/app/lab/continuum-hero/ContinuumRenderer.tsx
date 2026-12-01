@@ -69,6 +69,7 @@ export default function ContinuumRenderer(){
  const params=useRef({motion:22,depth:55,color:72});
  const [motion,setMotion]=useState(22);
  const [error,setError]=useState("");
+ const [ready,setReady]=useState(false);
  const wake=useRef<()=>void>(()=>{});
  useEffect(()=>{params.current={motion,depth:55,color:72};wake.current();},[motion]);
  useEffect(()=>{
@@ -97,8 +98,11 @@ export default function ContinuumRenderer(){
  const shaders:WebGLShader[]=[];
  let program:WebGLProgram|null=null;
  let buffer:WebGLBuffer|null=null;
+ const onContextLost=()=>{cleanup();setReady(false);setError("WebGL context lost");};
  const cleanup=()=>{
+ if(disposed)return;
  disposed=true;
+ c.removeEventListener("webglcontextlost",onContextLost);
  cancelAnimationFrame(raf);
  wake.current=()=>{};
  document.removeEventListener("visibilitychange",onVisibility);
@@ -107,6 +111,7 @@ export default function ContinuumRenderer(){
  if(program)gl.deleteProgram(program);
  shaders.forEach(s=>gl.deleteShader(s));
  };
+ c.addEventListener("webglcontextlost",onContextLost);
  try{
  const shader=(type:number,src:string)=>{
  const s=gl.createShader(type);
@@ -130,6 +135,7 @@ export default function ContinuumRenderer(){
  const u={res:gl.getUniformLocation(pr,"res"),t:gl.getUniformLocation(pr,"t"),amp:gl.getUniformLocation(pr,"amp"),iri:gl.getUniformLocation(pr,"iri")};
  gl.viewport(0,0,c.width,c.height);gl.uniform2f(u.res,c.width,c.height);
  let t=0,last=0,lastDraw=0;
+ let hasPresented=false;
  let previousDepth=-1,previousColor=-1;
  const frameInterval=1000/30;
  const resolutions=[[960,600],[768,480],[640,400],[480,300]] as const;
@@ -165,6 +171,7 @@ export default function ContinuumRenderer(){
  previousDepth=v.depth;previousColor=v.color;
  gl!.uniform1f(u.t,t);gl!.uniform1f(u.amp,v.depth/100);gl!.uniform1f(u.iri,v.color/100);
  gl!.drawArrays(gl!.TRIANGLE_STRIP,0,4);
+ if(!hasPresented){hasPresented=true;setReady(true);}
  }
  if(v.motion>0)raf=requestAnimationFrame(frame);
  else last=0;
@@ -191,7 +198,8 @@ export default function ContinuumRenderer(){
  },[]);
  return (
  <div className="relative isolate flex min-h-[100svh] flex-col overflow-hidden bg-[#030609] text-[#edf4f7]">
- <canvas ref={canvas} width={960} height={600} aria-hidden="true" className="pointer-events-none absolute inset-0 -z-20 h-full w-full object-cover object-[65%_center] sm:object-center" style={{visibility:error?"hidden":"visible"}}/>
+ <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-30 bg-[#030609]" style={{backgroundImage:"radial-gradient(ellipse at 85% 62%, #263d50 0%, transparent 48%), radial-gradient(ellipse at 72% 30%, #36334b 0%, transparent 42%), linear-gradient(125deg, #030609 35%, #13232e 68%, #080e18 100%)"}}/>
+ <canvas ref={canvas} width={960} height={600} aria-hidden="true" className="pointer-events-none absolute inset-0 -z-20 h-full w-full object-cover object-[65%_center] sm:object-center" style={{visibility:error||!ready?"hidden":"visible"}}/>
  <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 bg-[linear-gradient(90deg,rgba(3,6,9,.97),rgba(3,6,9,.76)_32%,rgba(3,6,9,.08)_100%)]"/>
  <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-t from-[#030609] via-transparent to-transparent"/>
  <header className="mx-auto flex w-[88%] max-w-[1440px] items-center justify-between gap-4 border-b border-white/10 py-7">
@@ -206,7 +214,7 @@ export default function ContinuumRenderer(){
  </section>
  <footer className="mx-auto flex w-[88%] max-w-[1440px] flex-wrap items-center justify-between gap-4 border-t border-white/15 py-5 text-[9px] tracking-[.15em] text-[#a0b5bf]">
  <Link href="#selected-work" className="inline-flex min-h-11 items-center gap-3 hover:text-white focus-visible:outline focus-visible:outline-2">01 — INTRODUCTION <span aria-hidden="true">↓</span></Link><span>GUATEMALA / WORLDWIDE</span>
- {!error&&<button type="button" className="min-h-11 px-2 text-[#c5dce4] focus-visible:outline focus-visible:outline-2" onClick={()=>setMotion(motion===0?22:0)}>{motion===0?"Play motion":"Pause motion"}</button>}
+ {ready&&!error&&<button type="button" className="min-h-11 px-2 text-[#c5dce4] focus-visible:outline focus-visible:outline-2" onClick={()=>setMotion(motion===0?22:0)}>{motion===0?"Play motion":"Pause motion"}</button>}
  </footer>
  </div>
  );
