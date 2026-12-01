@@ -72,6 +72,16 @@ export default function ContinuumRenderer(){
  const wake=useRef<()=>void>(()=>{});
  useEffect(()=>{params.current={motion,depth:55,color:72};wake.current();},[motion]);
  useEffect(()=>{
+ let cleanup: (()=>void)|undefined;
+ let cancelled=false;
+ let secondFrame=0;
+ const firstFrame=requestAnimationFrame(()=>{
+ secondFrame=requestAnimationFrame(()=>{
+ if(cancelled)return;
+ cleanup=initialize();
+ });
+ });
+ function initialize(){
  const c=canvas.current;
  if(!c)return;
  const gl=c.getContext("webgl",{alpha:false});
@@ -171,6 +181,13 @@ export default function ContinuumRenderer(){
  sync();
  }catch(e){cleanup();setError(e instanceof Error?e.message:"Renderizador no compatible");}
  return cleanup;
+ }
+ return ()=>{
+ cancelled=true;
+ cancelAnimationFrame(firstFrame);
+ cancelAnimationFrame(secondFrame);
+ cleanup?.();
+ };
  },[]);
  return (
  <div className="relative isolate flex min-h-[100svh] flex-col overflow-hidden bg-[#030609] text-[#edf4f7]">
