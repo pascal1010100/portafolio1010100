@@ -2,7 +2,7 @@
 
 import { Canvas, useFrame, useThree } from "@react-three/fiber"
 import { useEffect, useMemo, useRef, useState } from "react"
-import { AdditiveBlending, BufferGeometry, Float32BufferAttribute, Group, PMREMGenerator, Scene, Mesh, PlaneGeometry, MeshBasicMaterial, DoubleSide, ShaderMaterial } from "three"
+import { AdditiveBlending, BufferGeometry, Float32BufferAttribute, Group, EdgesGeometry, PMREMGenerator, Scene, Mesh, PlaneGeometry, MeshBasicMaterial, DoubleSide, ShaderMaterial } from "three"
 import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry.js"
 
 const settings = { transparency: .65, lighting: .30, density: .70, speed: .20 }
@@ -46,15 +46,19 @@ function StudioEnvironment() {
 function Glass({ paused }: { paused: boolean }) {
   const group = useRef<Group>(null)
   const geometry = useMemo(() => new RoundedBoxGeometry(2.45, 2.45, 2.45, 4, .045), [])
-  useEffect(() => () => geometry.dispose(), [geometry])
+  const edges = useMemo(() => new EdgesGeometry(geometry, 35), [geometry])
+  useEffect(() => () => { geometry.dispose(); edges.dispose() }, [geometry, edges])
   useFrame((_, delta) => {
-    if (group.current && !paused) group.current.rotation.y += Math.min(delta, .05) * settings.speed * .13
+    if (group.current && !paused) group.current.rotation.y += Math.min(delta, .05) * settings.speed * .65
   })
   return (
-    <group ref={group} rotation={[.26, -.55, .08]}>
+    <group ref={group} rotation={[.32, -.65, .12]}>
       <mesh geometry={geometry}>
-        <meshPhysicalMaterial color="#a6c9d8" metalness={0} roughness={.085} transmission={settings.transparency} thickness={1.35} ior={1.46} attenuationColor="#4c9db8" attenuationDistance={3.2} clearcoat={1} clearcoatRoughness={.08} envMapIntensity={.85} />
+        <meshPhysicalMaterial color="#d9f4ff" metalness={0} roughness={.045} transmission={1} thickness={.32} ior={1.46} attenuationColor="#83c5d5" attenuationDistance={8} clearcoat={1} clearcoatRoughness={.04} envMapIntensity={.65} transparent opacity={settings.transparency} depthWrite={false} />
       </mesh>
+      <lineSegments geometry={edges}>
+        <lineBasicMaterial color="#8edcf2" transparent opacity={.48} depthWrite={false} />
+      </lineSegments>
     </group>
   )
 }
@@ -86,7 +90,7 @@ function Flow({ paused, compact }: { paused: boolean; compact: boolean }) {
         float z = .55*cos(x*.68+time*.45)+v*1.65;
         vec4 mv = modelViewMatrix*vec4(x,y,z,1.0);
         gl_Position = projectionMatrix*mv;
-        gl_PointSize = clamp(10.0*pixelRatio/-mv.z, .8, 2.4);
+        gl_PointSize = clamp(15.0*pixelRatio/-mv.z, 1.0, 3.0);
         glow = smoothstep(0.0,.15,u)*(1.0-smoothstep(.85,1.0,u))*(.35+.65*pow(.5+.5*sin(x*1.1+v*4.0-time),2.0));
       }
     `,
@@ -94,7 +98,7 @@ function Flow({ paused, compact }: { paused: boolean; compact: boolean }) {
       varying float glow;
       void main() {
         float d = length(gl_PointCoord-.5);
-        float alpha = (1.0-smoothstep(.12,.5,d))*glow*.48;
+        float alpha = (1.0-smoothstep(.12,.5,d))*glow*.85;
         gl_FragColor = vec4(.32,.76,.94,alpha);
       }
     `
@@ -104,7 +108,7 @@ function Flow({ paused, compact }: { paused: boolean; compact: boolean }) {
   useEffect(() => () => geometry.dispose(), [geometry])
   useEffect(() => () => material.dispose(), [material])
   useFrame((_, delta) => {
-    if (!paused) material.uniforms.time.value += Math.min(delta,.05)*settings.speed
+    if (!paused) material.uniforms.time.value += Math.min(delta,.05)*settings.speed*2.5
   })
   return <points geometry={geometry} material={material} frustumCulled={false} />
 }
