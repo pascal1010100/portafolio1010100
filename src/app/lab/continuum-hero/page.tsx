@@ -75,21 +75,29 @@ export default function ContinuumHero(){
  const params=useRef({motion:22,depth:55,color:72});
  const [motion,setMotion]=useState(22);
  const [error,setError]=useState("");
- useEffect(()=>{params.current={motion,depth:55,color:72};},[motion]);
+ const wake=useRef<()=>void>(()=>{});
+ useEffect(()=>{params.current={motion,depth:55,color:72};wake.current();},[motion]);
  useEffect(()=>{
  const c=canvas.current;
  if(!c)return;
  const gl=c.getContext("webgl",{alpha:false});
  if(!gl){setError("WebGL no disponible");return;}
  let raf=0;
- let visible=true;
- const observer=new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;});
+ let visible=false;
+ let disposed=false;
+ let sync=()=>{};
+ const observer=new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;sync();});
  observer.observe(c);
+ const onVisibility=()=>sync();
+ document.addEventListener("visibilitychange",onVisibility);
  const shaders:WebGLShader[]=[];
  let program:WebGLProgram|null=null;
  let buffer:WebGLBuffer|null=null;
  const cleanup=()=>{
+ disposed=true;
  cancelAnimationFrame(raf);
+ wake.current=()=>{};
+ document.removeEventListener("visibilitychange",onVisibility);
  observer.disconnect();
  if(buffer)gl.deleteBuffer(buffer);
  if(program)gl.deleteProgram(program);
@@ -122,10 +130,11 @@ export default function ContinuumHero(){
  const frameInterval=1000/30;
  if(window.matchMedia("(prefers-reduced-motion: reduce)").matches){params.current.motion=0;setMotion(0);}
  function frame(now:number){
+ raf=0;
+ if(disposed||!visible||document.hidden)return;
  const v=params.current;
  const dt=last?Math.min(.08,(now-last)/1000):0;
  last=now;
- if(visible&&!document.hidden){
  t+=dt*v.motion/100*2;
  const changed=v.depth!==previousDepth||v.color!==previousColor;
  if(!lastDraw||changed||(v.motion>0&&now-lastDraw>=frameInterval-1)){
@@ -134,10 +143,19 @@ export default function ContinuumHero(){
  gl!.uniform1f(u.t,t);gl!.uniform1f(u.amp,v.depth/100);gl!.uniform1f(u.iri,v.color/100);
  gl!.drawArrays(gl!.TRIANGLE_STRIP,0,4);
  }
+ if(v.motion>0)raf=requestAnimationFrame(frame);
+ else last=0;
  }
- raf=requestAnimationFrame(frame);
+ sync=()=>{
+ if(disposed)return;
+ if(!visible||document.hidden||(!params.current.motion&&lastDraw)){
+ cancelAnimationFrame(raf);raf=0;last=0;
+ return;
  }
- raf=requestAnimationFrame(frame);
+ if(!raf){last=0;raf=requestAnimationFrame(frame);}
+ };
+ wake.current=sync;
+ sync();
  }catch(e){cleanup();setError(e instanceof Error?e.message:"Renderizador no compatible");}
  return cleanup;
  },[]);
