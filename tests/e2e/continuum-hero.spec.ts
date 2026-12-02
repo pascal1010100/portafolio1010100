@@ -70,6 +70,7 @@ test("keeps content and actions accessible when WebGL is unavailable", async ({ 
 })
 
 test("stops WebGL draws when paused and resumes on demand", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "no-preference" })
   await page.addInitScript(() => {
     const original = WebGLRenderingContext.prototype.drawArrays
     const metrics = { draws: 0 }
