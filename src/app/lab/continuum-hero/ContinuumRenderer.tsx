@@ -214,7 +214,7 @@ export default function ContinuumRenderer(){
  </section>
  <footer className="mx-auto flex w-[88%] max-w-[1440px] flex-wrap items-center justify-between gap-4 border-t border-white/15 py-5 text-[9px] tracking-[.15em] text-[#a0b5bf]">
  <Link href="#selected-work" className="inline-flex min-h-11 items-center gap-3 hover:text-white focus-visible:outline focus-visible:outline-2">01 — INTRODUCTION <span aria-hidden="true">↓</span></Link><span>GUATEMALA / WORLDWIDE</span>
- {ready&&!error&&<button type="button" className="min-h-11 px-2 text-[#c5dce4] focus-visible:outline focus-visible:outline-2" onClick={()=>setMotion(motion===0?22:0)}>{motion===0?"Play motion":"Pause motion"}</button>}
+ <button type="button" disabled={!ready||!!error} aria-hidden={!ready||!!error} className="min-h-11 w-[112px] shrink-0 px-2 text-[#c5dce4] focus-visible:outline focus-visible:outline-2" style={{visibility:ready&&!error?"visible":"hidden"}} onClick={()=>setMotion(motion===0?22:0)}>{motion===0?"Play motion":"Pause motion"}</button>
  </footer>
  </div>
  );
