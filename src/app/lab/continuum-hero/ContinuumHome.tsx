@@ -6,6 +6,7 @@ import nativa from "../../../../public/images/nativa-market.png";
 import narrative from "../../../../public/images/opennarrative.png";
 const selection = [{slug:"mandalas-hostal",image:mandalas},{slug:"nativa-market",image:nativa},{slug:"open-narrative",image:narrative}];
 import ContinuumRenderer from "./ContinuumRenderer";
+import ContinuumContactForm from "./ContinuumContactForm";
 
 export default function ContinuumHome(){
  return (
@@ -72,6 +73,7 @@ export default function ContinuumHome(){
  <a href="https://wa.me/50242900009" target="_blank" rel="noopener noreferrer" className="inline-flex min-h-12 items-center gap-8 border-b border-[#8ecedc] py-3 text-lg hover:text-[#8ecedc] focus-visible:outline focus-visible:outline-2">Start a conversation <span aria-hidden="true">↗</span></a>
  <p className="mt-4 text-xs text-[#a0b5bf]">Direct contact via WhatsApp.</p></div>
  </div>
+ <div className="mt-14 max-w-2xl border-t border-white/15 pt-10"><ContinuumContactForm /></div>
  </section>
  <footer className="mx-auto flex w-[88%] max-w-[1440px] flex-wrap items-center justify-between gap-5 border-t border-white/15 py-8 text-xs text-[#a0b5bf]">
  <span>Pascal.dev — Independent digital studio</span><a href="https://www.linkedin.com/in/josema-aguilar-dev" target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center hover:text-white focus-visible:outline focus-visible:outline-2">LinkedIn ↗</a>
