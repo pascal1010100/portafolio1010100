@@ -19,15 +19,15 @@ export default function ContinuumHero(){
  <div aria-hidden="true" className="mb-14 h-px bg-gradient-to-r from-transparent via-[#8ecedc]/60 to-transparent sm:mb-24"/>
  <div className="grid gap-y-16 sm:gap-y-24 lg:gap-y-32">
  {selection.map((item,index)=>{const project=projects.find(p=>p.slug===item.slug);if(!project)return null;return <article key={item.slug}>
- <Link href={`/projects/${project.slug}`} className="group grid min-w-0 items-end gap-6 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-8 lg:grid-cols-12 lg:gap-10">
+ <Link href={`/projects/${project.slug}`} className="group grid min-w-0 items-center gap-7 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-8 lg:grid-cols-12 lg:gap-10">
  <div className={`min-w-0 lg:col-span-8 ${index%2===0?"lg:col-start-5 lg:row-start-1":"lg:col-start-1 lg:row-start-1"}`}>
- <div className="overflow-hidden rounded-sm border border-white/10 bg-[#0b151e] transition-colors duration-300 group-hover:border-[#8ecedc]/40"><Image src={item.image} alt={project.imageAlt} sizes="(min-width: 1024px) 59vw, 88vw" className="block h-auto w-full"/></div>
+ <div className="relative overflow-hidden rounded-sm border border-white/10 bg-[#0b151e] transition-colors duration-500 group-hover:border-[#8ecedc]/40"><Image src={item.image} alt={project.imageAlt} sizes="(min-width: 1024px) 59vw, 88vw" className="block h-auto w-full motion-safe:transition-transform motion-safe:duration-700 motion-safe:group-hover:scale-[1.015]"/></div>
  </div>
- <div className={`min-w-0 border-b border-white/15 pb-6 lg:col-span-4 lg:pb-8 ${index%2===0?"lg:col-start-1 lg:row-start-1":"lg:col-start-9 lg:row-start-1"}`}>
- <p className="mb-4 text-[11px] font-medium tracking-[.15em] text-[#8ecedc]">{String(index+1).padStart(2,"0")} / {project.category}</p>
+ <div className={`min-w-0 border-b border-white/15 pb-7 lg:col-span-4 lg:pb-10 ${index%2===0?"lg:col-start-1 lg:row-start-1":"lg:col-start-9 lg:row-start-1"}`}>
+ <p className="mb-4 text-[11px] font-medium tracking-[.15em] text-[#8ecedc]"><span className="mr-3 tabular-nums text-[#edf4f7]">{String(index+1).padStart(2,"0")}</span><span aria-hidden="true" className="mr-3 text-white/30">/</span>{project.category}</p>
  <h3 className="text-[clamp(1.8rem,3.5vw,3.5rem)] font-medium leading-[1.05] tracking-[-.045em]">{project.title}</h3>
  <p className="mt-4 max-w-[38ch] text-[15px] leading-[1.75] text-[#b1c1ca] sm:text-base">{project.description}</p>
- <span className="mt-7 inline-flex items-center gap-4 text-xs tracking-[.12em] text-[#c5dce4]">CASE STUDY <span aria-hidden="true" className="text-lg text-[#8ecedc] motion-safe:transition-transform motion-safe:group-hover:translate-x-1 motion-safe:group-hover:-translate-y-1">↗</span></span>
+ <span className="mt-8 inline-flex min-h-11 items-center gap-4 border-b border-[#8ecedc]/30 pb-1 text-xs font-medium tracking-[.12em] text-[#c5dce4] transition-colors group-hover:border-[#8ecedc] group-hover:text-white">CASE STUDY <span aria-hidden="true" className="text-lg text-[#8ecedc] motion-safe:transition-transform motion-safe:group-hover:translate-x-1 motion-safe:group-hover:-translate-y-1">↗</span></span>
  </div>
  </Link></article>})}
  </div>
