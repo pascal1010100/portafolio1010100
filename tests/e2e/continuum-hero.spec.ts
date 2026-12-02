@@ -68,3 +68,34 @@ test("keeps content and actions accessible when WebGL is unavailable", async ({ 
   await expect(page.locator("canvas")).toHaveCSS("visibility", "hidden")
   await expect(page.locator("body")).not.toContainText("Application error")
 })
+
+test("stops WebGL draws when paused and resumes on demand", async ({ page }) => {
+  await page.addInitScript(() => {
+    const original = WebGLRenderingContext.prototype.drawArrays
+    const metrics = { draws: 0 }
+    Object.defineProperty(window, "__continuumMetrics", { value: metrics })
+    WebGLRenderingContext.prototype.drawArrays = function (...args: Parameters<typeof original>) {
+      metrics.draws++
+      return original.apply(this, args)
+    }
+  })
+  await page.goto(route)
+  const pause = page.getByRole("button", { name: "Pause motion" })
+  await expect(pause).toBeVisible({ timeout: 20000 })
+  const draws = () => page.evaluate(() => (window as unknown as { __continuumMetrics: { draws: number } }).__continuumMetrics.draws)
+  await pause.click()
+  await expect(page.getByRole("button", { name: "Play motion" })).toBeVisible()
+  await page.waitForTimeout(300)
+  const paused = await draws()
+  await page.waitForTimeout(500)
+  expect(await draws()).toBe(paused)
+  await page.getByRole("button", { name: "Play motion" }).click()
+  await expect.poll(draws, { timeout: 10000 }).toBeGreaterThan(paused)
+  await page.locator("#contact").scrollIntoViewIfNeeded()
+  await page.waitForTimeout(1500)
+  const offscreen = await draws()
+  await page.waitForTimeout(500)
+  expect(await draws()).toBe(offscreen)
+  await page.locator("h1").scrollIntoViewIfNeeded()
+  await expect.poll(draws, { timeout: 10000 }).toBeGreaterThan(offscreen)
+})
