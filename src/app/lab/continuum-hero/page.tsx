@@ -11,6 +11,8 @@ export default function ContinuumHero(){
  return (
  <main id="top" className="bg-[#030609] text-[#edf4f7]">
  <ContinuumRenderer />
+ <div className="relative isolate">
+ <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_100%_12%,#172631_0%,transparent_24%),radial-gradient(ellipse_at_0%_62%,#181827_0%,transparent_25%)] opacity-40"/>
  <section id="selected-work" aria-labelledby="work-title" className="mx-auto w-[88%] max-w-[1440px] scroll-mt-8 pb-24 pt-20 sm:pb-32 sm:pt-32">
  <div className="mb-12 grid items-end gap-6 sm:mb-16 lg:grid-cols-[1.6fr_1fr]">
  <div><p className="mb-6 text-[11px] font-medium tracking-[.19em] text-[#8ecedc]">02 — SELECTED WORK</p><h2 id="work-title" className="max-w-[12ch] text-balance text-[clamp(2.8rem,6.5vw,6.5rem)] font-medium leading-[1.02] tracking-[-.055em]">From thought to form<span className="text-[#8ecedc]">.</span></h2></div>
@@ -36,7 +38,7 @@ export default function ContinuumHero(){
  <Link href="/projects" className="inline-flex min-h-11 items-center gap-4 text-sm text-[#c5dce4] hover:text-white focus-visible:outline focus-visible:outline-2">Explore all work <span aria-hidden="true">↗</span></Link>
  </div>
  </section>
- <section id="expertise" aria-labelledby="expertise-title" className="mx-auto w-[88%] max-w-[1440px] scroll-mt-8 border-t border-white/15 py-24 sm:py-32">
+ <section id="expertise" aria-labelledby="expertise-title" className="mx-auto w-[88%] max-w-[1440px] scroll-mt-8 border-t border-white/10 py-24 sm:py-36">
  <p className="mb-8 text-[11px] font-medium tracking-[.19em] text-[#8ecedc]">03 — EXPERTISE</p>
  <div className="grid gap-12 lg:grid-cols-[1fr_1.25fr] lg:gap-20">
  <div><h2 id="expertise-title" className="max-w-[12ch] text-balance text-[clamp(2.8rem,5.5vw,5.5rem)] font-medium leading-[1.02] tracking-[-.055em]">Design. Engineering. Systems<span className="text-[#8ecedc]">.</span></h2><p className="mt-6 max-w-[36ch] text-[15px] leading-[1.75] text-[#b1c1ca] sm:text-base">From the first idea to the working product, design and technology serve the same purpose.</p></div>
@@ -73,6 +75,7 @@ export default function ContinuumHero(){
  <footer className="mx-auto flex w-[88%] max-w-[1440px] flex-wrap items-center justify-between gap-5 border-t border-white/15 py-8 text-xs text-[#a0b5bf]">
  <span>Pascal.dev — Independent digital studio</span><a href="https://www.linkedin.com/in/josema-aguilar-dev" target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center hover:text-white focus-visible:outline focus-visible:outline-2">LinkedIn ↗</a>
  </footer>
+ </div>
  </main>
  );
 }
