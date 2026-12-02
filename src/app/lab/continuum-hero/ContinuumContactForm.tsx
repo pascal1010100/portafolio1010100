@@ -1,0 +1,155 @@
+"use client"
+
+import { useState } from "react"
+import { MessageCircle } from "lucide-react"
+import { Button } from "@/components/ui/button"
+
+type FormState = {
+  name: string
+  project: string
+  message: string
+}
+
+const whatsappNumber = "50242900009"
+
+export default function ContinuumContactForm() {
+  const [fallbackUrl, setFallbackUrl] = useState<string | null>(null)
+  const [form, setForm] = useState<FormState>({
+    name: "",
+    project: "",
+    message: "",
+  })
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault()
+
+    const details = [
+      `Name: ${form.name.trim()}`,
+      form.project.trim() ? `Project or idea: ${form.project.trim()}` : "",
+    ].filter(Boolean)
+
+    const message = [
+      "Hi Pascal, I visited Pascal.dev and would like to discuss a project.",
+      "",
+      ...details,
+      "",
+      "Context:",
+      form.message.trim(),
+    ].join("\n")
+
+    const url = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`
+    const openedWindow = window.open(
+      url,
+      "_blank",
+      "noopener,noreferrer",
+    )
+
+    setFallbackUrl(openedWindow ? null : url)
+  }
+
+  return (
+          <form
+            onSubmit={handleSubmit}
+            className="space-y-6"
+            aria-describedby="contact-form-instructions"
+          >
+            <p id="contact-form-instructions" className="text-sm leading-6 text-white/60">
+              Fields marked with <span aria-hidden="true">*</span>
+              <span className="sr-only">asterisk</span> are required.
+            </p>
+            <InputField
+              label="Name"
+              id="contact-name"
+              name="name"
+              autoComplete="name"
+              required
+              hint="Enter at least 2 characters."
+              minLength={2}
+              maxLength={100}
+              value={form.name}
+              onChange={(e: React.ChangeEvent<HTMLInputElement>) => setForm({ ...form, name: e.target.value })}
+            />
+            <InputField
+              label="What do you need help with?"
+              id="contact-project"
+              name="project"
+              autoComplete="off"
+              maxLength={160}
+              value={form.project}
+              onChange={(e: React.ChangeEvent<HTMLInputElement>) => setForm({ ...form, project: e.target.value })}
+            />
+            <div>
+              <label htmlFor="contact-message" className="mb-3 block text-sm font-medium text-muted-foreground">
+                Tell me about the problem <span aria-hidden="true" className="text-cyan-100/75">*</span>
+                <span className="sr-only"> (required)</span>
+              </label>
+              <textarea
+                id="contact-message"
+                name="message"
+                rows={5}
+                required
+                minLength={10}
+                maxLength={4000}
+                aria-describedby="contact-message-hint contact-message-privacy"
+                className="w-full rounded-sm border border-white/10 bg-black/40 px-4 py-4 text-white placeholder:text-white/55 focus-visible:border-white/30"
+                placeholder="Include the goal, the current process or product, who will use it, your expected timeline, and any useful links."
+                value={form.message}
+                onChange={(e) => setForm({ ...form, message: e.target.value })}
+              />
+              <p id="contact-message-hint" className="mt-3 text-xs leading-5 text-white/65">
+                Enter at least 10 characters to explain your idea.
+              </p>
+              <p id="contact-message-privacy" className="mt-2 text-xs leading-5 text-white/55">
+                Nothing is sent automatically. You can review and confirm the message inside WhatsApp.
+              </p>
+            </div>
+            <Button type="submit" size="lg" className="w-full justify-center rounded-sm bg-[#edf4f7] text-[#030609] hover:bg-white">
+              <MessageCircle className="mr-2 h-5 w-5" aria-hidden="true" />
+              Review message in WhatsApp
+            </Button>
+            {fallbackUrl && (
+              <p role="status" className="text-sm leading-6 text-white/70">
+                If WhatsApp did not open, {" "}
+                <a href={fallbackUrl} target="_blank" rel="noreferrer" className="font-medium text-cyan-100 underline underline-offset-4">
+                  Open the prepared message directly
+                </a>.
+              </p>
+            )}
+          </form>
+  )
+}
+
+type InputFieldProps = React.InputHTMLAttributes<HTMLInputElement> & {
+  label: string
+  hint?: string
+}
+
+function InputField({ label, id, hint, required, ...props }: InputFieldProps) {
+  const hintId = hint && id ? `${id}-hint` : undefined
+
+  return (
+    <div className="space-y-2">
+      <label htmlFor={id} className="block text-sm font-medium text-white/65">
+        {label}
+        {required && (
+          <>
+            {" "}<span aria-hidden="true" className="text-cyan-100/75">*</span>
+            <span className="sr-only"> (required)</span>
+          </>
+        )}
+      </label>
+      <input
+        id={id}
+        required={required}
+        aria-describedby={hintId}
+        className="w-full rounded-sm border border-white/10 bg-black/40 px-4 py-3 text-white placeholder:text-white/55 focus-visible:border-white/30"
+        {...props}
+      />
+      {hint && (
+        <p id={hintId} className="text-xs leading-5 text-white/65">
+          {hint}
+        </p>
+      )}
+    </div>
+  )
+}
