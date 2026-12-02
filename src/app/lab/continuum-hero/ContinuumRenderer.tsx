@@ -11,6 +11,18 @@ q.x+=.65*sin(p.y*.64+t*.28);
 q.y+=.38*cos(p.x*.83-t*.2);
 return amp*(.54*sin(q.x*1.32+q.y*.52-t*.68)+.35*sin(q.y*1.17-q.x*.31+t*.42)+.095*sin(q.x*2.4+q.y*.81-t*.52)+.015*sin(q.x*4.7-q.y*3.2+t*.35));
 }
+// Analytic gradient of the same warped height field; no finite-difference samples.
+vec3 waterGradient(vec2 p){
+float ax=p.y*.64+t*.28;
+float ay=p.x*.83-t*.2;
+vec2 q=p+vec2(.65*sin(ax),.38*cos(ay));
+vec4 phase=vec4(q.x*1.32+q.y*.52-t*.68,q.y*1.17-q.x*.31+t*.42,q.x*2.4+q.y*.81-t*.52,q.x*4.7-q.y*3.2+t*.35);
+vec4 weights=vec4(.54,.35,.095,.015);
+vec4 slopes=weights*cos(phase);
+float dx=dot(slopes,vec4(1.32,-.31,2.4,4.7));
+float dz=dot(slopes,vec4(.52,1.17,.81,-3.2));
+return amp*vec3(dot(weights,sin(phase)),dx-dz*.38*.83*sin(ay),dz+dx*.65*.64*cos(ax));
+}
 vec3 studio(vec3 r){
 vec3 c=vec3(.006,.012,.023);
 float a=r.y+.38*r.x-.12;
@@ -45,12 +57,12 @@ vec3 x=ro+rd*m;
 if(x.y>water(x.xz))lo=m;else hi=m;
 }
 vec2 q=(ro+rd*hi).xz;
-float e=.006;
-vec3 n=normalize(vec3(water(q-vec2(e,0.))-water(q+vec2(e,0.)),2.*e,water(q-vec2(0.,e))-water(q+vec2(0.,e))));
+vec3 surface=waterGradient(q);
+vec3 n=normalize(vec3(-surface.y,1.,-surface.z));
 vec3 r=reflect(rd,n);
 float f=clamp(dot(n,-rd),0.,1.);
 float fres=pow(1.-f,4.);
-vec3 tint=.75+.25*cos(5.8*f+1.5*r.x+.3*water(q)+vec3(.1,2.1,4.3));
+vec3 tint=.75+.25*cos(5.8*f+1.5*r.x+.3*surface.x+vec3(.1,2.1,4.3));
 col=studio(r)*mix(vec3(1.),tint*1.4,iri);
 col=mix(vec3(.025,.045,.075)*(1.+fres),col,.9025);
 col+=vec3(.04,.065,.1)*fres;
