@@ -105,6 +105,9 @@ export default function ContinuumRenderer(){
  let sync=()=>{};
  const observer=new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;sync();});
  observer.observe(c);
+ const preference=window.matchMedia("(prefers-reduced-motion: reduce)");
+ const onPreference=(event:MediaQueryListEvent)=>{if(event.matches){params.current.motion=0;setMotion(0);sync();}};
+ preference.addEventListener("change",onPreference);
  const onVisibility=()=>sync();
  document.addEventListener("visibilitychange",onVisibility);
  const shaders:WebGLShader[]=[];
@@ -118,6 +121,7 @@ export default function ContinuumRenderer(){
  cancelAnimationFrame(raf);
  wake.current=()=>{};
  document.removeEventListener("visibilitychange",onVisibility);
+ preference.removeEventListener("change",onPreference);
  observer.disconnect();
  if(buffer)gl.deleteBuffer(buffer);
  if(program)gl.deleteProgram(program);
