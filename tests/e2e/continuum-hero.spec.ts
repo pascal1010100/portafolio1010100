@@ -18,7 +18,11 @@ test("connects Continuum, selected projects, and contact without leaving the pre
   await expect(work.locator("article")).toHaveCount(3)
   await expect(work.locator("h3")).toHaveText(["Mandalas Hostal", "Nativa Market", "Open Narrative"])
   await expect(page.getByRole("link", { name: /Explore selected work/ })).toHaveAttribute("href", "#selected-work")
-  await expect(page.locator("#contact a[href='https://wa.me/50242900009']")).toBeVisible()
+  for (const name of ["Start a conversation", "+502 4290 0009"]) {
+    const link = page.locator("#contact").getByRole("link", { name, exact: true })
+    await expect(link).toBeVisible()
+    await expect(link).toHaveAttribute("href", "https://wa.me/50242900009")
+  }
 
   await navigation.getByRole("link", { name: /Contact/ }).click()
   await expect(page).toHaveURL(/#contact$/)
