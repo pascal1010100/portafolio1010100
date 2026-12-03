@@ -1,0 +1,48 @@
+name: Continuum benchmark
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'scripts/benchmark-continuum.mjs'
+      - 'src/app/lab/continuum-hero/**'
+      - '.github/workflows/continuum-benchmark.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  benchmark:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Prepare baseline and optimized builds
+        run: |
+          git worktree add --detach "$RUNNER_TEMP/continuum-baseline" bea237f0a1fda95fcf84879047c9baa6efbf69f2
+          pnpm install --frozen-lockfile
+          pnpm build
+          cd "$RUNNER_TEMP/continuum-baseline"
+          pnpm install --frozen-lockfile
+          pnpm build
+      - run: pnpm exec playwright install --with-deps chromium
+      - name: Compare both versions
+        run: |
+          (cd "$RUNNER_TEMP/continuum-baseline" && pnpm exec next start -p 3111) > "$RUNNER_TEMP/baseline.log" 2>&1 &
+          pnpm exec next start -p 3112 > "$RUNNER_TEMP/optimized.log" 2>&1 &
+          for port in 3111 3112; do
+            curl --fail --retry 30 --retry-connrefused --retry-delay 2 "http://127.0.0.1:$port/lab/continuum-hero" -o /dev/null
+          done
+          node scripts/benchmark-continuum.mjs http://127.0.0.1:3111/lab/continuum-hero http://127.0.0.1:3112/lab/continuum-hero | tee continuum-benchmark.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: continuum-benchmark
+          path: |
+            continuum-benchmark.json
+            ${{ runner.temp }}/baseline.log
+            ${{ runner.temp }}/optimized.log
