@@ -11,7 +11,7 @@ import ContinuumContactForm from "./ContinuumContactForm";
 export default function ContinuumHome(){
  return (
  <main id="top" className="bg-[#030609] text-[#edf4f7]">
- <a href="#selected-work" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:bg-[#edf4f7] focus:px-4 focus:py-3 focus:text-[#030609]">Skip to selected work</a>
+ <a href="#main-content" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:bg-[#edf4f7] focus:px-4 focus:py-3 focus:text-[#030609]">Skip to main content</a>
  <ContinuumRenderer />
  <div className="relative isolate">
  <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_100%_12%,#172631_0%,transparent_24%),radial-gradient(ellipse_at_0%_62%,#181827_0%,transparent_25%)] opacity-40"/>
@@ -76,7 +76,7 @@ export default function ContinuumHome(){
  <div className="mt-14 max-w-2xl border-t border-white/15 pt-10"><ContinuumContactForm /></div>
  </section>
  <footer className="mx-auto flex w-[88%] max-w-[1440px] flex-wrap items-center justify-between gap-5 border-t border-white/15 py-8 text-xs text-[#a0b5bf]">
- <span>Pascal.dev — Independent digital studio</span><Link href="/hiring" className="inline-flex min-h-11 items-center hover:text-white focus-visible:outline focus-visible:outline-2">Hiring</Link><a href="https://www.linkedin.com/in/josema-aguilar-dev" target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center hover:text-white focus-visible:outline focus-visible:outline-2">LinkedIn ↗</a>
+ <span>Pascal.dev — Independent digital studio</span><Link href="#top" className="inline-flex min-h-11 items-center hover:text-white focus-visible:outline focus-visible:outline-2">Back to top ↑</Link><Link href="/hiring" className="inline-flex min-h-11 items-center hover:text-white focus-visible:outline focus-visible:outline-2">Hiring</Link><a href="https://www.linkedin.com/in/josema-aguilar-dev" target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center hover:text-white focus-visible:outline focus-visible:outline-2">LinkedIn ↗</a>
  </footer>
  </div>
  </main>
