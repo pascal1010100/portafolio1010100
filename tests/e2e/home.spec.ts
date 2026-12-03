@@ -120,3 +120,33 @@ test("honors initial reduced motion without continuous draws", async ({page}) =>
   expect(await draws()).toBe(count)
   expect(await page.evaluate(()=>getComputedStyle(document.documentElement).scrollBehavior)).toBe("auto")
 })
+
+test("suspends draws on simulated visibility and live reduced motion", async ({page})=>{
+  await page.emulateMedia({reducedMotion:"no-preference"})
+  await page.addInitScript(()=>{
+    const original=WebGLRenderingContext.prototype.drawArrays
+    let count=0
+    Object.defineProperty(window,"__drawCount",{get:()=>count})
+    WebGLRenderingContext.prototype.drawArrays=function(...args:Parameters<typeof original>){count++;return original.apply(this,args)}
+  })
+  await page.goto("/")
+  await expect(page.getByRole("button",{name:"Pause motion"})).toBeVisible({timeout:20000})
+  const draws=()=>page.evaluate(()=>Reflect.get(window,"__drawCount") as number)
+  const visibility=async(hidden:boolean)=>page.evaluate(value=>{
+    Object.defineProperty(document,"hidden",{configurable:true,get:()=>value})
+    document.dispatchEvent(new Event("visibilitychange"))
+  },hidden)
+  await visibility(true)
+  await page.waitForTimeout(300)
+  const paused=await draws()
+  await page.waitForTimeout(800)
+  expect(await draws()).toBe(paused)
+  await visibility(false)
+  await expect.poll(draws,{timeout:10000}).toBeGreaterThan(paused)
+  await page.emulateMedia({reducedMotion:"reduce"})
+  await expect(page.getByRole("button",{name:"Play motion"})).toBeVisible()
+  await page.waitForTimeout(300)
+  const reduced=await draws()
+  await page.waitForTimeout(800)
+  expect(await draws()).toBe(reduced)
+})
