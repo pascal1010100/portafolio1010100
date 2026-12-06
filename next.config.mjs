@@ -50,6 +50,16 @@ const nextConfig = {
   images: {
     formats: ['image/avif', 'image/webp'],
   },
+  async redirects() {
+    return [
+      {
+        source: '/:path*',
+        has: [{ type: 'host', value: 'portafolio1010100-ubjq\\.vercel\\.app' }],
+        destination: 'https://portafolio1010100.vercel.app/:path*',
+        permanent: false,
+      },
+    ];
+  },
   async headers() {
     return [
       {
