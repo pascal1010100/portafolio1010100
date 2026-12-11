@@ -1,3 +1,4 @@
+import Image from "next/image"
 import Link from "next/link"
 import { ArrowUpRight } from "lucide-react"
 import { SpatialSceneIsland } from "@/components/sections/hero/SpatialSceneIsland"
@@ -7,7 +8,15 @@ export function HeroSection() {
   return (
     <section id="home" className="relative isolate overflow-hidden bg-[var(--observatory-graphite)] px-3 pb-4 pt-24 sm:px-5 sm:pb-6 sm:pt-28 lg:px-8">
       <div className="hero-premium relative mx-auto min-h-[calc(100svh-7.5rem)] max-w-[1440px] overflow-hidden rounded-[1.75rem] border border-[#203038]/90 bg-[#030506] shadow-[0_26px_64px_-18px_rgba(0,0,0,0.68)] sm:min-h-[720px] lg:grid lg:grid-cols-[1.05fr_1fr] lg:items-center">
-        <div className="absolute inset-0 bg-[url('/images/pascal-hero-environment-v2.png')] bg-cover bg-[62%_center] sm:bg-center" aria-hidden="true" />
+        <Image
+          src="/images/pascal-hero-environment-v2.png"
+          alt=""
+          fill
+          priority
+          sizes="(min-width: 1440px) 1440px, 100vw"
+          className="pointer-events-none object-cover object-[62%_center] sm:object-center"
+          aria-hidden="true"
+        />
         <div className="absolute inset-0 bg-[linear-gradient(90deg,#030506_0%,rgba(3,5,6,0.97)_36%,rgba(3,5,6,0.69)_58%,rgba(3,5,6,0.12)_82%,rgba(3,5,6,0)_100%)] max-lg:bg-[linear-gradient(180deg,rgba(3,5,6,0.92)_0%,rgba(3,5,6,0.84)_54%,rgba(3,5,6,0.22)_100%)]" aria-hidden="true" />
         <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(3,5,6,0.76)_0%,rgba(3,5,6,0.04)_28%,rgba(3,5,6,0.04)_72%,rgba(3,5,6,0.76)_100%)]" aria-hidden="true" />
 

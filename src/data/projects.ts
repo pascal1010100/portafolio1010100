@@ -17,36 +17,40 @@ export type ProjectEvidence = {
 
 export const projects = [
     {
-        title: "Open Narrative",
-        slug: "open-narrative",
-        description: "An AI-powered SaaS product for analyzing drafts, adjusting tone, and turning automatically generated text into more natural writing.",
-        longDescription: "Open Narrative turns a complex technical problem—detecting and refining patterns in AI-generated writing—into a direct editorial experience. The public product combines an editor, content analysis, humanization, accounts, and access plans in one coherent flow.",
+        title: "Mandalas Hostal",
+        slug: "mandalas-hostal",
+        description: "A web experience and operational foundation for two properties, with direct Cloudbeds bookings, PostHog conversion analytics, and a read-only PMS integration.",
+        longDescription: "Mandalas needed to distinguish a social town-center property from a quieter lakeside alternative without fragmenting the brand. The current experience connects each stay to its Cloudbeds booking engine, measures booking and contact intent anonymously, and adds a server-side operational layer for reading inventory and reservations without duplicating the PMS source of truth.",
         challenges: [
-            "Present text analysis and transformation without making the experience difficult to understand.",
-            "Preserve the draft's intent while adjusting tone, length, and mechanical patterns.",
-            "Connect the free experience with authentication and commercial plans clearly."
+            "Communicate two properties with distinct personalities under one brand.",
+            "Connect Cloudbeds booking and operational data without exposing credentials or replicating sensitive information.",
+            "Introduce measurement and automation without compromising performance or mixing the public experience with internal tools."
         ],
         solutions: [
-            "Built a central editor with separate actions for analyzing content and producing a more natural version.",
-            "Designed a simple hierarchy around the text, word limit, and processing status.",
-            "Integrated public access, registration, and pricing flows into a coherent SaaS experience."
+            "Designed a comparative homepage that introduces both properties in the first viewport.",
+            "Connected each property to its Cloudbeds booking engine and implemented a read-only server-side client with a dashboard, room mapping, and operational tools.",
+            "Combined Vercel Analytics and PostHog to measure visits and conversion intent through booking_intent and whatsapp_intent events, without autocapture, personal profiles, or session recordings; Playwright protects critical public journeys."
         ],
-        results: "The product is publicly available with an interactive experience where users can paste text, analyze it, and enter the humanization flow through a focused interface.",
-        technologies: ["Next.js", "TypeScript", "OpenAI API", "Stripe", "Supabase"],
+        results: "The website remains live on its own domain, sends each property to its direct Cloudbeds booking flow, and anonymously measures which property and touchpoint generate booking or WhatsApp contact intent.",
+        technologies: ["Next.js 16", "TypeScript", "Cloudbeds API", "PostHog", "Vercel Analytics", "Playwright"],
         evidence: [
-            { label: "Operational public product", source: "Public product", supports: "The product is publicly available.", url: "https://opennarrative.co/" },
-            { label: "Interactive editor available", source: "Public product", supports: "The public experience includes a text editor.", url: "https://opennarrative.co/" },
-            { label: "Access and pricing flows", source: "Public product", supports: "The product publishes access and pricing options.", url: "https://opennarrative.co/pricing" }
+            { label: "Production domain", source: "Public product", supports: "The hospitality website is live on its own domain.", url: "https://www.mandalashostels.com/" },
+            { label: "Direct Cloudbeds bookings", source: "Public product", supports: "Property pages connect visitors to direct booking flows.", url: "https://www.mandalashostels.com/pueblo" },
+            { label: "Read-only Cloudbeds integration", source: "Public source", supports: "The source includes a read-only Cloudbeds integration layer.", url: "https://github.com/pascal1010100/mandalas/tree/main/src/infrastructure/cloudbeds" },
+            { label: "Analytics and Speed Insights", source: "Public source", supports: "The application installs the documented analytics tooling.", url: "https://github.com/pascal1010100/mandalas/blob/main/src/app/layout.tsx" },
+            { label: "Anonymous PostHog analytics", source: "Public source", supports: "The analytics configuration disables personal profiles and session recording.", url: "https://github.com/pascal1010100/mandalas/blob/main/instrumentation-client.ts" },
+            { label: "Conversion-intent events", source: "Public source", supports: "The implementation defines booking and WhatsApp intent events.", url: "https://github.com/pascal1010100/mandalas/blob/main/src/lib/analytics.ts" },
+            { label: "Critical-route smoke tests", source: "Public source", supports: "Playwright tests cover critical public journeys.", url: "https://github.com/pascal1010100/mandalas/blob/main/tests/e2e/public-site.spec.ts" }
         ] satisfies ProjectEvidence[],
-        verifiedAt: "2026-06-30",
-        role: "Application development and product experience",
-        status: "Public product in operation",
-        image: "/images/opennarrative.png",
-        imageAlt: "Open Narrative homepage with its AI writing editor and primary call to action",
-        github: "",
-        demo: "https://opennarrative.co/",
+        verifiedAt: "2026-07-14",
+        role: "Product, redesign, Cloudbeds integration, and full-stack engineering",
+        status: "Live website · operational integration evolving",
+        image: "/images/mandalas.png",
+        imageAlt: "Mandalas Hostal website introducing its two Lake Atitlán properties",
+        github: "https://github.com/pascal1010100/mandalas",
+        demo: "https://www.mandalashostels.com/",
         featured: true,
-        category: "AI SaaS"
+        category: "Hospitality and operations"
     },
     {
         title: "Nativa Market",
@@ -82,40 +86,36 @@ export const projects = [
         category: "Ecommerce and operations"
     },
     {
-        title: "Mandalas Hostal",
-        slug: "mandalas-hostal",
-        description: "A web experience and operational foundation for two properties, with direct Cloudbeds bookings, PostHog conversion analytics, and a read-only PMS integration.",
-        longDescription: "Mandalas needed to distinguish a social town-center property from a quieter lakeside alternative without fragmenting the brand. The current experience connects each stay to its Cloudbeds booking engine, measures booking and contact intent anonymously, and adds a server-side operational layer for reading inventory and reservations without duplicating the PMS source of truth.",
+        title: "Open Narrative",
+        slug: "open-narrative",
+        description: "An AI-powered SaaS product for analyzing drafts, adjusting tone, and turning automatically generated text into more natural writing.",
+        longDescription: "Open Narrative turns a complex technical problem—detecting and refining patterns in AI-generated writing—into a direct editorial experience. The public product combines an editor, content analysis, humanization, accounts, and access plans in one coherent flow.",
         challenges: [
-            "Communicate two properties with distinct personalities under one brand.",
-            "Connect Cloudbeds booking and operational data without exposing credentials or replicating sensitive information.",
-            "Introduce measurement and automation without compromising performance or mixing the public experience with internal tools."
+            "Present text analysis and transformation without making the experience difficult to understand.",
+            "Preserve the draft's intent while adjusting tone, length, and mechanical patterns.",
+            "Connect the free experience with authentication and commercial plans clearly."
         ],
         solutions: [
-            "Designed a comparative homepage that introduces both properties in the first viewport.",
-            "Connected each property to its Cloudbeds booking engine and implemented a read-only server-side client with a dashboard, room mapping, and operational tools.",
-            "Combined Vercel Analytics and PostHog to measure visits and conversion intent through booking_intent and whatsapp_intent events, without autocapture, personal profiles, or session recordings; Playwright protects critical public journeys."
+            "Built a central editor with separate actions for analyzing content and producing a more natural version.",
+            "Designed a simple hierarchy around the text, word limit, and processing status.",
+            "Integrated public access, registration, and pricing flows into a coherent SaaS experience."
         ],
-        results: "The website remains live on its own domain, sends each property to its direct Cloudbeds booking flow, and anonymously measures which property and touchpoint generate booking or WhatsApp contact intent.",
-        technologies: ["Next.js 16", "TypeScript", "Cloudbeds API", "PostHog", "Vercel Analytics", "Playwright"],
+        results: "The product is publicly available with an interactive experience where users can paste text, analyze it, and enter the humanization flow through a focused interface.",
+        technologies: ["Next.js", "TypeScript", "OpenAI API", "Stripe", "Supabase"],
         evidence: [
-            { label: "Production domain", source: "Public product", supports: "The hospitality website is live on its own domain.", url: "https://www.mandalashostels.com/" },
-            { label: "Direct Cloudbeds bookings", source: "Public product", supports: "Property pages connect visitors to direct booking flows.", url: "https://www.mandalashostels.com/pueblo" },
-            { label: "Read-only Cloudbeds integration", source: "Public source", supports: "The source includes a read-only Cloudbeds integration layer.", url: "https://github.com/pascal1010100/mandalas/tree/main/src/infrastructure/cloudbeds" },
-            { label: "Analytics and Speed Insights", source: "Public source", supports: "The application installs the documented analytics tooling.", url: "https://github.com/pascal1010100/mandalas/blob/main/src/app/layout.tsx" },
-            { label: "Anonymous PostHog analytics", source: "Public source", supports: "The analytics configuration disables personal profiles and session recording.", url: "https://github.com/pascal1010100/mandalas/blob/main/instrumentation-client.ts" },
-            { label: "Conversion-intent events", source: "Public source", supports: "The implementation defines booking and WhatsApp intent events.", url: "https://github.com/pascal1010100/mandalas/blob/main/src/lib/analytics.ts" },
-            { label: "Critical-route smoke tests", source: "Public source", supports: "Playwright tests cover critical public journeys.", url: "https://github.com/pascal1010100/mandalas/blob/main/tests/e2e/public-site.spec.ts" }
+            { label: "Operational public product", source: "Public product", supports: "The product is publicly available.", url: "https://opennarrative.co/" },
+            { label: "Interactive editor available", source: "Public product", supports: "The public experience includes a text editor.", url: "https://opennarrative.co/" },
+            { label: "Access and pricing flows", source: "Public product", supports: "The product publishes access and pricing options.", url: "https://opennarrative.co/pricing" }
         ] satisfies ProjectEvidence[],
-        verifiedAt: "2026-07-14",
-        role: "Product, redesign, Cloudbeds integration, and full-stack engineering",
-        status: "Live website · operational integration evolving",
-        image: "/images/mandalas.png",
-        imageAlt: "Mandalas Hostal website introducing its two Lake Atitlán properties",
-        github: "https://github.com/pascal1010100/mandalas",
-        demo: "https://www.mandalashostels.com/",
+        verifiedAt: "2026-06-30",
+        role: "Application development and product experience",
+        status: "Public product in operation",
+        image: "/images/opennarrative.png",
+        imageAlt: "Open Narrative homepage with its AI writing editor and primary call to action",
+        github: "",
+        demo: "https://opennarrative.co/",
         featured: true,
-        category: "Hospitality and operations"
+        category: "AI SaaS"
     },
     {
         title: "Not Your Money Laundry",
