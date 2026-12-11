@@ -21,40 +21,25 @@ for (const { route, activeLink } of [
   })
 }
 
-test("actualiza la sección activa del menú móvil al recorrer la portada", async ({ page }) => {
+test("permite navegar por la portada en móvil", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 })
   await page.goto("/")
-
-  for (const { id, name } of [
-    { id: "projects", name: "Work" },
-    { id: "services", name: "Services" },
-    { id: "contact", name: "Discuss your project" },
-  ]) {
-    await page.locator(`#${id}`).scrollIntoViewIfNeeded()
-    await page.getByRole("button", { name: "Open menu" }).click()
-    const navigation = page.getByRole("navigation", { name: "Mobile navigation" })
-    await expect(navigation.getByRole("link", { name, exact: true })).toHaveAttribute("aria-current", "location")
-    await expect(navigation.locator("[aria-current]")).toHaveCount(1)
-    await page.keyboard.press("Escape")
+  const navigation = page.getByRole("navigation", { name: "Main navigation" })
+  for (const [name, id] of [["Work", "selected-work"], ["Contact", "contact"]]) {
+    await navigation.getByRole("link", { name, exact: true }).click()
+    await expect(page).toHaveURL(new RegExp("#" + id + "$"))
+    await expect(page.locator("#" + id)).toBeVisible()
   }
 })
 
-test("mantiene el botón de regreso al inicio fuera de la navegación cuando está oculto", async ({
-  page,
-}) => {
-  await page.goto("/")
-
-  const backToTop = page.locator('button[aria-label="Back to top"]')
-
-  await expect(backToTop).toHaveAttribute("aria-hidden", "true")
-  await expect(backToTop).toHaveAttribute("tabindex", "-1")
-  await expect(page.getByRole("button", { name: "Back to top" })).toHaveCount(0)
-
-  await page.evaluate(() => window.scrollTo(0, 500))
-
-  await expect(backToTop).toHaveAttribute("aria-hidden", "false")
-  await expect(backToTop).toHaveAttribute("tabindex", "0")
-  await expect(page.getByRole("button", { name: "Back to top" })).toBeVisible()
+test("permite regresar al inicio desde el footer", async ({ page }) => {
+  await page.goto("/#contact")
+  const link = page.getByRole("link", { name: /Back to top/ })
+  await link.focus()
+  await expect(link).toBeFocused()
+  await page.keyboard.press("Enter")
+  await expect(page).toHaveURL(/#top$/)
+  await expect(page.getByRole("heading", { level: 1 })).toBeInViewport()
 })
 
 test("muestra un foco consistente en los campos del formulario de contacto", async ({

@@ -1,57 +1,5 @@
 import { expect, test } from "@playwright/test"
 
-test("presenta la propuesta y permite navegar por las secciones principales", async ({ page }, testInfo) => {
-  await page.goto("/")
-
-  await expect(page.getByRole("heading", { level: 1 })).toContainText(
-    "Web products built around real business needs.",
-  )
-  const primaryNavigation = page.getByRole("navigation", {
-    name: "Primary navigation",
-  })
-  await expect(primaryNavigation).toBeVisible()
-  await expect(page.locator("#home").getByRole("link", { name: "Discuss your project" })).toHaveAttribute("href", "#contact")
-  await expect(page.getByRole("link", { name: "See selected work" })).toHaveAttribute("href", "#projects")
-  await expect(
-    page.getByRole("heading", { name: "Real work, documented decisions, and evidence you can review" }),
-  ).toBeVisible()
-  await expect(page.locator("#projects article")).toHaveCount(3)
-  await page.locator(".hero-scene canvas").waitFor({ state: "visible" })
-  await page.screenshot({ path: testInfo.outputPath("consolidated-desktop.png") })
-  const sectionOrder = await page.locator("main > section").evaluateAll((sections) =>
-    sections.map((section) => section.id),
-  )
-  expect(sectionOrder).toEqual(["home", "projects", "services", "process", "skills", "about", "contact"])
-  await expect(page.getByRole("link", { name: "View all projects" })).toHaveAttribute(
-    "href",
-    "/projects",
-  )
-})
-
-test("mantiene el recorrido principal usable en móvil y sin overflow horizontal", async ({ page }, testInfo) => {
-  await page.setViewportSize({ width: 390, height: 844 })
-  await page.goto("/")
-
-  const menuButton = page.getByRole("button", { name: "Open menu" })
-  await expect(menuButton).toBeVisible()
-  await menuButton.click()
-  await expect(page.getByRole("navigation", { name: "Mobile navigation" })).toBeVisible()
-  await page.keyboard.press("Escape")
-  await expect(page.getByRole("navigation", { name: "Mobile navigation" })).toBeHidden()
-  await expect(menuButton).toBeFocused()
-  await expect(page.locator(".hero-scene")).toBeVisible()
-
-  const dimensions = await page.evaluate(() => ({
-    clientWidth: document.documentElement.clientWidth,
-    scrollWidth: document.documentElement.scrollWidth,
-    heroHeight: document.querySelector<HTMLElement>("#home")?.getBoundingClientRect().height ?? 0,
-  }))
-  expect(dimensions.scrollWidth).toBeLessThanOrEqual(dimensions.clientWidth)
-  expect(dimensions.heroHeight).toBeLessThanOrEqual(1100)
-  await page.locator(".hero-scene canvas").waitFor({ state: "visible" })
-  await page.screenshot({ path: testInfo.outputPath("consolidated-mobile.png"), fullPage: true })
-})
-
 test("permite saltar la navegación con teclado", async ({ page }) => {
   await page.goto("/")
 
@@ -62,136 +10,6 @@ test("permite saltar la navegación con teclado", async ({ page }) => {
   await expect(page.locator("#main-content")).toBeFocused()
 })
 
-test("respeta la preferencia de movimiento reducido", async ({ page }) => {
-  await page.emulateMedia({ reducedMotion: "reduce" })
-  await page.goto("/")
-
-  const motionPreferences = await page.evaluate(() => {
-    const root = getComputedStyle(document.documentElement)
-    const title = getComputedStyle(document.querySelector(".hero-title")!)
-
-    return {
-      scrollBehavior: root.scrollBehavior,
-      titleAnimation: title.animationName,
-    }
-  })
-
-  expect(motionPreferences.scrollBehavior).toBe("auto")
-  expect(motionPreferences.titleAnimation).toBe("none")
-
-  await page.setViewportSize({ width: 390, height: 844 })
-  await page.getByRole("button", { name: "Open menu" }).click()
-  await expect(page.getByRole("navigation", { name: "Mobile navigation" })).toBeVisible()
-})
-
-test("mantiene el contenido disponible cuando WebGL no puede iniciar", async ({ page }) => {
-  await page.addInitScript(() => {
-    const originalGetContext = HTMLCanvasElement.prototype.getContext
-
-    HTMLCanvasElement.prototype.getContext = function getContext(
-      this: HTMLCanvasElement,
-      contextId: string,
-      ...args: unknown[]
-    ) {
-      if (contextId === "webgl" || contextId === "webgl2") return null
-
-      return originalGetContext.call(this, contextId, ...args)
-    } as typeof HTMLCanvasElement.prototype.getContext
-  })
-
-  await page.goto("/")
-
-  await expect(page.getByRole("heading", { level: 1 })).toBeVisible()
-  await expect(page.getByTestId("spatial-scene-fallback")).toBeVisible()
-  await expect(page.locator("body")).not.toContainText("Application error")
-  await expect(page.locator("#home").getByRole("link", { name: "Discuss your project" })).toBeVisible()
-})
-
-test("renderiza la escena 3D cuando WebGL está disponible", async ({ page }) => {
-  await page.setViewportSize({ width: 1440, height: 900 })
-  await page.goto("/")
-
-  await expect(page.locator(".hero-scene canvas")).toBeVisible({ timeout: 15_000 })
-  await expect(page.getByTestId("spatial-scene-fallback")).toHaveCount(0)
-})
-
-test("anima solo mientras la escena está realmente visible", async ({ page }) => {
-  await page.emulateMedia({ reducedMotion: "no-preference" })
-  await page.setViewportSize({ width: 1440, height: 900 })
-  await page.goto("/")
-
-  const scene = page.locator(".hero-scene")
-  await expect(scene).toHaveAttribute("data-scene-loaded", "true")
-  await expect(scene).toHaveAttribute("data-scene-motion", "running")
-
-  await page.locator("#contact").scrollIntoViewIfNeeded()
-  await expect(scene).toHaveAttribute("data-scene-motion", "paused")
-
-  await page.locator("#home").scrollIntoViewIfNeeded()
-  await expect(scene).toHaveAttribute("data-scene-motion", "running")
-
-  await page.getByRole("button", { name: "Pause motion" }).click()
-  await expect(scene).toHaveAttribute("data-scene-motion", "paused")
-  await page.getByRole("button", { name: "Resume motion" }).click()
-  await expect(scene).toHaveAttribute("data-scene-motion", "running")
-  await page.mouse.move(0, 0)
-  const canvas = scene.locator("canvas")
-  const clip = await canvas.boundingBox()
-  expect(clip).not.toBeNull()
-  const movingBefore = await page.screenshot({ clip: clip! })
-  await page.waitForTimeout(650)
-  const movingAfter = await page.screenshot({ clip: clip! })
-  expect(movingBefore.equals(movingAfter)).toBe(false)
-
-  await page.emulateMedia({ reducedMotion: "reduce" })
-  await expect(scene).toHaveAttribute("data-scene-motion", "reduced")
-  await page.waitForTimeout(250)
-  const stillBefore = await page.screenshot({ clip: clip! })
-  await page.waitForTimeout(650)
-  const stillAfter = await page.screenshot({ clip: clip! })
-  expect(stillBefore.equals(stillAfter)).toBe(true)
-})
-
-test("responde al evento de visibilidad simulada sin fingir una pestaña real", async ({ page }) => {
-  await page.emulateMedia({ reducedMotion: "no-preference" })
-  await page.setViewportSize({ width: 1440, height: 900 })
-  await page.goto("/")
-  const scene = page.locator(".hero-scene")
-  await expect(scene).toHaveAttribute("data-scene-motion", "running")
-  for (const state of ["hidden", "visible"]) {
-    await page.evaluate((visibility) => {
-      Object.defineProperty(document, "visibilityState", { configurable: true, get: () => visibility })
-      document.dispatchEvent(new Event("visibilitychange"))
-    }, state)
-    await expect(scene).toHaveAttribute("data-scene-motion", state === "hidden" ? "paused" : "running")
-  }
-})
-
-test("recompone la escena por viewport sin ligar el encuadre a la calidad", async ({ page }) => {
-  const viewports = [
-    { width: 390, height: 844, composition: "phone", minimumSceneHeight: 300 },
-    { width: 768, height: 1024, composition: "tablet", minimumSceneHeight: 340 },
-    { width: 1024, height: 768, composition: "desktop", minimumSceneHeight: 500 },
-  ]
-
-  for (const viewport of viewports) {
-    await page.setViewportSize({ width: viewport.width, height: viewport.height })
-    await page.goto("/")
-
-    const scene = page.locator(".hero-scene")
-    await expect(scene).toHaveAttribute("data-scene-composition", viewport.composition)
-    await expect(scene.locator("canvas")).toBeVisible({ timeout: 15_000 })
-
-    const dimensions = await scene.evaluate((element) => {
-      const rect = element.getBoundingClientRect()
-      return { height: rect.height, right: rect.right, left: rect.left }
-    })
-    expect(dimensions.height).toBeGreaterThanOrEqual(viewport.minimumSceneHeight)
-    expect(dimensions.left).toBeGreaterThanOrEqual(-32)
-    expect(dimensions.right).toBeLessThanOrEqual(viewport.width + 32)
-    await expect(scene).toHaveAttribute("data-scene-quality", /^(low|standard)$/)
-  }
-})
 
 test("comunica campos obligatorios e instrucciones del formulario", async ({ page }) => {
   await page.goto("/#contact")
@@ -209,72 +27,126 @@ test("comunica campos obligatorios e instrucciones del formulario", async ({ pag
   )
 })
 
-test("mantiene objetivos táctiles y ancho estable en contextos compactos", async ({ page }) => {
-  await page.setViewportSize({ width: 390, height: 844 })
+
+test("keeps content and actions accessible when WebGL is unavailable", async ({ page }) => {
+  await page.addInitScript(() => {
+    const original = HTMLCanvasElement.prototype.getContext
+    HTMLCanvasElement.prototype.getContext = function getContext(
+      this: HTMLCanvasElement,
+      contextId: string,
+      ...args: unknown[]
+    ) {
+      if (contextId === "webgl" || contextId === "webgl2") return null
+      return original.call(this, contextId, ...args)
+    } as typeof HTMLCanvasElement.prototype.getContext
+  })
+
   await page.goto("/")
-
-  const touchTargets = [
-    page.getByRole("button", { name: "Open menu" }),
-    page.locator("#about").getByRole("link", { name: "View GitHub" }),
-    page.locator("#projects").getByRole("link", { name: /Read .* case study/ }).first(),
-    page.locator("#projects").getByRole("link", { name: /Open .* demo/ }).first(),
-    page.locator("#services").getByRole("link", { name: /Discuss / }).first(),
-  ]
-
-  for (const target of touchTargets) {
-    const box = await target.boundingBox()
-    expect(box).not.toBeNull()
-    expect(box?.width).toBeGreaterThanOrEqual(44)
-    expect(box?.height).toBeGreaterThanOrEqual(44)
-  }
-
-  for (const viewport of [
-    { width: 320, height: 568 },
-    { width: 768, height: 1024 },
-    { width: 844, height: 390 },
-  ]) {
-    await page.setViewportSize(viewport)
-    await page.reload()
-
-    const dimensions = await page.evaluate(() => ({
-      clientWidth: document.documentElement.clientWidth,
-      scrollWidth: document.documentElement.scrollWidth,
-    }))
-    expect(dimensions.scrollWidth).toBeLessThanOrEqual(dimensions.clientWidth)
-  }
+  await expect(page.getByRole("heading", { level: 1 })).toBeVisible()
+  await expect(page.getByRole("link", { name: /Explore selected work/ })).toBeVisible()
+  await expect(page.locator("canvas")).toHaveCSS("visibility", "hidden")
+  await expect(page.locator("body")).not.toContainText("Application error")
 })
 
-test("mantiene el hero compacto y sin overflow en tablet", async ({ page }) => {
-  for (const viewport of [
-    { width: 768, height: 1024 },
-    { width: 1023, height: 768 },
-    { width: 1024, height: 768 },
-  ]) {
+test("stops WebGL draws when paused and resumes on demand", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "no-preference" })
+  await page.addInitScript(() => {
+    const original = WebGLRenderingContext.prototype.drawArrays
+    const metrics = { draws: 0 }
+    Object.defineProperty(window, "__continuumMetrics", { value: metrics })
+    WebGLRenderingContext.prototype.drawArrays = function (...args: Parameters<typeof original>) {
+      metrics.draws++
+      return original.apply(this, args)
+    }
+  })
+  await page.goto("/")
+  const pause = page.getByRole("button", { name: "Pause motion" })
+  await expect(pause).toBeVisible({ timeout: 20000 })
+  const draws = () => page.evaluate(() => (window as unknown as { __continuumMetrics: { draws: number } }).__continuumMetrics.draws)
+  await pause.click()
+  await expect(page.getByRole("button", { name: "Play motion" })).toBeVisible()
+  await page.waitForTimeout(300)
+  const paused = await draws()
+  await page.waitForTimeout(500)
+  expect(await draws()).toBe(paused)
+  await page.getByRole("button", { name: "Play motion" }).click()
+  await expect.poll(draws, { timeout: 10000 }).toBeGreaterThan(paused)
+  await page.locator("#contact").scrollIntoViewIfNeeded()
+  await page.waitForTimeout(1500)
+  const offscreen = await draws()
+  await page.waitForTimeout(500)
+  expect(await draws()).toBe(offscreen)
+  await page.locator("h1").scrollIntoViewIfNeeded()
+  await expect.poll(draws, { timeout: 10000 }).toBeGreaterThan(offscreen)
+})
+
+
+test("preserves responsive composition and usable touch targets", async ({ page }, testInfo) => {
+  for (const viewport of [{width:320,height:568},{width:390,height:844},{width:768,height:1024},{width:844,height:390},{width:1023,height:768},{width:1024,height:768},{width:1440,height:900}]) {
     await page.setViewportSize(viewport)
     await page.goto("/")
-
+    await expect(page.getByRole("heading", {level:1})).toBeVisible()
+    await expect(page.locator("canvas")).toBeVisible({timeout:20000})
     const dimensions = await page.evaluate(() => ({
-      clientWidth: document.documentElement.clientWidth,
-      scrollWidth: document.documentElement.scrollWidth,
-      heroHeight: document.querySelector<HTMLElement>("#home")?.getBoundingClientRect().height ?? 0,
+      width:document.documentElement.clientWidth,
+      scroll:document.documentElement.scrollWidth,
+      ratio:document.querySelector("canvas")!.width / document.querySelector("canvas")!.height
     }))
-
-    expect(dimensions.scrollWidth).toBeLessThanOrEqual(dimensions.clientWidth)
-    expect(dimensions.heroHeight).toBeLessThanOrEqual(1100)
-    await expect(page.locator("#home").getByRole("link", { name: "Discuss your project" })).toBeVisible()
-    await expect(page.locator("#home").getByRole("link", { name: "See selected work" })).toBeVisible()
-    await expect(page.locator(".hero-scene")).toBeVisible()
+    expect(dimensions.scroll).toBeLessThanOrEqual(dimensions.width)
+    expect(dimensions.ratio).toBeCloseTo(1.6)
+    for (const target of [page.getByRole("link",{name:"pascal.dev"}),page.getByRole("link",{name:"Contact",exact:true}),page.getByRole("link",{name:"Explore selected work"}),page.locator("#services a").first()]) {
+      const box=await target.boundingBox()
+      expect(box!.height).toBeGreaterThanOrEqual(44)
+      expect(box!.width).toBeGreaterThanOrEqual(44)
+    }
+    if(viewport.width===390||viewport.width===1440) await testInfo.attach("home-"+viewport.width,{body:await page.screenshot({fullPage:true}),contentType:"image/png"})
   }
 })
 
-test("actualiza la navegación activa al recorrer trabajo y contacto", async ({ page }) => {
-  await page.setViewportSize({ width: 1280, height: 800 })
+test("honors initial reduced motion without continuous draws", async ({page}) => {
+  await page.emulateMedia({reducedMotion:"reduce"})
+  await page.addInitScript(()=>{
+    const original=WebGLRenderingContext.prototype.drawArrays
+    let count=0
+    Object.defineProperty(window,"__drawCount",{get:()=>count})
+    WebGLRenderingContext.prototype.drawArrays=function(...args:Parameters<typeof original>){count++;return original.apply(this,args)}
+  })
   await page.goto("/")
+  await expect(page.getByRole("button",{name:"Play motion"})).toBeVisible({timeout:20000})
+  const draws=()=>page.evaluate(()=>Reflect.get(window,"__drawCount") as number)
+  const count=await draws()
+  expect(count).toBeGreaterThan(0)
+  await page.waitForTimeout(800)
+  expect(await draws()).toBe(count)
+  expect(await page.evaluate(()=>getComputedStyle(document.documentElement).scrollBehavior)).toBe("auto")
+})
 
-  const primaryNavigation = page.getByRole("navigation", { name: "Primary navigation" })
-  await page.locator("#projects").scrollIntoViewIfNeeded()
-  await expect(primaryNavigation.getByRole("link", { name: "Work" })).toHaveAttribute("aria-current", "location")
-
-  await page.locator("#contact").scrollIntoViewIfNeeded()
-  await expect(primaryNavigation.getByRole("link", { name: "Discuss your project" })).toHaveAttribute("aria-current", "location")
+test("suspends draws on simulated visibility and live reduced motion", async ({page})=>{
+  await page.emulateMedia({reducedMotion:"no-preference"})
+  await page.addInitScript(()=>{
+    const original=WebGLRenderingContext.prototype.drawArrays
+    let count=0
+    Object.defineProperty(window,"__drawCount",{get:()=>count})
+    WebGLRenderingContext.prototype.drawArrays=function(...args:Parameters<typeof original>){count++;return original.apply(this,args)}
+  })
+  await page.goto("/")
+  await expect(page.getByRole("button",{name:"Pause motion"})).toBeVisible({timeout:20000})
+  const draws=()=>page.evaluate(()=>Reflect.get(window,"__drawCount") as number)
+  const visibility=async(hidden:boolean)=>page.evaluate(value=>{
+    Object.defineProperty(document,"hidden",{configurable:true,get:()=>value})
+    document.dispatchEvent(new Event("visibilitychange"))
+  },hidden)
+  await visibility(true)
+  await page.waitForTimeout(300)
+  const paused=await draws()
+  await page.waitForTimeout(800)
+  expect(await draws()).toBe(paused)
+  await visibility(false)
+  await expect.poll(draws,{timeout:10000}).toBeGreaterThan(paused)
+  await page.emulateMedia({reducedMotion:"reduce"})
+  await expect(page.getByRole("button",{name:"Play motion"})).toBeVisible()
+  await page.waitForTimeout(300)
+  const reduced=await draws()
+  await page.waitForTimeout(800)
+  expect(await draws()).toBe(reduced)
 })

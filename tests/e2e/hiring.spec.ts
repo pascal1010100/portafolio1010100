@@ -34,16 +34,17 @@ test("presenta un perfil profesional verificable y vías de contacto", async ({ 
 test("integra Hiring como ruta secundaria y conserva el CTA comercial", async ({ page }) => {
   await page.goto("/")
 
-  const primaryNavigation = page.getByRole("navigation", { name: "Primary navigation" })
-  await expect(primaryNavigation.getByRole("link", { name: "Hiring" })).toHaveAttribute(
+  const primaryNavigation = page.getByRole("navigation", { name: "Main navigation" })
+  const hiringLink = page.locator("footer").getByRole("link", { name: "Hiring", exact: true })
+  await expect(hiringLink).toHaveAttribute(
     "href",
     "/hiring",
   )
   await expect(
-    primaryNavigation.getByRole("link", { name: "Discuss your project" }),
+    primaryNavigation.getByRole("link", { name: "Contact" }),
   ).toBeVisible()
 
-  await primaryNavigation.getByRole("link", { name: "Hiring" }).click()
+  await hiringLink.click()
   await expect(page).toHaveURL(/\/hiring$/)
   await expect(
     page.getByRole("navigation", { name: "Primary navigation" }).getByRole("link", { name: "Hiring" }),
