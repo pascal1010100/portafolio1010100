@@ -10,8 +10,6 @@ import { cn } from "@/lib/utils"
 const navItems = [
   { id: "projects", name: "Work", homeHref: "#projects", siteHref: "/projects" },
   { id: "services", name: "Services", homeHref: "#services", siteHref: "/#services" },
-  { id: "process", name: "Process", homeHref: "#process", siteHref: "/#process" },
-  { id: "skills", name: "Capabilities", homeHref: "#skills", siteHref: "/#skills" },
   { id: "about", name: "About", homeHref: "#about", siteHref: "/#about" },
 ] as const
 
@@ -69,7 +67,7 @@ export function Navbar({ context = "home" }: NavbarProps) {
   const closeMobileMenu = () => setIsMobileMenuOpen(false)
   const cta = context === "hiring"
     ? { href: "mailto:josemanu0885@gmail.com?subject=Opportunity%20via%20Pascal.dev", short: "Résumé", long: "Request résumé" }
-    : { href: context === "home" ? "#contact" : "/#contact", short: "Contact", long: "Discuss your project" }
+    : { href: context === "home" ? "#contact" : "/#contact", short: "Contact", long: "Let’s talk" }
 
   return (
     <header className={cn(
@@ -109,16 +107,6 @@ export function Navbar({ context = "home" }: NavbarProps) {
               </Link>
             )
           })}
-          <Link
-            href="/hiring"
-            aria-current={context === "hiring" ? "page" : undefined}
-            className={cn(
-              "inline-flex min-h-11 items-center px-2 py-2 text-sm transition xl:px-4",
-              context === "hiring" ? "text-white" : "text-white/55 hover:text-white",
-            )}
-          >
-            Hiring
-          </Link>
           <a
             href={cta.href}
             aria-current={context === "home" && activeSection === "contact" ? "location" : undefined}
@@ -182,17 +170,6 @@ export function Navbar({ context = "home" }: NavbarProps) {
                   </Link>
                 )
               })}
-              <Link
-                href="/hiring"
-                onClick={closeMobileMenu}
-                aria-current={context === "hiring" ? "page" : undefined}
-                className={cn(
-                  "rounded-xl px-4 py-3 text-base font-medium transition hover:bg-white/[0.06] hover:text-white",
-                  context === "hiring" ? "bg-white/[0.06] text-white underline decoration-[#89cdff] underline-offset-8" : "text-white/75",
-                )}
-              >
-                Hiring
-              </Link>
               <a href={cta.href} aria-current={context === "home" && activeSection === "contact" ? "location" : undefined} onClick={context === "home" ? () => handleHomeAnchor("#contact") : closeMobileMenu} className="mt-2 rounded-xl bg-[#ecfeff] px-4 py-3 text-center font-semibold text-[#030506]">
                 {cta.long}
               </a>

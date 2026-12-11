@@ -22,9 +22,9 @@ const processSteps = [
 
 export function ProcessSection() {
   return (
-    <SectionContainer id="process" className="border-t border-white/10 py-16 sm:py-20 lg:py-32">
+    <SectionContainer id="process" className="py-16 sm:py-20 lg:py-32">
       <SectionHeader
-        subtitle="03 — How I work"
+        subtitle="Our approach"
         title="A clear path from need to launch"
         description="I use a scoped, evidence-led process to reduce uncertainty and keep the work focused on the highest-value outcome."
         className="sm:mb-10 lg:mb-14"
