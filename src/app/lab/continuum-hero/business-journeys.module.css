@@ -1,0 +1,53 @@
+.section { position: relative; isolation: isolate; background: linear-gradient(180deg,#0a1119,#060b10 50%,#0a1119); padding: clamp(3rem,7vw,6rem) 0; }
+.inner { width: 88%; max-width: 1440px; margin: auto; }
+.eyebrow { font-size: 11px; letter-spacing: .12em; color: #8ecedc; margin-bottom: 1rem; }
+.heading { font-size: clamp(2.2rem,5.3vw,5rem); max-width: 18ch; line-height: 1.04; letter-spacing: -.055em; font-weight: 500; margin-bottom: clamp(1.5rem,4vw,3rem); }
+.layout { display: grid; gap: clamp(1.5rem,3.5vw,4rem); grid-template-columns: .8fr 1.4fr; align-items: start; }
+.choices { border-top: 1px solid #ffffff25; }
+.choice { width: 100%; display: flex; justify-content: space-between; align-items: center; text-align: left; min-height: 64px; padding: 1rem .5rem; border-bottom: 1px solid #ffffff25; color: #aabdc7; transition: color .25s, background .25s; gap: 1rem; }
+.choice[aria-pressed="true"] { color: #f1f8fb; background: linear-gradient(90deg,#8ecedc18,transparent); box-shadow: inset 2px 0 #8ecedc; padding-left: 1rem; }
+.choice:hover { color: white; }
+.choiceText { font-size: clamp(1.15rem,2vw,1.65rem); letter-spacing: -.03em; }
+.arrow { color: #8ecedc; }
+.panel { --light: 142,206,220; min-width: 0; }
+.panel[data-journey="store"] { --light: 200,169,120; }
+.panel[data-journey="operations"] { --light: 164,153,220; }
+.scene {
+  position: relative; isolation: isolate; overflow: clip;
+  display: grid; place-items: center; padding: clamp(.9rem,3.5vw,2.8rem);
+  background: radial-gradient(ellipse at 50% 58%,rgba(var(--light),.26),transparent 68%), linear-gradient(145deg,#101923,#04080d);
+  border: 1px solid rgba(var(--light),.27);
+  perspective: 1400px;
+}
+.scene::after {
+  content: ""; position: absolute; z-index: -1; inset: 66% -20% -38%;
+  background: repeating-linear-gradient(90deg,rgba(var(--light),.12) 0 1px,transparent 1px 12%),repeating-linear-gradient(0deg,rgba(var(--light),.12) 0 1px,transparent 1px 14%);
+  transform: perspective(360px) rotateX(62deg);
+  mask-image: radial-gradient(ellipse,black,transparent 68%);
+  pointer-events: none;
+}
+.halo { position:absolute; z-index:-1; inset:9%; background:radial-gradient(ellipse,rgba(var(--light),.14),transparent 72%); pointer-events:none; }
+.preview {
+  width:100%; min-width:0; display:block; background:#0a1119;
+  border:1px solid rgba(var(--light),.55);
+  box-shadow: 0 22px 55px #0009,0 0 36px rgba(var(--light),.15);
+  transform: rotateX(2deg); animation: emerge .55s cubic-bezier(.2,.8,.2,1) both;
+  transition: border-color .2s ease, box-shadow .3s ease;
+}
+.preview:hover { border-color:rgba(var(--light),.95); box-shadow:0 22px 55px #0009,0 0 42px rgba(var(--light),.28); }
+.windowBar { display:flex; justify-content:space-between; align-items:center; gap:.5rem; padding:.7rem .75rem; font-size:.7rem; color:#e1edf2; }
+.windowDots { display:flex; gap:4px; }
+.windowDots i { width:5px; height:5px; border-radius:50%; background:rgba(var(--light),.65); }
+.previewMedia { aspect-ratio:16/10; overflow:hidden; display:grid; place-items:center; background:#04080c; }
+.previewImage { display:block; width:100%; height:100%; object-fit:contain; }
+.previewCaption { display:block; padding:.8rem; color:#d6e5eb; font-size:.8rem; line-height:1.4; }
+.copy { padding-top:1.25rem; }
+.copy h3 { font-size:1.45rem; letter-spacing:-.03em; font-weight:500; }
+.copy p { margin:.5rem 0 1rem; color:#b1c1ca; font-size:.95rem; line-height:1.65; max-width:50ch; }
+.copy ul { border-top:1px solid #ffffff20; }
+.copy a { display:flex; min-height:44px; gap:1rem; justify-content:space-between; align-items:center; border-bottom:1px solid #ffffff20; color:#c5dce4; font-size:.85rem; padding:.5rem 0; }
+.copy a:hover { color:white; }
+.copy .contactLink { margin-top: .8rem; color:#edf4f7; border-bottom-color:rgba(var(--light),.7); }
+@keyframes emerge { from { opacity:.35; transform:translateY(10px) scale(.97); } to { opacity:1; transform:none; } }
+@media(max-width: 760px) { .layout { grid-template-columns:1fr; gap:1.2rem; } .choice { min-height:54px; padding:.8rem .5rem; } .scene { padding: .75rem; } .preview { transform:none; } .windowBar { padding:.6rem .65rem; } }
+@media(prefers-reduced-motion:reduce) { .preview { animation:none; transform:none; transition:none; } .choice { transition:none; } }

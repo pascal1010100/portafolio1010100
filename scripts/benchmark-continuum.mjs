@@ -31,7 +31,7 @@ try {
           });
           const response=await page.goto(urls[index],{waitUntil:"load"});
           if(!response?.ok())throw new Error("HTTP "+response?.status());
-          await page.locator("h1").filter({hasText:"Digital experiences with intention"}).waitFor();
+          await page.locator("h1").filter({hasText:/Digital experiences with intention|Websites and digital tools for your business/}).waitFor();
           await page.waitForTimeout(2000);
           const start=await page.evaluate(()=>({draws:window.__bench.draws,time:performance.now()}));
           await page.waitForTimeout(4000);

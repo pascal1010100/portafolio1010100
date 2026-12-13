@@ -92,7 +92,7 @@ export default function ContinuumContactForm() {
                 maxLength={4000}
                 aria-describedby="contact-message-hint contact-message-privacy"
                 className="w-full rounded-sm border border-white/10 bg-black/40 px-4 py-4 text-white placeholder:text-white/55 focus-visible:border-white/30"
-                placeholder="Include the goal, the current process or product, who will use it, your expected timeline, and any useful links."
+                placeholder="For example: I run a small hotel and want guests to book on my website."
                 value={form.message}
                 onChange={(e) => setForm({ ...form, message: e.target.value })}
               />

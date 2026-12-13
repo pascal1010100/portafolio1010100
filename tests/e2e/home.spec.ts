@@ -99,7 +99,12 @@ test("preserves responsive composition and usable touch targets", async ({ page 
       expect(box!.height).toBeGreaterThanOrEqual(44)
       expect(box!.width).toBeGreaterThanOrEqual(44)
     }
-    if(viewport.width===390||viewport.width===1440) await testInfo.attach("home-"+viewport.width,{body:await page.screenshot({fullPage:true}),contentType:"image/png"})
+    if(viewport.width===390||viewport.width===1440) {
+      for (const section of ["#main-content", "#expertise", "#selected-work article", "#contact"]) {
+        await page.locator(section).first().scrollIntoViewIfNeeded()
+        await testInfo.attach("home-"+viewport.width+"-"+section.replace(/[^a-z]/g,""),{body:await page.screenshot(),contentType:"image/png"})
+      }
+    }
   }
 })
 
@@ -149,4 +154,18 @@ test("suspends draws on simulated visibility and live reduced motion", async ({p
   const reduced=await draws()
   await page.waitForTimeout(800)
   expect(await draws()).toBe(reduced)
+})
+
+test("gives the mobile hero a visible visual stage without hiding the business message", async ({page}) => {
+  await page.setViewportSize({width:390,height:844})
+  await page.goto("/")
+  const hero = page.locator("[data-continuum-surface]")
+  const canvas = hero.locator("canvas")
+  await expect(canvas).toBeVisible({timeout:20000})
+  const bounds = await canvas.boundingBox()
+  const surface = await hero.boundingBox()
+  expect(bounds!.height).toBeGreaterThan(240)
+  expect(bounds!.height).toBeLessThan(surface!.height * .6)
+  await expect(page.getByRole("link",{name:/Tell us your idea/})).toBeInViewport()
+  await expect(page.getByRole("heading",{level:1})).toBeInViewport()
 })

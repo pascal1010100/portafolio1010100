@@ -6,7 +6,7 @@ test("connects Continuum, selected projects, and contact without leaving the pre
   await page.setViewportSize({ width: 1440, height: 900 })
   await page.goto(route)
 
-  await expect(page.getByRole("heading", { level: 1 })).toContainText("Digital experiences with intention")
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("Websites and digital tools for your business")
   await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", /noindex/)
 
   const navigation = page.getByRole("navigation", { name: "Main navigation" })
@@ -26,8 +26,11 @@ test("connects Continuum, selected projects, and contact without leaving the pre
 
   await navigation.getByRole("link", { name: /Contact/ }).click()
   await expect(page).toHaveURL(/#contact$/)
-  await expect(page.getByRole("heading", { name: /What shall we build/ })).toBeVisible()
-  await testInfo.attach("continuum-desktop", { body: await page.screenshot({ fullPage: true }), contentType: "image/png" })
+  await expect(page.getByRole("heading", { name: /Tell us about your business/ })).toBeVisible()
+  for (const section of ["#main-content", "#expertise", "#selected-work article", "#contact"]) {
+    await page.locator(section).first().scrollIntoViewIfNeeded()
+    await testInfo.attach("continuum-desktop-" + section.replace(/[^a-z]/g, ""), { body: await page.screenshot(), contentType: "image/png" })
+  }
 })
 
 test("preserves a readable layout without horizontal overflow on compact screens", async ({ page }, testInfo) => {
@@ -50,7 +53,10 @@ test("preserves a readable layout without horizontal overflow on compact screens
   }
   await page.setViewportSize({ width: 390, height: 844 })
   await page.goto(route)
-  await testInfo.attach("continuum-mobile", { body: await page.screenshot({ fullPage: true }), contentType: "image/png" })
+  for (const section of ["#main-content", "#expertise", "#selected-work article", "#contact"]) {
+    await page.locator(section).first().scrollIntoViewIfNeeded()
+    await testInfo.attach("continuum-mobile-" + section.replace(/[^a-z]/g, ""), { body: await page.screenshot(), contentType: "image/png" })
+  }
 })
 
 test("keeps content and actions accessible when WebGL is unavailable", async ({ page }) => {
@@ -103,4 +109,50 @@ test("stops WebGL draws when paused and resumes on demand", async ({ page }) => 
   expect(await draws()).toBe(offscreen)
   await page.locator("h1").scrollIntoViewIfNeeded()
   await expect.poll(draws, { timeout: 10000 }).toBeGreaterThan(offscreen)
+})
+
+test("responds to a pointer and scroll through the existing WebGL scene", async ({ page }) => {
+  await page.setViewportSize({ width: 1200, height: 800 })
+  await page.emulateMedia({ reducedMotion: "no-preference" })
+  await page.addInitScript(() => {
+    const original = WebGLRenderingContext.prototype.uniform4f
+    const metrics = { strength: 0, progress: 0 }
+    Object.defineProperty(window, "__continuumGesture", { value: metrics })
+    WebGLRenderingContext.prototype.uniform4f = function (...args: Parameters<typeof original>) {
+      metrics.strength = args[3]
+      metrics.progress = args[4]
+      return original.apply(this, args)
+    }
+  })
+  await page.goto(route)
+  await expect(page.getByRole("button", { name: "Pause motion" })).toBeVisible({ timeout: 20000 })
+  const gesture = () => page.evaluate(() => (window as unknown as { __continuumGesture: { strength: number; progress: number } }).__continuumGesture)
+  await page.mouse.move(950, 380)
+  await expect.poll(async () => (await gesture()).strength).toBeGreaterThan(0.3)
+  await page.evaluate(() => window.scrollTo({ top: 300, behavior: "instant" }))
+  await expect.poll(async () => (await gesture()).progress).toBeGreaterThan(0.15)
+  await page.getByRole("button", { name: "Pause motion" }).click()
+  await expect(page.getByRole("button", { name: "Play motion" })).toBeVisible()
+})
+
+test("reduced motion keeps the interaction still by default", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" })
+  await page.goto(route)
+  await expect(page.getByRole("button", { name: "Play motion" })).toBeVisible({ timeout: 20000 })
+  await page.mouse.move(700, 300)
+  await expect(page.getByRole("button", { name: "Play motion" })).toBeVisible()
+})
+
+test("exhibits three full-width project chapters with accessible case-study links", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 })
+  await page.goto(route)
+  const chapters = page.locator("[data-gallery-chapter]")
+  await expect(chapters).toHaveCount(3)
+  const first = chapters.first()
+  await first.scrollIntoViewIfNeeded()
+  const geometry = await first.boundingBox()
+  expect(geometry?.width ?? 0).toBeGreaterThan(1300)
+  await expect(first.getByRole("link", { name: "View Mandalas Hostal case study" })).toHaveAttribute("href", "/projects/mandalas-hostal")
+  await page.emulateMedia({ reducedMotion: "reduce" })
+  await expect(first.locator("div").first()).toHaveCSS("position", "static")
 })

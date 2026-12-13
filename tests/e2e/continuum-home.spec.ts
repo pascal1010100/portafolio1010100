@@ -2,7 +2,7 @@ import { expect, test } from "@playwright/test"
 
 test("publishes Continuum at the indexable homepage", async ({ page }) => {
   await page.goto("/")
-  await expect(page.getByRole("heading", { level: 1 })).toContainText("Digital experiences with intention")
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("Websites and digital tools for your business")
   await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", /^index,\s*follow/)
   await expect(page.locator("#selected-work article")).toHaveCount(3)
   await expect(page.getByRole("link", { name: /Explore all work/ })).toHaveAttribute("href", "/projects")
