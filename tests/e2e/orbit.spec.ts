@@ -6,7 +6,7 @@ for(const viewport of [{width:1440,height:900},{width:390,height:844},{width:320
   test("Orbit keeps a clear and usable business journey at "+viewport.width,async({page},testInfo)=>{
     await page.setViewportSize(viewport);
     await page.goto(route);
-    await expect(page.getByRole("heading",{level:1})).toHaveText(/Make your\\s*next idea\\s*real\\./);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(/Make your\s*next idea\s*real\./);
     await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content",/noindex/);
     await expect(page.getByRole("link",{name:"Tell us your idea"})).toBeVisible();
     await expect(page.locator("#work article")).toHaveCount(3);
