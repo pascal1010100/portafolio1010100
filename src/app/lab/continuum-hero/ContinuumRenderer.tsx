@@ -117,7 +117,7 @@ export default function ContinuumRenderer(){
  const onPointer=(event:PointerEvent)=>{
  if(event.pointerType==="touch"&&event.type==="pointermove")return;
  if(!params.current.motion)return;
- const bounds=hero.getBoundingClientRect();
+ const bounds=c.getBoundingClientRect();
  target.x=clamp((event.clientX-bounds.left)/Math.max(1,bounds.width)-.5,-.5,.5);
  target.y=clamp(.5-(event.clientY-bounds.top)/Math.max(1,bounds.height),-.5,.5);
  target.strength=event.pointerType==="touch"?.75:1;
@@ -261,25 +261,25 @@ export default function ContinuumRenderer(){
  },[]);
  return (
  <div ref={surface} data-continuum-surface className="relative isolate flex min-h-[100svh] flex-col overflow-hidden bg-[#030609] text-[#edf4f7]">
- <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-30 bg-[#030609]" style={{backgroundImage:"radial-gradient(ellipse at 85% 62%, #263d50 0%, transparent 48%), radial-gradient(ellipse at 72% 30%, #36334b 0%, transparent 42%), linear-gradient(125deg, #030609 35%, #13232e 68%, #080e18 100%)"}}/>
- <canvas ref={canvas} width={960} height={600} aria-hidden="true" className="pointer-events-none absolute inset-0 -z-20 h-full w-full object-cover object-[76%_center] sm:object-center" style={{visibility:error||!ready?"hidden":"visible"}}/>
- <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 bg-[linear-gradient(90deg,rgba(3,6,9,.94),rgba(3,6,9,.65)_36%,rgba(3,6,9,.03)_100%)]"/>
- <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-t from-[#0a1119] via-transparent to-transparent"/>
- <header className="mx-auto flex w-[88%] max-w-[1440px] items-center justify-between gap-4 border-b border-white/10 py-7">
+ <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 top-[42%] -z-30 bg-[#030609] sm:top-0" style={{backgroundImage:"radial-gradient(ellipse at 85% 62%, #263d50 0%, transparent 48%), radial-gradient(ellipse at 72% 30%, #36334b 0%, transparent 42%), linear-gradient(125deg, #030609 35%, #13232e 68%, #080e18 100%)"}}/>
+ <canvas ref={canvas} width={960} height={600} aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 -z-20 h-[49%] w-full object-cover object-[76%_center] sm:inset-0 sm:h-full sm:object-center" style={{visibility:error||!ready?"hidden":"visible"}}/>
+ <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 bg-[linear-gradient(180deg,#030609_0%,#030609_37%,rgba(3,6,9,.72)_49%,transparent_72%)] sm:bg-[linear-gradient(90deg,rgba(3,6,9,.94),rgba(3,6,9,.65)_36%,rgba(3,6,9,.03)_100%)]"/>
+ <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 -z-10 h-[16%] bg-gradient-to-t from-[#0a1119] to-transparent sm:inset-0 sm:h-full sm:via-transparent"/>
+ <header className="mx-auto flex w-[88%] max-w-[1440px] items-center justify-between gap-4 border-b border-white/10 py-3 sm:py-7">
  <Link href="#top" aria-label="pascal.dev" className="inline-flex min-h-11 shrink-0 items-center text-lg font-semibold tracking-[.12em] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4">pascal<span className="text-[#8ecedc]">.</span>dev</Link>
  <nav aria-label="Main navigation" className="flex items-center gap-3 text-xs text-[#bacbd4] sm:gap-8 sm:text-sm"><Link href="#selected-work" className="inline-flex min-h-11 items-center py-3 transition-colors hover:text-white focus-visible:outline focus-visible:outline-2">Work</Link><Link href="#expertise" className="hidden min-h-11 items-center transition-colors hover:text-white focus-visible:outline focus-visible:outline-2 sm:inline-flex">Services</Link><Link href="#contact" className="inline-flex min-h-11 items-center gap-2 border-b border-[#8ecedc]/50 py-2 text-[#edf4f7] hover:border-[#8ecedc] focus-visible:outline focus-visible:outline-2">Contact <span aria-hidden="true">↗</span></Link></nav>
  </header>
- <section id="main-content" tabIndex={-1} className="mx-auto flex w-[88%] max-w-[1440px] flex-1 flex-col items-start justify-center py-12 sm:py-20">
- <p className="mb-6 text-[10px] tracking-[.24em] text-[#8ecedc]">WEB DESIGN & DEVELOPMENT</p>
- <h1 className="max-w-[15ch] text-[clamp(2.4rem,5.8vw,5.8rem)] font-medium leading-[1.04] tracking-[-.055em]">Websites and digital tools for your business<span className="text-[#8ecedc]">.</span></h1>
- <p className="mb-8 mt-6 max-w-[36ch] text-sm leading-relaxed text-[#b1c1ca] sm:text-base">Get more from your website, sell online, or make everyday work simpler. We design and build the right tools for you.</p>
+ <section id="main-content" tabIndex={-1} className="mx-auto flex w-[88%] max-w-[1440px] flex-1 flex-col items-start justify-start pb-[clamp(7rem,24svh,16rem)] pt-9 sm:justify-center sm:py-20">
+ <p className="mb-4 text-[10px] tracking-[.18em] text-[#8ecedc] sm:mb-6">WEB DESIGN & DEVELOPMENT</p>
+ <h1 className="max-w-[15ch] text-[clamp(2.15rem,5.8vw,5.8rem)] font-medium leading-[1.04] tracking-[-.055em]">Websites and digital tools for your business<span className="text-[#8ecedc]">.</span></h1>
+ <p className="mb-5 mt-4 max-w-[36ch] text-sm leading-relaxed text-[#c3d1d8] sm:mb-8 sm:mt-6 sm:text-base">Get more from your website, sell online, or make everyday work simpler. We design and build the right tools for you.</p>
  <div className="flex flex-wrap items-center gap-3 sm:gap-5">
  <Link href="#contact" className="inline-flex min-h-12 items-center gap-4 rounded-sm bg-[#edf4f7] px-5 py-3 text-sm font-medium text-[#030609] transition-colors hover:bg-[#c5e8ee] focus-visible:outline focus-visible:outline-2">Tell us your idea <span aria-hidden="true">↗</span></Link>
  <Link href="#selected-work" className="inline-flex min-h-12 items-center gap-3 px-2 py-3 text-sm text-[#edf4f7] hover:text-[#8ecedc] focus-visible:outline focus-visible:outline-2">Explore selected work <span aria-hidden="true">↓</span></Link>
  </div>
  </section>
- <footer className="mx-auto flex w-[88%] max-w-[1440px] flex-wrap items-center justify-between gap-4 border-t border-white/15 py-5 text-[9px] tracking-[.15em] text-[#a0b5bf]">
- <Link href="#expertise" className="inline-flex min-h-11 items-center gap-3 hover:text-white focus-visible:outline focus-visible:outline-2">HOW WE CAN HELP <span aria-hidden="true">↓</span></Link><span>GUATEMALA / WORLDWIDE</span>
+ <footer className="mx-auto flex w-[88%] max-w-[1440px] flex-wrap items-center justify-between gap-2 border-t border-white/15 py-2 text-[9px] sm:gap-4 sm:py-5 tracking-[.15em] text-[#a0b5bf]">
+ <Link href="#expertise" className="inline-flex min-h-11 items-center gap-3 hover:text-white focus-visible:outline focus-visible:outline-2">HOW WE CAN HELP <span aria-hidden="true">↓</span></Link><span className="hidden sm:inline">GUATEMALA / WORLDWIDE</span>
  <button type="button" disabled={!ready||!!error} aria-hidden={!ready||!!error} className="min-h-11 w-[112px] shrink-0 px-2 text-[#c5dce4] focus-visible:outline focus-visible:outline-2" style={{visibility:ready&&!error?"visible":"hidden"}} onClick={()=>setMotion(motion===0?22:0)}>{motion===0?"Play motion":"Pause motion"}</button>
  </footer>
  </div>

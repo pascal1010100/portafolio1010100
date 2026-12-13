@@ -158,7 +158,7 @@
   .stageCaption { grid-template-columns: 1fr; gap: .9rem; }
   .projectDetails { justify-self: start; }
   .screen, .image { max-height: none; }
-  .screen { transform: none; }
+  .screen { transform: scale(calc(.975 + var(--travel) * .025)); }
   .introBottom span { display: none; }
   .stageHeader { font-size: 9px; }
 }

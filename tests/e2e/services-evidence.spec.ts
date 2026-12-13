@@ -16,6 +16,11 @@ for (const viewport of [{width:1440,height:900},{width:320,height:568}]) {
       await button.click()
       await expect(button).toHaveAttribute("aria-pressed", "true")
       await expect(services.getByRole("heading", {name:item.service})).toBeVisible()
+      const example = services.getByRole("link", {name:/Explore example:/})
+      await expect(example).toBeVisible()
+      await expect(example.locator("img")).toBeVisible()
+      await expect(example).toHaveAttribute("href",item.cases[item.goal === "Get more customers" ? 1 : 0][1])
+      await expect(services.getByRole("link",{name:/Let’s talk about your business/})).toHaveAttribute("href","#contact")
       const evidence = services.getByRole("list", {name:"Related projects"})
       await expect(evidence.getByRole("link")).toHaveCount(2)
       for (const [name,href] of item.cases) {
