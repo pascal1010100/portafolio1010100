@@ -8,6 +8,8 @@ const selection = [{slug:"mandalas-hostal",image:mandalas},{slug:"nativa-market"
 import ContinuumRenderer from "./ContinuumRenderer";
 import ContinuumContactForm from "./ContinuumContactForm";
 import styles from "./continuum-atmosphere.module.css";
+import gallery from "./continuum-gallery.module.css";
+import GalleryMotion from "./GalleryMotion";
 
 export default function ContinuumHome(){
  return (
@@ -16,30 +18,30 @@ export default function ContinuumHome(){
  <ContinuumRenderer />
  <div className="relative isolate">
  <div aria-hidden="true" className={styles.atmosphere}/>
- <section id="selected-work" aria-labelledby="work-title" className="mx-auto w-[88%] max-w-[1440px] scroll-mt-8 pb-24 pt-20 sm:pb-32 sm:pt-32">
- <div className="mb-12 grid items-end gap-6 sm:mb-16 lg:grid-cols-[1.6fr_1fr]">
- <div><p className="mb-6 text-[11px] font-medium tracking-[.19em] text-[#8ecedc]">02 — SELECTED WORK</p><h2 id="work-title" className="max-w-[12ch] text-balance text-[clamp(2.8rem,6.5vw,6.5rem)] font-medium leading-[1.02] tracking-[-.055em]">From thought to form<span className="text-[#8ecedc]">.</span></h2></div>
- <p className="max-w-[34ch] text-[15px] leading-[1.75] text-[#b1c1ca] sm:text-base lg:justify-self-end">Digital experiences built around real businesses and real needs.</p>
+ <section id="selected-work" aria-labelledby="work-title" className={gallery.exhibition}>
+ <div className={gallery.intro}>
+ <p className={gallery.eyebrow}>02 — SELECTED WORK <span> / 001—003</span></p>
+ <h2 id="work-title" className={gallery.introTitle}>From thought<br/>to form<span>.</span></h2>
+ <div className={gallery.introBottom}><p>Digital experiences built around real businesses and real needs.</p><span aria-hidden="true">SCROLL TO EXPLORE ↓</span></div>
  </div>
- <div aria-hidden="true" className={`${styles.horizon} mb-14 sm:mb-24`}/>
- <div className="grid gap-y-16 sm:gap-y-24 lg:gap-y-32">
- {selection.map((item,index)=>{const project=projects.find(p=>p.slug===item.slug);if(!project)return null;return <article key={item.slug}>
- <Link href={`/projects/${project.slug}`} className="group grid min-w-0 items-center gap-7 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-8 lg:grid-cols-12 lg:gap-10">
- <div className={`min-w-0 lg:col-span-8 ${index%2===0?"lg:col-start-5 lg:row-start-1":"lg:col-start-1 lg:row-start-1"}`}>
- <div className={`${styles.projectFrame} relative overflow-hidden rounded-sm bg-[#0b151e]`}><Image src={item.image} alt={project.imageAlt} sizes="(min-width: 1024px) 59vw, 88vw" className="block h-auto w-full motion-safe:transition-transform motion-safe:duration-700 motion-safe:group-hover:scale-[1.015]"/></div>
+ <GalleryMotion className={gallery.track}>
+ {selection.map((item,index)=>{const project=projects.find(p=>p.slug===item.slug);if(!project)return null;return <article key={item.slug} id={`exhibit-${item.slug}`} data-gallery-chapter data-tone={index} className={gallery.chapter}>
+ <div className={gallery.stage}>
+ <div aria-hidden="true" className={gallery.ambient}/>
+ <div aria-hidden="true" className={gallery.number}>{String(index+1).padStart(2,"0")}</div>
+ <div className={gallery.stageHeader}><span>PASCAL.DEV / SELECTED WORK</span><span>{String(index+1).padStart(2,"0")} — 03</span></div>
+ <Link href={`/projects/${project.slug}`} className={gallery.screenLink} aria-label={`View ${project.title} case study`}>
+ <div className={gallery.screen}><Image src={item.image} alt={project.imageAlt} sizes="(min-width: 1440px) 1050px, (min-width: 900px) 75vw, 94vw" className={gallery.image}/></div>
+ <span aria-hidden="true" className={gallery.screenArrow}>↗</span>
+ </Link>
+ <div className={gallery.stageCaption}>
+ <div><p className={gallery.category}>{project.category}</p><h3 className={gallery.projectTitle}>{project.title}</h3></div>
+ <div className={gallery.projectDetails}><p>{project.description}</p><Link href={`/projects/${project.slug}`} className={gallery.caseLink}>CASE STUDY <span aria-hidden="true">↗</span></Link></div>
  </div>
- <div className={`min-w-0 border-b border-white/15 pb-7 lg:col-span-4 lg:pb-10 ${index%2===0?"lg:col-start-1 lg:row-start-1":"lg:col-start-9 lg:row-start-1"}`}>
- <p className="mb-4 text-[11px] font-medium tracking-[.15em] text-[#8ecedc]"><span className="mr-3 tabular-nums text-[#edf4f7]">{String(index+1).padStart(2,"0")}</span><span aria-hidden="true" className="mr-3 text-white/30">/</span>{project.category}</p>
- <h3 className="text-[clamp(1.8rem,3.5vw,3.5rem)] font-medium leading-[1.05] tracking-[-.045em]">{project.title}</h3>
- <p className="mt-4 max-w-[38ch] text-[15px] leading-[1.75] text-[#b1c1ca] sm:text-base">{project.description}</p>
- <span className="mt-8 inline-flex min-h-11 items-center gap-4 border-b border-[#8ecedc]/30 pb-1 text-xs font-medium tracking-[.12em] text-[#c5dce4] transition-colors group-hover:border-[#8ecedc] group-hover:text-white">CASE STUDY <span aria-hidden="true" className="text-lg text-[#8ecedc] motion-safe:transition-transform motion-safe:group-hover:translate-x-1 motion-safe:group-hover:-translate-y-1">↗</span></span>
- </div>
- </Link></article>})}
- </div>
- <div className="mt-16 flex flex-wrap items-center justify-between gap-5 border-t border-white/15 pt-6 sm:mt-24">
- <span className="text-[11px] font-medium tracking-[.15em] text-[#a0b5bf]">SELECTED PROJECTS / 003</span>
- <Link href="/projects" className="inline-flex min-h-11 items-center gap-4 text-sm text-[#c5dce4] hover:text-white focus-visible:outline focus-visible:outline-2">Explore all work <span aria-hidden="true">↗</span></Link>
- </div>
+ <div aria-hidden="true" className={gallery.progress}><i/><i/><i/></div>
+ </div></article>})}
+ </GalleryMotion>
+ <div className={gallery.outro}><span>SELECTED PROJECTS / 003</span><Link href="/projects">Explore all work <span aria-hidden="true">↗</span></Link></div>
  </section>
  <section id="expertise" aria-labelledby="expertise-title" className="mx-auto w-[88%] max-w-[1440px] scroll-mt-8 border-t border-white/10 py-24 sm:py-36">
  <p className="mb-8 text-[11px] font-medium tracking-[.19em] text-[#8ecedc]">03 — EXPERTISE</p>

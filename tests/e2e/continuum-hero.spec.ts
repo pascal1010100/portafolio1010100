@@ -136,3 +136,17 @@ test("reduced motion keeps the interaction still by default", async ({ page }) =
   await page.mouse.move(700, 300)
   await expect(page.getByRole("button", { name: "Play motion" })).toBeVisible()
 })
+
+test("exhibits three full-width project chapters with accessible case-study links", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 })
+  await page.goto(route)
+  const chapters = page.locator("[data-gallery-chapter]")
+  await expect(chapters).toHaveCount(3)
+  const first = chapters.first()
+  await first.scrollIntoViewIfNeeded()
+  const geometry = await first.boundingBox()
+  expect(geometry?.width ?? 0).toBeGreaterThan(1300)
+  await expect(first.getByRole("link", { name: "View Mandalas Hostal case study" })).toHaveAttribute("href", "/projects/mandalas-hostal")
+  await page.emulateMedia({ reducedMotion: "reduce" })
+  await expect(first.locator("div").first()).toHaveCSS("position", "static")
+})
