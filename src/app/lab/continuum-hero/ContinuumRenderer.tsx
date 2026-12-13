@@ -5,6 +5,8 @@ import { useEffect, useRef, useState } from "react";
 const fragment = `precision highp float;
 uniform vec2 res;
 uniform float t,amp,iri;
+// xy: focal position, z: interaction strength, w: exit progress.
+uniform vec4 gesture;
 float water(vec2 p){
 vec2 q=p;
 q.x+=.65*sin(p.y*.64+t*.28);
@@ -38,7 +40,10 @@ return c;
 void main(){
 vec2 p=(gl_FragCoord.xy/res-.5)*vec2(res.x/res.y,1.);
 vec3 ro=vec3(.5,2.7,-5.8);
-vec3 rd=normalize(vec3(p.x*.92,-.49+p.y*.72,1.));
+vec2 delta=p-gesture.xy*vec2(res.x/res.y,1.);
+float field=exp(-dot(delta,delta)*5.0)*gesture.z;
+vec2 bend=delta*field*.16;
+vec3 rd=normalize(vec3(p.x*.92+bend.x,-.49+p.y*.72+bend.y-gesture.w*.10,1.));
 float lo=max(0.,(ro.y-amp-.001)/(-rd.y));
 float end=(ro.y+amp+.001)/(-rd.y);
 float start=lo,hi=lo;
@@ -66,6 +71,7 @@ vec3 tint=.75+.25*cos(5.8*f+1.5*r.x+.3*surface.x+vec3(.1,2.1,4.3));
 col=studio(r)*mix(vec3(1.),tint*1.4,iri);
 col=mix(vec3(.025,.045,.075)*(1.+fres),col,.9025);
 col+=vec3(.04,.065,.1)*fres;
+col+=vec3(.06,.09,.12)*field*fres;
 col=mix(col,vec3(.008,.013,.025),smoothstep(11.,27.,hi));
 }
 float veil=smoothstep(-.85,.25,p.x+.22-p.y*.48);
@@ -78,6 +84,7 @@ gl_FragColor=vec4(pow(col,vec3(.4545)),1.);
 
 export default function ContinuumRenderer(){
  const canvas=useRef<HTMLCanvasElement>(null);
+ const surface=useRef<HTMLDivElement>(null);
  const params=useRef({motion:22,depth:55,color:72});
  const [motion,setMotion]=useState(22);
  const [error,setError]=useState("");
@@ -96,12 +103,38 @@ export default function ContinuumRenderer(){
  });
  function initialize(){
  const c=canvas.current;
- if(!c)return;
+ const hero=surface.current;
+ if(!c||!hero)return;
  const gl=c.getContext("webgl",{alpha:false});
  if(!gl){setError("WebGL no disponible");return;}
  let raf=0;
  let visible=false;
  let disposed=false;
+ const target={x:0,y:0,strength:0,scroll:0};
+ const current={...target};
+ const clamp=(n:number,min:number,max:number)=>Math.min(max,Math.max(min,n));
+ // Native passive listeners keep the visual independent of React renders and touch scrolling.
+ const onPointer=(event:PointerEvent)=>{
+ if(event.pointerType==="touch"&&event.type==="pointermove")return;
+ if(!params.current.motion)return;
+ const bounds=hero.getBoundingClientRect();
+ target.x=clamp((event.clientX-bounds.left)/Math.max(1,bounds.width)-.5,-.5,.5);
+ target.y=clamp(.5-(event.clientY-bounds.top)/Math.max(1,bounds.height),-.5,.5);
+ target.strength=event.pointerType==="touch"?.75:1;
+ };
+ const resetPointer=()=>{target.strength=0;};
+ const onScroll=()=>{
+ const bounds=hero.getBoundingClientRect();
+ target.scroll=clamp(-bounds.top/Math.max(1,bounds.height),0,1);
+ };
+ hero.addEventListener("pointermove",onPointer,{passive:true});
+ hero.addEventListener("pointerdown",onPointer,{passive:true});
+ hero.addEventListener("pointerleave",resetPointer);
+ hero.addEventListener("pointercancel",resetPointer);
+ const onPointerUp=(event:PointerEvent)=>{if(event.pointerType!=="mouse")resetPointer();};
+ hero.addEventListener("pointerup",onPointerUp);
+ window.addEventListener("scroll",onScroll,{passive:true});
+ onScroll();
  let sync=()=>{};
  const observer=new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;sync();});
  observer.observe(c);
@@ -118,6 +151,12 @@ export default function ContinuumRenderer(){
  if(disposed)return;
  disposed=true;
  c.removeEventListener("webglcontextlost",onContextLost);
+ hero.removeEventListener("pointermove",onPointer);
+ hero.removeEventListener("pointerdown",onPointer);
+ hero.removeEventListener("pointerleave",resetPointer);
+ hero.removeEventListener("pointercancel",resetPointer);
+ hero.removeEventListener("pointerup",onPointerUp);
+ window.removeEventListener("scroll",onScroll);
  cancelAnimationFrame(raf);
  wake.current=()=>{};
  document.removeEventListener("visibilitychange",onVisibility);
@@ -148,7 +187,7 @@ export default function ContinuumRenderer(){
  gl.bindBuffer(gl.ARRAY_BUFFER,buffer);
  gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);
  const p=gl.getAttribLocation(pr,"p");gl.enableVertexAttribArray(p);gl.vertexAttribPointer(p,2,gl.FLOAT,false,0,0);
- const u={res:gl.getUniformLocation(pr,"res"),t:gl.getUniformLocation(pr,"t"),amp:gl.getUniformLocation(pr,"amp"),iri:gl.getUniformLocation(pr,"iri")};
+ const u={res:gl.getUniformLocation(pr,"res"),t:gl.getUniformLocation(pr,"t"),amp:gl.getUniformLocation(pr,"amp"),iri:gl.getUniformLocation(pr,"iri"),gesture:gl.getUniformLocation(pr,"gesture")};
  gl.viewport(0,0,c.width,c.height);gl.uniform2f(u.res,c.width,c.height);
  let t=0,last=0,lastDraw=0;
  let hasPresented=false;
@@ -180,12 +219,20 @@ export default function ContinuumRenderer(){
  const dt=last?Math.min(.08,(now-last)/1000):0;
  last=now;
  t+=dt*v.motion/100*2;
+ if(v.motion>0){
+ const smoothing=1-Math.exp(-dt*5);
+ current.x+=(target.x-current.x)*smoothing;
+ current.y+=(target.y-current.y)*smoothing;
+ current.strength+=(target.strength-current.strength)*smoothing;
+ current.scroll+=(target.scroll-current.scroll)*smoothing;
+ }
  const changed=v.depth!==previousDepth||v.color!==previousColor;
  if(!lastDraw||changed||(v.motion>0&&now-lastDraw>=frameInterval-1)){
  if(v.motion>0)adapt(now);
  lastDraw=now;
  previousDepth=v.depth;previousColor=v.color;
  gl!.uniform1f(u.t,t);gl!.uniform1f(u.amp,v.depth/100);gl!.uniform1f(u.iri,v.color/100);
+ gl!.uniform4f(u.gesture,current.x,current.y,current.strength,current.scroll);
  gl!.drawArrays(gl!.TRIANGLE_STRIP,0,4);
  if(!hasPresented){hasPresented=true;setReady(true);}
  }
@@ -213,11 +260,11 @@ export default function ContinuumRenderer(){
  };
  },[]);
  return (
- <div className="relative isolate flex min-h-[100svh] flex-col overflow-hidden bg-[#030609] text-[#edf4f7]">
+ <div ref={surface} data-continuum-surface className="relative isolate flex min-h-[100svh] flex-col overflow-hidden bg-[#030609] text-[#edf4f7]">
  <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-30 bg-[#030609]" style={{backgroundImage:"radial-gradient(ellipse at 85% 62%, #263d50 0%, transparent 48%), radial-gradient(ellipse at 72% 30%, #36334b 0%, transparent 42%), linear-gradient(125deg, #030609 35%, #13232e 68%, #080e18 100%)"}}/>
  <canvas ref={canvas} width={960} height={600} aria-hidden="true" className="pointer-events-none absolute inset-0 -z-20 h-full w-full object-cover object-[65%_center] sm:object-center" style={{visibility:error||!ready?"hidden":"visible"}}/>
  <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 bg-[linear-gradient(90deg,rgba(3,6,9,.97),rgba(3,6,9,.76)_32%,rgba(3,6,9,.08)_100%)]"/>
- <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-t from-[#030609] via-transparent to-transparent"/>
+ <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-t from-[#0a1119] via-transparent to-transparent"/>
  <header className="mx-auto flex w-[88%] max-w-[1440px] items-center justify-between gap-4 border-b border-white/10 py-7">
  <Link href="#top" aria-label="pascal.dev" className="inline-flex min-h-11 shrink-0 items-center text-lg font-semibold tracking-[.12em] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4">pascal<span className="text-[#8ecedc]">.</span>dev</Link>
  <nav aria-label="Main navigation" className="flex items-center gap-3 text-xs text-[#bacbd4] sm:gap-8 sm:text-sm"><Link href="#selected-work" className="inline-flex min-h-11 items-center py-3 transition-colors hover:text-white focus-visible:outline focus-visible:outline-2">Work</Link><Link href="#expertise" className="hidden min-h-11 items-center transition-colors hover:text-white focus-visible:outline focus-visible:outline-2 sm:inline-flex">Expertise</Link><Link href="#contact" className="inline-flex min-h-11 items-center gap-2 border-b border-[#8ecedc]/50 py-2 text-[#edf4f7] hover:border-[#8ecedc] focus-visible:outline focus-visible:outline-2">Contact <span aria-hidden="true">↗</span></Link></nav>

@@ -104,3 +104,35 @@ test("stops WebGL draws when paused and resumes on demand", async ({ page }) => 
   await page.locator("h1").scrollIntoViewIfNeeded()
   await expect.poll(draws, { timeout: 10000 }).toBeGreaterThan(offscreen)
 })
+
+test("responds to a pointer and scroll through the existing WebGL scene", async ({ page }) => {
+  await page.setViewportSize({ width: 1200, height: 800 })
+  await page.emulateMedia({ reducedMotion: "no-preference" })
+  await page.addInitScript(() => {
+    const original = WebGLRenderingContext.prototype.uniform4f
+    const metrics = { strength: 0, progress: 0 }
+    Object.defineProperty(window, "__continuumGesture", { value: metrics })
+    WebGLRenderingContext.prototype.uniform4f = function (...args: Parameters<typeof original>) {
+      metrics.strength = args[3]
+      metrics.progress = args[4]
+      return original.apply(this, args)
+    }
+  })
+  await page.goto(route)
+  await expect(page.getByRole("button", { name: "Pause motion" })).toBeVisible({ timeout: 20000 })
+  const gesture = () => page.evaluate(() => (window as unknown as { __continuumGesture: { strength: number; progress: number } }).__continuumGesture)
+  await page.mouse.move(950, 380)
+  await expect.poll(async () => (await gesture()).strength).toBeGreaterThan(0.3)
+  await page.evaluate(() => window.scrollTo({ top: 300, behavior: "instant" }))
+  await expect.poll(async () => (await gesture()).progress).toBeGreaterThan(0.15)
+  await page.getByRole("button", { name: "Pause motion" }).click()
+  await expect(page.getByRole("button", { name: "Play motion" })).toBeVisible()
+})
+
+test("reduced motion keeps the interaction still by default", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" })
+  await page.goto(route)
+  await expect(page.getByRole("button", { name: "Play motion" })).toBeVisible({ timeout: 20000 })
+  await page.mouse.move(700, 300)
+  await expect(page.getByRole("button", { name: "Play motion" })).toBeVisible()
+})

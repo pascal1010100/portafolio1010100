@@ -1,0 +1,41 @@
+/* Continue the cold reflected light from the hero into the work, without a second canvas. */
+.atmosphere {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 80% 26rem at 82% 0%, rgba(100, 146, 174, .19), transparent 73%),
+    radial-gradient(ellipse 62% 34rem at 5% 23%, rgba(72, 65, 109, .13), transparent 80%),
+    radial-gradient(ellipse 72% 40rem at 96% 55%, rgba(70, 110, 136, .12), transparent 78%),
+    linear-gradient(180deg, #0a1119 0, #030609 42rem);
+}
+.horizon {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #607b8d 30%, #b3dce6 56%, #76789b 76%, transparent);
+  box-shadow: 0 1px 12px rgba(142, 206, 220, .19);
+}
+.projectFrame {
+  border: 1px solid rgba(157, 192, 211, .22);
+  box-shadow: 0 22px 68px rgba(0, 0, 0, .3), 0 0 28px rgba(107, 153, 180, .045);
+  transition: border-color 500ms ease, box-shadow 500ms ease;
+}
+.projectFrame::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(122deg, rgba(201, 233, 244, .095), transparent 35%, transparent 70%, rgba(163, 148, 198, .045));
+}
+@media (hover: hover) and (pointer: fine) {
+  a:hover .projectFrame {
+    border-color: rgba(166, 215, 230, .48);
+    box-shadow: 0 26px 74px rgba(0, 0, 0, .42), 0 0 34px rgba(107, 153, 180, .11);
+  }
+}
+a:focus-visible .projectFrame {
+  border-color: #8ecedc;
+}
+@media (prefers-reduced-motion: reduce) {
+  .projectFrame { transition: none; }
+}

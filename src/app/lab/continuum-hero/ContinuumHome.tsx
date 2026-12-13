@@ -7,6 +7,7 @@ import narrative from "../../../../public/images/opennarrative.png";
 const selection = [{slug:"mandalas-hostal",image:mandalas},{slug:"nativa-market",image:nativa},{slug:"open-narrative",image:narrative}];
 import ContinuumRenderer from "./ContinuumRenderer";
 import ContinuumContactForm from "./ContinuumContactForm";
+import styles from "./continuum-atmosphere.module.css";
 
 export default function ContinuumHome(){
  return (
@@ -14,18 +15,18 @@ export default function ContinuumHome(){
  <a href="#main-content" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:bg-[#edf4f7] focus:px-4 focus:py-3 focus:text-[#030609]">Skip to main content</a>
  <ContinuumRenderer />
  <div className="relative isolate">
- <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_100%_12%,#172631_0%,transparent_24%),radial-gradient(ellipse_at_0%_62%,#181827_0%,transparent_25%)] opacity-40"/>
+ <div aria-hidden="true" className={styles.atmosphere}/>
  <section id="selected-work" aria-labelledby="work-title" className="mx-auto w-[88%] max-w-[1440px] scroll-mt-8 pb-24 pt-20 sm:pb-32 sm:pt-32">
  <div className="mb-12 grid items-end gap-6 sm:mb-16 lg:grid-cols-[1.6fr_1fr]">
  <div><p className="mb-6 text-[11px] font-medium tracking-[.19em] text-[#8ecedc]">02 — SELECTED WORK</p><h2 id="work-title" className="max-w-[12ch] text-balance text-[clamp(2.8rem,6.5vw,6.5rem)] font-medium leading-[1.02] tracking-[-.055em]">From thought to form<span className="text-[#8ecedc]">.</span></h2></div>
  <p className="max-w-[34ch] text-[15px] leading-[1.75] text-[#b1c1ca] sm:text-base lg:justify-self-end">Digital experiences built around real businesses and real needs.</p>
  </div>
- <div aria-hidden="true" className="mb-14 h-px bg-gradient-to-r from-transparent via-[#8ecedc]/60 to-transparent sm:mb-24"/>
+ <div aria-hidden="true" className={`${styles.horizon} mb-14 sm:mb-24`}/>
  <div className="grid gap-y-16 sm:gap-y-24 lg:gap-y-32">
  {selection.map((item,index)=>{const project=projects.find(p=>p.slug===item.slug);if(!project)return null;return <article key={item.slug}>
  <Link href={`/projects/${project.slug}`} className="group grid min-w-0 items-center gap-7 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-8 lg:grid-cols-12 lg:gap-10">
  <div className={`min-w-0 lg:col-span-8 ${index%2===0?"lg:col-start-5 lg:row-start-1":"lg:col-start-1 lg:row-start-1"}`}>
- <div className="relative overflow-hidden rounded-sm border border-white/10 bg-[#0b151e] transition-colors duration-500 group-hover:border-[#8ecedc]/40"><Image src={item.image} alt={project.imageAlt} sizes="(min-width: 1024px) 59vw, 88vw" className="block h-auto w-full motion-safe:transition-transform motion-safe:duration-700 motion-safe:group-hover:scale-[1.015]"/></div>
+ <div className={`${styles.projectFrame} relative overflow-hidden rounded-sm bg-[#0b151e]`}><Image src={item.image} alt={project.imageAlt} sizes="(min-width: 1024px) 59vw, 88vw" className="block h-auto w-full motion-safe:transition-transform motion-safe:duration-700 motion-safe:group-hover:scale-[1.015]"/></div>
  </div>
  <div className={`min-w-0 border-b border-white/15 pb-7 lg:col-span-4 lg:pb-10 ${index%2===0?"lg:col-start-1 lg:row-start-1":"lg:col-start-9 lg:row-start-1"}`}>
  <p className="mb-4 text-[11px] font-medium tracking-[.15em] text-[#8ecedc]"><span className="mr-3 tabular-nums text-[#edf4f7]">{String(index+1).padStart(2,"0")}</span><span aria-hidden="true" className="mr-3 text-white/30">/</span>{project.category}</p>
