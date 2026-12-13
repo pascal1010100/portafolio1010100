@@ -1,90 +1,29 @@
 import { expect, test } from "@playwright/test"
 
-const expectedEvidence = [
-  {
-    service: "Conversion Launch",
-    cases: [
-      {
-        name: "Mandalas Hostal: Direct Cloudbeds booking journeys",
-        href: "/projects/mandalas-hostal",
-      },
-      {
-        name: "GuateRaw Travel: Live landing page with verified booking options",
-        href: "/projects/guateraw-travel",
-      },
-    ],
-  },
-  {
-    service: "Operations Flow",
-    cases: [
-      {
-        name: "Not Your Money Laundry: Guided request-to-WhatsApp workflow",
-        href: "/projects/not-your-money-laundry",
-      },
-      {
-        name: "Mandalas Hostal: Read-only Cloudbeds operations integration",
-        href: "/projects/mandalas-hostal",
-      },
-    ],
-  },
-  {
-    service: "Product MVP",
-    cases: [
-      {
-        name: "Nativa Market: Public ecommerce demo with catalogue, cart, and checkout",
-        href: "/projects/nativa-market",
-      },
-      {
-        name: "Open Narrative: Public SaaS editor with analysis and access flows",
-        href: "/projects/open-narrative",
-      },
-    ],
-  },
+const expected = [
+  { goal: "Get more customers", service: "Websites & bookings", cases: [["Mandalas Hostal — direct bookings", "/projects/mandalas-hostal"], ["GuateRaw — travel website", "/projects/guateraw-travel"]] },
+  { goal: "Sell online", service: "Online stores & apps", cases: [["Nativa Market — store demo", "/projects/nativa-market"], ["Open Narrative — web app", "/projects/open-narrative"]] },
+  { goal: "Simplify daily work", service: "Business tools & automation", cases: [["Not Your Money Laundry — service requests", "/projects/not-your-money-laundry"], ["Mandalas Hostal — operations", "/projects/mandalas-hostal"]] },
 ]
 
-test("conecta cada servicio con casos relevantes y evidencia concreta", async ({ page }) => {
-  await page.goto("/#services")
-
-  const services = page.locator("#services")
-
-  for (const expected of expectedEvidence) {
-    const service = services.locator("article").filter({
-      has: page.getByRole("heading", { name: expected.service, exact: true }),
-    })
-
-    await expect(service).toHaveCount(1)
-    await expect(
-      service.getByRole("list", { name: `${expected.service} relevant case studies` }),
-    ).toBeVisible()
-
-    for (const caseStudy of expected.cases) {
-      await expect(service.getByRole("link", { name: caseStudy.name })).toHaveAttribute(
-        "href",
-        caseStudy.href,
-      )
+for (const viewport of [{width:1440,height:900},{width:320,height:568}]) {
+  test("connects business goals to real examples at " + viewport.width, async ({ page }) => {
+    await page.setViewportSize(viewport)
+    await page.goto("/#services")
+    const services = page.locator("#services")
+    for (const item of expected) {
+      const button = services.getByRole("button", {name:item.goal})
+      await button.click()
+      await expect(button).toHaveAttribute("aria-pressed", "true")
+      await expect(services.getByRole("heading", {name:item.service})).toBeVisible()
+      const evidence = services.getByRole("list", {name:"Related projects"})
+      await expect(evidence.getByRole("link")).toHaveCount(2)
+      for (const [name,href] of item.cases) {
+        const link = evidence.getByRole("link", {name})
+        await expect(link).toHaveAttribute("href",href)
+        expect((await link.boundingBox())!.height).toBeGreaterThanOrEqual(44)
+      }
     }
-  }
-})
-
-test("mantiene la evidencia usable y sin overflow en móvil", async ({ page }) => {
-  await page.setViewportSize({ width: 320, height: 568 })
-  await page.goto("/#services")
-
-  const evidenceLinks = page.locator("#services").getByRole("link", {
-    name: /Cloudbeds|booking options|WhatsApp workflow|ecommerce demo|SaaS editor/,
+    expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(viewport.width)
   })
-
-  await expect(evidenceLinks).toHaveCount(6)
-
-  for (const link of await evidenceLinks.all()) {
-    const box = await link.boundingBox()
-    expect(box).not.toBeNull()
-    expect(box!.height).toBeGreaterThanOrEqual(44)
-  }
-
-  const dimensions = await page.evaluate(() => ({
-    clientWidth: document.documentElement.clientWidth,
-    scrollWidth: document.documentElement.scrollWidth,
-  }))
-  expect(dimensions.scrollWidth).toBeLessThanOrEqual(dimensions.clientWidth)
-})
+}

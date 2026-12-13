@@ -6,7 +6,7 @@ test("connects Continuum, selected projects, and contact without leaving the pre
   await page.setViewportSize({ width: 1440, height: 900 })
   await page.goto(route)
 
-  await expect(page.getByRole("heading", { level: 1 })).toContainText("Digital experiences with intention")
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("Websites and digital tools for your business")
   await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", /noindex/)
 
   const navigation = page.getByRole("navigation", { name: "Main navigation" })
@@ -26,8 +26,11 @@ test("connects Continuum, selected projects, and contact without leaving the pre
 
   await navigation.getByRole("link", { name: /Contact/ }).click()
   await expect(page).toHaveURL(/#contact$/)
-  await expect(page.getByRole("heading", { name: /What shall we build/ })).toBeVisible()
-  await testInfo.attach("continuum-desktop", { body: await page.screenshot({ fullPage: true }), contentType: "image/png" })
+  await expect(page.getByRole("heading", { name: /Tell us about your business/ })).toBeVisible()
+  for (const section of ["#main-content", "#expertise", "#selected-work article", "#contact"]) {
+    await page.locator(section).first().scrollIntoViewIfNeeded()
+    await testInfo.attach("continuum-desktop-" + section.replace(/[^a-z]/g, ""), { body: await page.screenshot(), contentType: "image/png" })
+  }
 })
 
 test("preserves a readable layout without horizontal overflow on compact screens", async ({ page }, testInfo) => {
@@ -50,7 +53,10 @@ test("preserves a readable layout without horizontal overflow on compact screens
   }
   await page.setViewportSize({ width: 390, height: 844 })
   await page.goto(route)
-  await testInfo.attach("continuum-mobile", { body: await page.screenshot({ fullPage: true }), contentType: "image/png" })
+  for (const section of ["#main-content", "#expertise", "#selected-work article", "#contact"]) {
+    await page.locator(section).first().scrollIntoViewIfNeeded()
+    await testInfo.attach("continuum-mobile-" + section.replace(/[^a-z]/g, ""), { body: await page.screenshot(), contentType: "image/png" })
+  }
 })
 
 test("keeps content and actions accessible when WebGL is unavailable", async ({ page }) => {

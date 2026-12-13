@@ -99,7 +99,12 @@ test("preserves responsive composition and usable touch targets", async ({ page 
       expect(box!.height).toBeGreaterThanOrEqual(44)
       expect(box!.width).toBeGreaterThanOrEqual(44)
     }
-    if(viewport.width===390||viewport.width===1440) await testInfo.attach("home-"+viewport.width,{body:await page.screenshot({fullPage:true}),contentType:"image/png"})
+    if(viewport.width===390||viewport.width===1440) {
+      for (const section of ["#main-content", "#expertise", "#selected-work article", "#contact"]) {
+        await page.locator(section).first().scrollIntoViewIfNeeded()
+        await testInfo.attach("home-"+viewport.width+"-"+section.replace(/[^a-z]/g,""),{body:await page.screenshot(),contentType:"image/png"})
+      }
+    }
   }
 })
 
