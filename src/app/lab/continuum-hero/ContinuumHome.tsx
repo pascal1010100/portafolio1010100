@@ -16,7 +16,7 @@ export default function ContinuumHome(){
  <ContinuumRenderer />
  <div className={styles.journey}>
  <div aria-hidden="true" className={styles.atmosphere}/>
- <div aria-hidden="true" className={styles.spine}><div className={styles.spineLight}/></div>
+ <div aria-hidden="true" className={styles.spine}><div data-journey-progress className={styles.spineLight}/></div>
  <section id="expertise" aria-labelledby="expertise-title" className={`${styles.chapter} mx-auto w-[88%] max-w-[1440px] scroll-mt-8 pb-20 pt-20 sm:pb-28 sm:pt-28`}>
  <div className="mb-10 sm:mb-16">
  <p className="mb-5 text-[11px] font-medium tracking-[.19em] text-[#8ecedc]">02 — SERVICES</p>
@@ -51,7 +51,7 @@ export default function ContinuumHome(){
  <div className="grid gap-y-14 sm:gap-y-20 lg:gap-y-24">
  {selection.map((item,index)=>{const project=projects.find(p=>p.slug===item.slug);if(!project)return null;return <article key={item.slug}>
  <Link href={`/projects/${project.slug}`} className="group grid min-w-0 items-center gap-7 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-8 lg:grid-cols-12 lg:gap-10">
- <div className={`${styles.projectVisual} min-w-0 lg:col-span-8 ${index%2===0?"lg:col-start-5 lg:row-start-1":"lg:col-start-1 lg:row-start-1"}`}>
+ <div data-project-visual className={`${styles.projectVisual} min-w-0 lg:col-span-8 ${index%2===0?"lg:col-start-5 lg:row-start-1":"lg:col-start-1 lg:row-start-1"}`}>
  <div className={styles.projectFrame}><div className={styles.projectScreen}><Image src={item.image} alt={project.imageAlt} sizes="(min-width: 1024px) 59vw, 88vw" className="block h-auto w-full motion-safe:transition-transform motion-safe:duration-700 motion-safe:group-hover:scale-[1.015]"/></div></div>
  </div>
  <div className={`min-w-0 border-b border-white/15 pb-7 lg:col-span-4 lg:pb-10 ${index%2===0?"lg:col-start-1 lg:row-start-1":"lg:col-start-9 lg:row-start-1"}`}>
