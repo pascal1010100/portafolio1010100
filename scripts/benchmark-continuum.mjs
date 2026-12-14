@@ -89,6 +89,21 @@ try {
               interactions.push({viewport,run:run+1,service:name,...metrics});
               if(run===0)await page.locator("#services").screenshot({path:"continuum-captures/"+viewport.width+"-"+name.toLowerCase()+".png",animations:"allow"});
             }
+            // Keep full-page evidence independent of timing samples.
+            if(run===0){
+              await page.emulateMedia({reducedMotion:"reduce"});
+              await page.evaluate(()=>window.scrollTo(0,0));
+              await page.evaluate(()=>document.fonts.ready);
+              await page.waitForTimeout(350);
+              await page.screenshot({path:"continuum-captures/"+viewport.width+"-full-home.png",fullPage:true,animations:"disabled"});
+              const work=page.getByRole("tablist",{name:"Explore featured projects"});
+              for(const name of ["Mandalas Hostal","Nativa Market","Open Narrative"]){
+                await work.getByRole("tab",{name,exact:true}).click();
+                await page.locator("#selected-work").screenshot({path:"continuum-captures/"+viewport.width+"-project-"+name.toLowerCase().replaceAll(" ","-")+".png",animations:"disabled"});
+              }
+              await page.locator("#philosophy").screenshot({path:"continuum-captures/"+viewport.width+"-process.png",animations:"disabled"});
+              await page.locator("#contact").screenshot({path:"continuum-captures/"+viewport.width+"-contact.png",animations:"disabled"});
+            }
           }
         }finally{await context.close();}
       }
