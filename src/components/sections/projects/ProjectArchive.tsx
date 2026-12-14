@@ -5,7 +5,7 @@ import type { CSSProperties, KeyboardEvent, PointerEvent } from "react"
 import Image from "next/image"
 import Link from "next/link"
 import { ArrowLeft, ArrowRight, ArrowUpRight, Github, Search, X } from "lucide-react"
-import { motion, useMotionValue, useSpring, useTransform, useReducedMotion } from "framer-motion"
+import { AnimatePresence, motion, useIsPresent, useMotionValue, useSpring, useTransform, useReducedMotion } from "framer-motion"
 import { projects } from "@/data/projects"
 import { serviceThemes } from "@/app/lab/continuum-hero/serviceThemes"
 import styles from "./ProjectArchive.module.css"
@@ -26,6 +26,20 @@ const classification:Record<string,readonly Filter[]>={
 const order=["mandalas-hostal","taylor-warner-digital","taller-caos","simbiosis","nomada-fantasma","guateraw-travel","open-narrative","not-your-money-laundry","nativa-market"]
 const catalogue=[...projects].sort((a,b)=>(order.indexOf(a.slug)<0?99:order.indexOf(a.slug))-(order.indexOf(b.slug)<0?99:order.indexOf(b.slug)))
 const pad=(n:number)=>String(n).padStart(2,"0")
+// Optical accents selected from the individual project palettes, not service categories.
+const projectLight:Record<string,string>={
+ "mandalas-hostal":"#a2c9df","taylor-warner-digital":"#c3b1a0","taller-caos":"#c5a37e",
+ "simbiosis":"#b5d8c5","nomada-fantasma":"#91b5f0","guateraw-travel":"#e2c6a0",
+ "open-narrative":"#b2c8ff","not-your-money-laundry":"#c2d6ec","nativa-market":"#a5dcc6",
+}
+function Cover({project,reduced}:{project:typeof projects[number];reduced:boolean}){
+ const present=useIsPresent()
+ return <motion.div className={styles.coverLayer} data-cover-active={present?"true":"false"} aria-hidden={!present}
+   initial={reduced?false:{opacity:0,scale:1.018}} animate={{opacity:1,scale:1}} exit={{opacity:0,scale:.992}}
+   transition={{duration:reduced?0:.48,ease:[.22,1,.36,1]}}>
+   <Image src={project.image} alt={present?project.imageAlt:""} fill sizes="(min-width:1024px) 64vw, 88vw" className={styles.image} priority={project.slug==="mandalas-hostal"}/>
+ </motion.div>
+}
 
 export function ProjectArchive(){
   const [searchQuery,setSearchQuery]=useState("")
@@ -39,11 +53,13 @@ export function ProjectArchive(){
   const filtered=catalogue.filter(project=>(filter==="All"||classification[project.slug]?.includes(filter))&&(!query||[project.title,project.description,project.category,...project.technologies].some(value=>value.toLowerCase().includes(query))))
   const current=filtered.find(project=>project.slug===selected)??filtered[0]
   const index=current?filtered.findIndex(project=>project.slug===current.slug):0
-  useEffect(()=>{const tab=current&&tabs.current[current.slug];const strip=rail.current;if(!tab||!strip)return;const offset=tab.offsetLeft-strip.offsetLeft-(strip.clientWidth-tab.clientWidth)/2;strip.scrollTo({left:Math.max(0,offset),behavior:reduced?"instant":"smooth"})},[current?.slug,reduced])
-  const accent=serviceThemes.find(theme=>theme.tab===classification[current?.slug??""]?.[0])?.color??"#a0dbe8"
+  useEffect(()=>{const tab=current&&tabs.current[current.slug];const strip=rail.current;if(!tab||!strip)return;const offset=tab.offsetLeft-(strip.clientWidth-tab.clientWidth)/2;strip.scrollTo({left:Math.max(0,offset),behavior:reduced?"instant":"smooth"})},[current?.slug,reduced])
+  const accent=projectLight[current?.slug??""]??serviceThemes.find(theme=>theme.tab===classification[current?.slug??""]?.[0])?.color??"#a0dbe8"
   const px=useMotionValue(0),py=useMotionValue(0)
   const sx=useSpring(px,{stiffness:120,damping:24,mass:.85}),sy=useSpring(py,{stiffness:120,damping:24,mass:.85})
   const rotateX=useTransform(sy,[-1,1],[3,-3]),rotateY=useTransform(sx,[-1,1],[-4,4])
+  const lightX=useTransform(sx,[-1,1],["28%","72%"]),lightY=useTransform(sy,[-1,1],["25%","75%"])
+  const glare=useTransform([lightX,lightY],([x,y])=>`radial-gradient(ellipse at ${x} ${y},rgba(220,239,250,.09),transparent 60%)`)
   function point(event:PointerEvent<HTMLDivElement>){
     if(reduced||event.pointerType!=="mouse")return
     const rect=event.currentTarget.getBoundingClientRect()
@@ -98,15 +114,17 @@ export function ProjectArchive(){
           </div>
         </aside>
         <article role="tabpanel" id={id+"-panel"} aria-labelledby={id+"-"+current.slug} className={styles.stage+" group"} data-archive-stage data-project={current.slug}>
+          <motion.div aria-hidden="true" className={styles.field} data-archive-light animate={{backgroundColor:accent}} transition={{duration:reduced?0:.65}}/>
           <div className={styles.screenTop}><span><i/> {current.category}</span><span>{pad(index+1)} / {pad(filtered.length)}</span></div>
           <div className={styles.visual} onPointerMove={point} onPointerLeave={()=>{px.set(0);py.set(0)}}>
-            <motion.div key={current.slug+"-atmosphere"} aria-hidden="true" className={styles.projectAtmosphere} initial={reduced?false:{opacity:0}} animate={{opacity:.48}} transition={{duration:reduced?0:.65}}><Image src={current.image} alt="" fill sizes="100vw" className={styles.atmosphereImage}/></motion.div>
-            <motion.div className={styles.screen} style={reduced?{}:{transformPerspective:1400,rotateX,rotateY}}>
-              <motion.div key={current.slug} className={styles.frame} initial={reduced?false:{opacity:0,scale:1.035}} animate={{opacity:1,scale:1}} transition={reduced?{duration:0}:{duration:.45,ease:[.22,1,.36,1]}}>
-                <Link href={"/projects/"+current.slug} aria-label={"Explore "+current.title} className={styles.imageLink}>
-                  <Image src={current.image} alt={current.imageAlt} fill sizes="(min-width:1024px) 64vw, 88vw" className={styles.image} priority={current.slug==="mandalas-hostal"}/>
-                </Link>
-              </motion.div>
+            <div aria-hidden="true" className={styles.projectAtmosphere}>
+              <AnimatePresence initial={false}>{<motion.div key={current.slug} className={styles.ambientLayer} initial={reduced?false:{opacity:0}} animate={{opacity:.48}} exit={{opacity:0}} transition={{duration:reduced?0:.6}}><Image src={current.image} alt="" fill sizes="320px" className={styles.atmosphereImage}/></motion.div>}</AnimatePresence>
+            </div>
+            <motion.div className={styles.screen} data-archive-camera style={reduced?{}:{transformPerspective:1400,rotateX,rotateY}}>
+              <Link href={"/projects/"+current.slug} aria-label={"Explore "+current.title} className={styles.imageLink}>
+                {reduced?<Image src={current.image} alt={current.imageAlt} fill sizes="(min-width:1024px) 64vw, 88vw" className={styles.image} data-cover-active="true"/>:<AnimatePresence initial={false}><Cover key={current.slug} project={current} reduced={reduced}/></AnimatePresence>}
+              </Link>
+              <motion.div aria-hidden="true" className={styles.glare} style={reduced?{opacity:0}:{background:glare}}/>
             </motion.div>
           </div>
           <div className={styles.screenBottom}>

@@ -158,3 +158,26 @@ test("archive uses one interactive project stage and supports keyboard navigatio
     expect(await page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth)).toBe(true)
   }
 })
+
+
+test("gallery preserves its scene and uses the selected project's visual palette",async({page})=>{
+ await page.emulateMedia({reducedMotion:"no-preference"})
+ await page.setViewportSize({width:1440,height:900})
+ await page.goto("/projects")
+ const stage=page.locator("[data-archive-stage]")
+ const camera=stage.locator("[data-archive-camera]")
+ const field=stage.locator("[data-archive-light]")
+ const before=await field.evaluate(el=>getComputedStyle(el).backgroundColor)
+ await page.getByRole("tab",{name:"Simbiosis",exact:true}).click()
+ await expect(stage).toHaveAttribute("data-project","simbiosis")
+ await expect(stage.getByRole("img",{name:/Simbiosis website hero/})).toBeVisible()
+ await expect.poll(()=>field.evaluate(el=>getComputedStyle(el).backgroundColor)).not.toBe(before)
+ await expect(stage.locator('[data-cover-active="true"]')).toHaveCount(1)
+ await expect(stage.locator('[data-cover-active="false"]')).toHaveCount(0,{timeout:2000})
+ await camera.hover({position:{x:20,y:20}})
+ await expect.poll(()=>camera.evaluate(el=>el.style.transform)).toContain("rotateY")
+ await page.emulateMedia({reducedMotion:"reduce"})
+ await page.reload()
+ await expect(stage.locator('[data-cover-active="true"]')).toHaveCount(1)
+ await expect(stage.locator('[data-cover-active="false"]')).toHaveCount(0)
+})
