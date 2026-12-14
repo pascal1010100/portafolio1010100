@@ -202,5 +202,8 @@ test("service scenes depict distinct systems and retain a single stage",async({p
   await expect(network).toHaveAttribute("data-selected","true")
   await expect(network.locator("[data-service-connection]")).toHaveCount(4)
   await expect(network.locator("[data-service-packet]")).toHaveCount(4)
+  await expect(network.locator("[data-source=booking][data-destination=workflow]")).toHaveCount(1)
+  await expect(network.locator("[data-source=workflow]")).toHaveCount(3)
+  await expect(network.locator("[data-service-packet][data-destination=confirmation]")).toHaveCount(1)
   await expect(geometry).toHaveCount(1)
 })

@@ -6,12 +6,35 @@ import type { MotionValue } from "framer-motion"
 import styles from "./ServiceExperience.module.css"
 
 const names=["websites","applications","automation"] as const
-const nodes=[
-  {x:76,y:72,label:"Bookings",icon:"calendar"},
-  {x:344,y:72,label:"Messages",icon:"message"},
-  {x:76,y:228,label:"Inventory",icon:"box"},
-  {x:344,y:228,label:"Reports",icon:"chart"},
+type Point = readonly [number,number]
+const outputs=[
+  {x:345,y:61,label:"Availability",icon:"box",id:"availability"},
+  {x:345,y:150,label:"Confirmation",icon:"message",id:"confirmation"},
+  {x:345,y:239,label:"Reports",icon:"chart",id:"reports"},
 ] as const
+const cycle=5.6
+const duration=cycle
+const ease="linear" as const
+
+// Every branch belongs to the same example event: receive, process, distribute.
+function Flow({from,to,start,end,live,source,destination}:{from:Point;to:Point;start:number;end:number;live:boolean;source:string;destination:string}){
+  const middle=(from[0]+to[0])/2
+  const route="M"+from.join(" ")+" C"+middle+" "+from[1]+" "+middle+" "+to[1]+" "+to.join(" ")
+  const samples=Array.from({length:9},(_,i)=>{
+    const t=i/8,u=1-t
+    return {x:u*u*u*from[0]+3*u*u*t*middle+3*u*t*t*middle+t*t*t*to[0],y:(u*u*u+3*u*u*t)*from[1]+(3*u*t*t+t*t*t)*to[1]}
+  })
+  const times=[0,...samples.map((_,i)=>start+(end-start)*i/8),1]
+  const cx=[from[0],...samples.map(p=>p.x),to[0]]
+  const cy=[from[1],...samples.map(p=>p.y),to[1]]
+  return <g>
+    <path d={route} stroke="currentColor" strokeOpacity=".25" strokeWidth="1.5" fill="none" data-service-connection data-source={source} data-destination={destination}/>
+    <motion.path d={route} stroke="currentColor" strokeWidth="2" fill="none" initial={false} animate={{opacity:live?[.12,.12,.84,.45,.12]:.36}} transition={live?{duration,repeat:Infinity,ease,times:[0,start,(start+end)/2,end,1]}:{duration:0}}/>
+    <motion.circle data-service-packet data-destination={destination} r="3.8" fill="#e7fff4" initial={false}
+      animate={live?{cx,cy,opacity:[0,0,1,1,1,1,1,1,1,0,0]}:{cx:samples[4].x,cy:samples[4].y,opacity:.8}}
+      transition={live?{duration,repeat:Infinity,ease,times}:{duration:0}}/>
+  </g>
+}
 
 function Icon({kind}:{kind:string}){
   if(kind==="calendar")return <g><rect x="-12" y="-10" width="24" height="22" rx="3"/><path d="M-12 -3H12M-6 -13V-7M6 -13V-7M-6 3H-3M3 3H6M-6 8H-3"/></g>
@@ -87,7 +110,7 @@ export default function SemanticServiceScene({active,playing,color,x,y}:{active:
           </motion.g>
           <path d="M125 115V129M210 115V129M295 115V129M125 201V215M210 201V215M295 201V215" stroke="currentColor" strokeDasharray="3 4" opacity=".64"/>
           <Panel x={65} y={130} w={290} h={67} fill={fill}>
-            <text x="145" y="20" className={styles.sceneLabel}>Business logic</text>
+            <text x="145" y="20" className={styles.sceneLabel}>Processes</text>
             {[45,145,245].map((v,i)=><g key={v}><rect x={v-25} y="30" width="50" height="25" rx="5" fill="currentColor" opacity=".17"/><path d={"M"+(v-8)+" 42H"+(v+8)} stroke="currentColor" strokeWidth="2"/>{i<2&&<path d={"M"+(v+28)+" 42H"+(v+72)} stroke="currentColor" strokeOpacity=".65"/>}</g>)}
           </Panel>
           <Panel x={102} y={216} w={216} h={73} fill={fill}>
@@ -96,22 +119,27 @@ export default function SemanticServiceScene({active,playing,color,x,y}:{active:
           </Panel>
         </>}
         {i===2&&<>
-          {nodes.map((node,n)=>{
-            const bendY=node.y<150?102:198
-            const route="M"+node.x+" "+node.y+" C"+node.x+" "+bendY+" 210 "+bendY+" 210 150"
-            return <g key={node.label}>
-              <path d={route} stroke={"url(#"+id+"-line)"} strokeWidth="1.8" fill="none" data-service-connection/>
-              <motion.circle data-service-packet r="3.4" fill="#ebfff7" initial={false} animate={live&&active===2?{offsetDistance:["0%","100%"],opacity:[0,1,1,0]}:{offsetDistance:"50%",opacity:.8}} style={{offsetPath:'path("'+route+'")',offsetRotate:"0deg"}} transition={live&&active===2?{duration:1.8+n*.24,repeat:Infinity,delay:n*.3,ease:"linear"}:{duration:0}}/>
-              <Panel x={node.x-31} y={node.y-28} w={62} h={56} fill={fill}>
-                <g transform="translate(31 28)" stroke="currentColor" strokeWidth="1.65" strokeLinecap="round" strokeLinejoin="round" fill="none"><Icon kind={node.icon}/></g>
-              </Panel>
-              <text x={node.x} y={node.y+44} className={styles.sceneLabel}>{node.label}</text>
-            </g>
-          })}
-          <Panel x={175} y={114} w={70} h={72} fill={fill}>
-            <path d="M36 12L20 38H34L29 60L52 30H37Z" fill="currentColor" opacity=".9"/>
+          <text x="210" y="19" className={styles.sceneEyebrow}>EXAMPLE · ONE NEW BOOKING</text>
+          <Flow from={[96,150]} to={[153,150]} start={.06} end={.29} live={live&&active===2} source="booking" destination="workflow"/>
+          {outputs.map((node,n)=><Flow key={node.id} from={[225,150]} to={[314,node.y]} start={.43+n*.035} end={.70+n*.045} live={live&&active===2} source="workflow" destination={node.id}/>)}
+          <Panel x={34} y={122} w={62} h={56} fill={fill}>
+            <motion.rect x="1" y="1" width="60" height="54" rx="9" fill="currentColor" initial={false} animate={{opacity:live&&active===2?[.07,.32,.07,.07]:.12}} transition={live&&active===2?{duration,repeat:Infinity,times:[0,.06,.29,1]}:{duration:0}}/>
+            <g transform="translate(31 28)" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" fill="none"><Icon kind="calendar"/></g>
           </Panel>
-          <text x="210" y="207" className={styles.sceneLabel}>Connected</text>
+          <text x="65" y="198" className={styles.sceneLabel}>Booking</text>
+          <Panel x={153} y={114} w={72} h={72} fill={fill}>
+            <motion.rect x="1" y="1" width="70" height="70" rx="9" fill="currentColor" initial={false} animate={{opacity:live&&active===2?[.06,.06,.34,.12,.06]:.18}} transition={live&&active===2?{duration,repeat:Infinity,times:[0,.28,.36,.52,1]}:{duration:0}}/>
+            <path d="M38 12L20 38H34L29 60L54 30H39Z" fill="currentColor" opacity=".95"/>
+          </Panel>
+          <text x="189" y="207" className={styles.sceneLabel}>Workflow</text>
+          {outputs.map((node,n)=><g key={node.id}>
+            <Panel x={node.x-31} y={node.y-28} w={62} h={56} fill={fill}>
+              <motion.rect x="1" y="1" width="60" height="54" rx="9" fill="currentColor" initial={false} animate={{opacity:live&&active===2?[.06,.06,.34,.16,.06]:.14}} transition={live&&active===2?{duration,repeat:Infinity,times:[0,.67+n*.045,.73+n*.045,.9,1]}:{duration:0}}/>
+              <g transform="translate(31 28)" stroke="currentColor" strokeWidth="1.65" strokeLinecap="round" strokeLinejoin="round" fill="none"><Icon kind={node.icon}/></g>
+            </Panel>
+            <text x={node.x} y={node.y+44} className={styles.sceneLabel}>{node.label}</text>
+          </g>)}
+          <text x="210" y="309" className={styles.sceneEyebrow}>RECEIVE → PROCESS → UPDATE</text>
         </>}
       </motion.g>)}
     </motion.g>
