@@ -29,10 +29,6 @@ export default function ContinuumHome(){
  <p className="max-w-[34ch] text-[15px] leading-[1.75] text-[#b1c1ca] sm:text-base lg:justify-self-end">Explore real projects and see how they solve different needs.</p>
  </div>
  <ProjectExperience />
- <div className="mt-8 flex flex-wrap items-center justify-between gap-5 border-t border-white/15 pt-6 sm:mt-12">
- <span className="text-[11px] font-medium tracking-[.15em] text-[#a0b5bf]">3 FEATURED PROJECTS</span>
- <Link href="/projects" data-continuum-action="quiet" className="inline-flex min-h-11 items-center gap-4 text-sm text-[#c5dce4] hover:text-white focus-visible:outline focus-visible:outline-2">View all projects <span aria-hidden="true" data-continuum-icon>↗</span></Link>
- </div>
  </section>
  <section id="philosophy" aria-labelledby="philosophy-title" className={`${styles.processChapter} relative isolate border-t border-white/10 py-20 sm:py-28`}>
  <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_80%_100%,#172631_0%,transparent_60%)] opacity-60"/>

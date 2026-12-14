@@ -14,9 +14,9 @@ import { useContinuumExperience } from "./ContinuumExperience"
 import styles from "./ProjectExperience.module.css"
 
 const selection = [
-  {slug:"mandalas-hostal",image:mandalas,short:"Mandalas",tone:"#a0dbe8",need:"Help travelers choose between two hostels.",build:"One website with direct booking links for each property.",outcome:"Guests can explore both stays and reach their booking pages.",status:"Live website",steps:["Discover","Choose a stay","Book directly"]},
-  {slug:"nativa-market",image:nativa,short:"Nativa",tone:"#a5dcc6",need:"Make natural products easier to browse and order.",build:"A responsive catalogue, cart and guided checkout.",outcome:"The demo lets customers browse and prepare an order.",status:"Public demo",steps:["Browse products","Add to cart","Review order"]},
-  {slug:"open-narrative",image:narrative,short:"Narrative",tone:"#b2c8ff",need:"Make reviewing and refining text easier.",build:"One editor with AI-powered analysis and rewriting.",outcome:"People can explore the editor and its writing tools.",status:"Public product",steps:["Write","Analyze","Refine"]},
+  {slug:"mandalas-hostal",image:mandalas,short:"Mandalas",inquiry:"Websites",tone:"#a0dbe8",need:"Help travelers choose between two hostels.",build:"One website with direct booking links for each property.",outcome:"Guests can explore both stays and reach their booking pages.",status:"Live website",steps:["Discover","Choose a stay","Book directly"]},
+  {slug:"nativa-market",image:nativa,short:"Nativa",inquiry:"Websites",tone:"#a5dcc6",need:"Make natural products easier to browse and order.",build:"A responsive catalogue, cart and guided checkout.",outcome:"The demo lets customers browse and prepare an order.",status:"Public demo",steps:["Browse products","Add to cart","Review order"]},
+  {slug:"open-narrative",image:narrative,short:"Narrative",inquiry:"AI Integration",tone:"#b2c8ff",need:"Make reviewing and refining text easier.",build:"One editor with AI-powered analysis and rewriting.",outcome:"People can explore the editor and its writing tools.",status:"Public product",steps:["Write","Analyze","Refine"]},
 ].flatMap(item=>{
   const project=projects.find(p=>p.slug===item.slug)
   return project?[{...item,project}]:[]
@@ -25,7 +25,8 @@ const spring={type:"spring",stiffness:155,damping:25,mass:.9} as const
 
 export default function ProjectExperience(){
   const [active,setActive]=useState(0)
-  const {playing}=useContinuumExperience()
+  const {playing,chooseInquiry}=useContinuumExperience()
+  const current=selection[active]
   const id=useId()
   const tabs=useRef<Array<HTMLButtonElement|null>>([])
   function key(event:KeyboardEvent<HTMLButtonElement>,index:number){
@@ -76,6 +77,13 @@ export default function ProjectExperience(){
             </motion.div>
           </div>
         </article>)}
+      </div>
+      <div className={styles.nextStep}>
+        <div className={styles.nextCopy}><p>Have something similar in mind?</p><span>Use this project as a starting point for your own idea.</span></div>
+        <div className={styles.nextActions}>
+          <Link href="#contact" data-continuum-action="primary" className={styles.nextLink} onClick={event=>{if(!event.metaKey&&!event.ctrlKey&&!event.shiftKey&&!event.altKey)chooseInquiry(current.inquiry,current.project.title)}}>Discuss a similar project <ArrowUpRight size={17} aria-hidden="true" data-continuum-icon/></Link>
+          <Link href="/projects" data-continuum-action="quiet" className={styles.liveLink}>View all projects <ArrowUpRight size={15} aria-hidden="true"/></Link>
+        </div>
       </div>
     </div>
   </MotionConfig>

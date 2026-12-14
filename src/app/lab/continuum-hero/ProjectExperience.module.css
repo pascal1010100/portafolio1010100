@@ -36,3 +36,10 @@
 .actions .action { margin-top:0; }
 .liveLink { display:inline-flex; align-items:center; gap:.35rem; min-height:44px; font-size:.82rem; color:#c7d6de; }
 @media(max-width:767px) { .story div { grid-template-columns:5.3rem minmax(0,1fr); gap:.65rem; } .journey li { flex-direction:column; gap:.2rem; padding-right:.45rem; } .connector { display:none; } .story dd { font-size:.85rem; } .copy h3 { font-size:clamp(1.8rem,6.8vw,2.25rem); } }
+
+.nextStep { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem 2rem; margin-top:clamp(1.5rem,4vw,3rem); padding:clamp(1rem,3vw,2rem) 0; border-top:1px solid #ffffff20; }
+.nextCopy p { font-size:clamp(1.05rem,2vw,1.45rem); color:#e1edf2; letter-spacing:-.025em; }
+.nextCopy span { display:block; margin-top:.4rem; font-size:.85rem; color:#aabec8; line-height:1.5; }
+.nextActions { display:flex; flex-wrap:wrap; align-items:center; gap:.7rem 1rem; }
+.nextLink { display:inline-flex; align-items:center; justify-content:center; gap:.65rem; padding:.75rem 1rem; font-size:.85rem; min-height:48px; }
+@media(max-width:480px) { .nextActions { width:100%; } .nextLink { width:100%; } }

@@ -20,6 +20,7 @@ const examples: Record<string,string> = {
 }
 
 export default function ContinuumContactForm() {
+  const [reference,setReference]=useState<string|null>(null)
   const [fallbackUrl, setFallbackUrl] = useState<string | null>(null)
   const [form, setForm] = useState<FormState>({
     name: "",
@@ -31,6 +32,7 @@ export default function ContinuumContactForm() {
   useEffect(()=>{
     if(!inquiry)return
     setForm(previous=>({...previous,project:inquiry.service}))
+    setReference(inquiry.reference??null)
     setFallbackUrl(null)
   },[inquiry])
 
@@ -40,6 +42,7 @@ export default function ContinuumContactForm() {
     const details = [
       `Name: ${form.name.trim()}`,
       form.project.trim() ? `Project or idea: ${form.project.trim()}` : "",
+      reference ? `Reference project: ${reference}` : "",
     ].filter(Boolean)
 
     const message = [
@@ -71,6 +74,10 @@ export default function ContinuumContactForm() {
               Fields marked with <span aria-hidden="true">*</span>
               <span className="sr-only">asterisk</span> are required.
             </p>
+            {reference&&<div className="flex flex-wrap items-center justify-between gap-2 rounded-md border border-cyan-100/20 bg-cyan-100/5 px-3 py-2 text-sm">
+              <p role="status" className="text-cyan-100">Inspired by: {reference}</p>
+              <button type="button" data-continuum-action="quiet" className="min-h-11 text-xs underline underline-offset-4" onClick={()=>{setReference(null);setFallbackUrl(null)}}>Remove reference</button>
+            </div>}
             <InputField
               label="Name"
               id="contact-name"
