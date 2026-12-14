@@ -116,3 +116,9 @@
  .field{filter:blur(36px);mask-image:radial-gradient(ellipse at 50% 35%,#000,transparent 70%);}
  .index{padding-top:.75rem;}.contact{margin-top:1.7rem;}
 }
+
+/* Touch moves horizontally through the scene without hijacking page scroll. */
+.visual{touch-action:pan-y;user-select:none;-webkit-user-select:none;}
+.touchHint{display:none;}
+@media(pointer:coarse){.desktopHint{display:none;}.touchHint{display:inline;}}
+.screenBottom{min-height:56px;}

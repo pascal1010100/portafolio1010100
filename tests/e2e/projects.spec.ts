@@ -181,3 +181,30 @@ test("gallery preserves its scene and uses the selected project's visual palette
  await expect(stage.locator('[data-cover-active="true"]')).toHaveCount(1)
  await expect(stage.locator('[data-cover-active="false"]')).toHaveCount(0)
 })
+
+
+test("touch gestures navigate projects without opening a case or consuming vertical scroll",async({browser})=>{
+ const context=await browser.newContext({viewport:{width:390,height:844},hasTouch:true,isMobile:true,reducedMotion:"reduce"})
+ const page=await context.newPage()
+ try{
+  await page.goto("/projects")
+  const stage=page.locator("[data-archive-stage]"),surface=stage.locator("[data-archive-gesture]")
+  const camera=stage.locator("[data-archive-camera]")
+  await expect(surface).toHaveCSS("touch-action","pan-y")
+  const before=await camera.boundingBox()
+  const pointer={pointerType:"touch",pointerId:1,isPrimary:true,bubbles:true}
+  await surface.dispatchEvent("pointerdown",{...pointer,clientX:280,clientY:220})
+  await surface.dispatchEvent("pointerup",{...pointer,clientX:100,clientY:228})
+  await expect(stage).toHaveAttribute("data-project","taylor-warner-digital")
+  await stage.getByRole("link",{name:"Explore Taylor Warner Digital"}).dispatchEvent("click",{bubbles:true,cancelable:true,detail:1})
+  await expect(page).toHaveURL(/\/projects$/)
+  const after=await camera.boundingBox()
+  expect(Math.abs(after!.height-before!.height)).toBeLessThanOrEqual(1)
+  await surface.dispatchEvent("pointerdown",{...pointer,clientX:130,clientY:120})
+  await surface.dispatchEvent("pointerup",{...pointer,clientX:144,clientY:260})
+  await expect(stage).toHaveAttribute("data-project","taylor-warner-digital")
+  await surface.dispatchEvent("pointerdown",{...pointer,clientX:90,clientY:220})
+  await surface.dispatchEvent("pointerup",{...pointer,clientX:265,clientY:215})
+  await expect(stage).toHaveAttribute("data-project","mandalas-hostal")
+ }finally{await context.close()}
+})

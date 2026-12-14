@@ -104,10 +104,10 @@ try {
               await page.locator("#philosophy").screenshot({path:"continuum-captures/"+viewport.width+"-process.png",animations:"disabled"});
               await page.locator("#contact").screenshot({path:"continuum-captures/"+viewport.width+"-contact.png",animations:"disabled"});
               await page.goto(new URL("/projects",urls[index]).href,{waitUntil:"load"});
-              await page.locator("[data-archive-stage] a img").first().evaluate(image=>image.decode());
+              await page.locator("[data-archive-stage] [data-cover-active=true] img, [data-archive-stage] img[data-cover-active=true]").evaluate(image=>image.decode());
               await page.screenshot({path:"continuum-captures/"+viewport.width+"-archive.png",fullPage:true,animations:"disabled"});
               await page.getByRole("tablist",{name:"Project index"}).getByRole("tab",{name:"Open Narrative",exact:true}).click();
-              await page.locator("[data-archive-stage] a img").first().evaluate(image=>image.decode());
+              await page.locator("[data-archive-stage] [data-cover-active=true] img, [data-archive-stage] img[data-cover-active=true]").evaluate(image=>image.decode());
               await page.screenshot({path:"continuum-captures/"+viewport.width+"-archive-ai.png",fullPage:true,animations:"disabled"});
             }
           }

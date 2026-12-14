@@ -2,7 +2,7 @@
 
 import { useEffect, useId, useRef, useState } from "react"
 import type { CSSProperties, KeyboardEvent, PointerEvent } from "react"
-import Image from "next/image"
+import Image, { getImageProps } from "next/image"
 import Link from "next/link"
 import { ArrowLeft, ArrowRight, ArrowUpRight, Github, Search, X } from "lucide-react"
 import { AnimatePresence, motion, useIsPresent, useMotionValue, useSpring, useTransform, useReducedMotion } from "framer-motion"
@@ -26,6 +26,7 @@ const classification:Record<string,readonly Filter[]>={
 const order=["mandalas-hostal","taylor-warner-digital","taller-caos","simbiosis","nomada-fantasma","guateraw-travel","open-narrative","not-your-money-laundry","nativa-market"]
 const catalogue=[...projects].sort((a,b)=>(order.indexOf(a.slug)<0?99:order.indexOf(a.slug))-(order.indexOf(b.slug)<0?99:order.indexOf(b.slug)))
 const pad=(n:number)=>String(n).padStart(2,"0")
+const coverSizes="(min-width:1024px) 64vw, 88vw"
 // Optical accents selected from the individual project palettes, not service categories.
 const projectLight:Record<string,string>={
  "mandalas-hostal":"#a2c9df","taylor-warner-digital":"#c3b1a0","taller-caos":"#c5a37e",
@@ -37,7 +38,7 @@ function Cover({project,reduced}:{project:typeof projects[number];reduced:boolea
  return <motion.div className={styles.coverLayer} data-cover-active={present?"true":"false"} aria-hidden={!present}
    initial={reduced?false:{opacity:0,scale:1.018}} animate={{opacity:1,scale:1}} exit={{opacity:0,scale:.992}}
    transition={{duration:reduced?0:.48,ease:[.22,1,.36,1]}}>
-   <Image src={project.image} alt={present?project.imageAlt:""} fill sizes="(min-width:1024px) 64vw, 88vw" className={styles.image} priority={project.slug==="mandalas-hostal"}/>
+   <Image src={project.image} alt={present?project.imageAlt:""} fill sizes={coverSizes} className={styles.image} draggable={false} priority={project.slug==="mandalas-hostal"}/>
  </motion.div>
 }
 
@@ -49,10 +50,26 @@ export function ProjectArchive(){
   const id=useId()
   const tabs=useRef<Record<string,HTMLButtonElement|null>>({})
   const rail=useRef<HTMLDivElement>(null)
+  const gesture=useRef<{id:number;x:number;y:number}|null>(null)
+  const suppressClick=useRef(false)
+  const warmed=useRef(new Set<string>())
   const query=searchQuery.trim().toLowerCase()
   const filtered=catalogue.filter(project=>(filter==="All"||classification[project.slug]?.includes(filter))&&(!query||[project.title,project.description,project.category,...project.technologies].some(value=>value.toLowerCase().includes(query))))
   const current=filtered.find(project=>project.slug===selected)??filtered[0]
   const index=current?filtered.findIndex(project=>project.slug===current.slug):0
+  // Warm only the immediate neighbours using the same optimized image candidates as the stage.
+  const neighbours=filtered.length>1?[filtered[(index+1)%filtered.length].image,filtered[(index+filtered.length-1)%filtered.length].image]:[]
+  const nextCover=neighbours[0],previousCover=neighbours[1]
+  useEffect(()=>{
+    for(const src of [nextCover,previousCover]){
+      if(!src||warmed.current.has(src))continue
+      const {props}=getImageProps({src,alt:"",fill:true,sizes:coverSizes})
+      const image=new window.Image();image.decoding="async";image.fetchPriority="low"
+      image.sizes=props.sizes??coverSizes;image.srcset=props.srcSet??"";image.src=props.src
+      warmed.current.add(src)
+      image.onerror=()=>warmed.current.delete(src)
+    }
+  },[nextCover,previousCover])
   useEffect(()=>{const tab=current&&tabs.current[current.slug];const strip=rail.current;if(!tab||!strip)return;const offset=tab.offsetLeft-(strip.clientWidth-tab.clientWidth)/2;strip.scrollTo({left:Math.max(0,offset),behavior:reduced?"instant":"smooth"})},[current?.slug,reduced])
   const accent=projectLight[current?.slug??""]??serviceThemes.find(theme=>theme.tab===classification[current?.slug??""]?.[0])?.color??"#a0dbe8"
   const px=useMotionValue(0),py=useMotionValue(0)
@@ -70,7 +87,20 @@ export function ProjectArchive(){
     const project=filtered[(next+filtered.length)%filtered.length]
     if(!project)return
     setSelected(project.slug)
-    if(focus)tabs.current[project.slug]?.focus()
+    if(focus)tabs.current[project.slug]?.focus({preventScroll:true})
+  }
+  function beginGesture(event:PointerEvent<HTMLDivElement>){
+    suppressClick.current=false
+    if(event.pointerType!=="touch"||!event.isPrimary)return
+    gesture.current={id:event.pointerId,x:event.clientX,y:event.clientY}
+  }
+  function endGesture(event:PointerEvent<HTMLDivElement>){
+    const start=gesture.current;gesture.current=null
+    if(!start||start.id!==event.pointerId||filtered.length<2)return
+    const dx=event.clientX-start.x,dy=event.clientY-start.y
+    if(Math.abs(dx)<44||Math.abs(dx)<Math.abs(dy)*1.5)return
+    suppressClick.current=true
+    move(index+(dx<0?1:-1))
   }
   function key(event:KeyboardEvent<HTMLButtonElement>,i:number){
     let next=i
@@ -116,19 +146,19 @@ export function ProjectArchive(){
         <article role="tabpanel" id={id+"-panel"} aria-labelledby={id+"-"+current.slug} className={styles.stage+" group"} data-archive-stage data-project={current.slug}>
           <motion.div aria-hidden="true" className={styles.field} data-archive-light animate={{backgroundColor:accent}} transition={{duration:reduced?0:.65}}/>
           <div className={styles.screenTop}><span><i/> {current.category}</span><span>{pad(index+1)} / {pad(filtered.length)}</span></div>
-          <div className={styles.visual} onPointerMove={point} onPointerLeave={()=>{px.set(0);py.set(0)}}>
+          <div className={styles.visual} data-archive-gesture onPointerDown={beginGesture} onPointerUp={endGesture} onPointerCancel={()=>{gesture.current=null}} onPointerMove={point} onPointerLeave={()=>{px.set(0);py.set(0)}} onClickCapture={event=>{if(suppressClick.current&&event.detail!==0){event.preventDefault();event.stopPropagation();suppressClick.current=false}}}>
             <div aria-hidden="true" className={styles.projectAtmosphere}>
               <AnimatePresence initial={false}>{<motion.div key={current.slug} className={styles.ambientLayer} initial={reduced?false:{opacity:0}} animate={{opacity:.48}} exit={{opacity:0}} transition={{duration:reduced?0:.6}}><Image src={current.image} alt="" fill sizes="320px" className={styles.atmosphereImage}/></motion.div>}</AnimatePresence>
             </div>
             <motion.div className={styles.screen} data-archive-camera style={reduced?{}:{transformPerspective:1400,rotateX,rotateY}}>
               <Link href={"/projects/"+current.slug} aria-label={"Explore "+current.title} className={styles.imageLink}>
-                {reduced?<Image src={current.image} alt={current.imageAlt} fill sizes="(min-width:1024px) 64vw, 88vw" className={styles.image} data-cover-active="true"/>:<AnimatePresence initial={false}><Cover key={current.slug} project={current} reduced={reduced}/></AnimatePresence>}
+                {reduced?<Image src={current.image} alt={current.imageAlt} fill sizes={coverSizes} className={styles.image} draggable={false} data-cover-active="true"/>:<AnimatePresence initial={false}><Cover key={current.slug} project={current} reduced={reduced}/></AnimatePresence>}
               </Link>
               <motion.div aria-hidden="true" className={styles.glare} style={reduced?{opacity:0}:{background:glare}}/>
             </motion.div>
           </div>
           <div className={styles.screenBottom}>
-            <span>Explore the project</span>
+            <span><span className={styles.desktopHint}>Explore the project</span><span className={styles.touchHint}>Swipe to explore</span></span>
             <div className={styles.stepper}>
               <button type="button" aria-label="Previous project" disabled={filtered.length<2} onClick={()=>move(index-1)}><ArrowLeft size={18}/></button>
               <button type="button" aria-label="Next project" disabled={filtered.length<2} onClick={()=>move(index+1)}><ArrowRight size={18}/></button>
