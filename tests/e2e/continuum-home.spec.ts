@@ -32,7 +32,7 @@ test("prepares an inquiry without sending it automatically", async ({ page }) =>
 test("makes the services and next step clear to business visitors", async ({ page }) => {
   await page.goto("/")
   await expect(page.getByRole("link", { name: "Let's talk" })).toHaveAttribute("href", "#contact")
-  for (const [tab,name] of [["Websites","Reach more customers"],["Applications","Bring your idea to life"],["Automation","Simplify your business"]]) {
+  for (const [tab,name] of [["Websites","Reach more customers"],["Applications","Bring your idea to life"],["Automation","Simplify your business"],["AI Integration","Bring intelligence to your business"]]) {
     await page.getByRole("tab", {name:tab}).click()
     await expect(page.getByRole("heading", { name, exact: true })).toBeVisible()
   }
@@ -107,7 +107,7 @@ test("service changes preserve the stage height on mobile and desktop", async ({
     await page.goto("/#services")
     const stage=page.locator("#services")
     const height=(await stage.boundingBox())!.height
-    for(const name of ["Applications","Automation","Websites"]){
+    for(const name of ["Applications","Automation","AI Integration","Websites"]){
       await page.getByRole("tab",{name}).click()
       await expect(page.locator("#services").getByRole("tabpanel")).toHaveCount(1)
       expect(Math.abs((await stage.boundingBox())!.height-height)).toBeLessThanOrEqual(1)
@@ -196,7 +196,7 @@ test("service scenes depict distinct systems and retain a single stage",async({p
   await page.emulateMedia({reducedMotion:"reduce"})
   await page.goto("/#services")
   const geometry=page.locator("[data-service-geometry]")
-  await expect(geometry.locator("[data-service-scene]")).toHaveCount(3)
+  await expect(geometry.locator("[data-service-scene]")).toHaveCount(4)
   await page.getByRole("tab",{name:"Automation"}).click()
   const network=geometry.locator("[data-service-scene=automation]")
   await expect(network).toHaveAttribute("data-selected","true")
@@ -206,4 +206,23 @@ test("service scenes depict distinct systems and retain a single stage",async({p
   await expect(network.locator("[data-source=workflow]")).toHaveCount(3)
   await expect(network.locator("[data-service-packet][data-destination=confirmation]")).toHaveCount(1)
   await expect(geometry).toHaveCount(1)
+})
+
+
+test("AI integration connects business knowledge with assisted responses",async({page})=>{
+  await page.emulateMedia({reducedMotion:"reduce"})
+  await page.setViewportSize({width:320,height:700})
+  await page.goto("/#services")
+  const services=page.locator("#services")
+  await services.getByRole("tab",{name:"AI Integration"}).click()
+  await expect(services.getByRole("heading",{name:"Bring intelligence to your business",exact:true})).toBeVisible()
+  const scene=services.locator("[data-service-scene=ai-integration]")
+  await expect(scene).toHaveAttribute("data-selected","true")
+  await expect(scene.locator("[data-neural-node]")).toHaveCount(26)
+  await expect(scene.locator("[data-neural-edge]").first()).toBeAttached()
+  await expect(scene.locator("[data-source=knowledge][data-destination=ai]")).toHaveCount(1)
+  await expect(scene.locator("[data-source=ai][data-destination=review]")).toHaveCount(1)
+  await expect(services.getByRole("link",{name:"Discuss your AI integration"})).toHaveAttribute("href","#contact")
+  await services.getByRole("tab",{name:"AI Integration"}).press("ArrowRight")
+  await expect(services.getByRole("tab",{name:"Websites"})).toBeFocused()
 })

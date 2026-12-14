@@ -40,6 +40,7 @@ const expectedEvidence = [
       },
     ],
   },
+  {service:"AI assistants and integrations",cases:[{name:"Open Narrative: AI-powered writing assistant",href:"/projects/open-narrative"}]},
 ]
 
 test("conecta cada servicio con casos relevantes y evidencia concreta", async ({ page }) => {
@@ -48,7 +49,7 @@ test("conecta cada servicio con casos relevantes y evidencia concreta", async ({
   const services = page.locator("#services")
 
   for (const expected of expectedEvidence) {
-    const tab = expected.service === "Websites and online stores" ? "Websites" : expected.service === "Custom web applications" ? "Applications" : "Automation"
+    const tab = expected.service === "Websites and online stores" ? "Websites" : expected.service === "Custom web applications" ? "Applications" : expected.service === "AI assistants and integrations" ? "AI Integration" : "Automation"
     await services.getByRole("tab", { name: tab }).click()
     const service = services.locator("article").filter({
       has: page.getByRole("heading", { name: expected.service, exact: true }),
@@ -72,7 +73,7 @@ test("mantiene la evidencia usable y sin overflow en móvil", async ({ page }) =
   await page.setViewportSize({ width: 320, height: 568 })
   await page.goto("/#services")
 
-  for (const tab of ["Websites","Applications","Automation"]) {
+  for (const tab of ["Websites","Applications","Automation","AI Integration"]) {
     await page.getByRole("tab",{name:tab}).click()
     const links = page.locator("#services").getByRole("tabpanel").getByRole("link")
     await expect(links).toHaveCount(2)

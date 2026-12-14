@@ -53,3 +53,8 @@
 @media(max-width:767px) { .visual { aspect-ratio:1.3; } .geometry { width:min(100%,25rem); } }
 
 .sceneEyebrow { font: 500 10px system-ui,sans-serif; text-anchor:middle; letter-spacing:.12em; fill:#a9c5cf; }
+
+/* Four service states, with legible labels even at narrow widths. */
+.tabs { grid-template-columns:repeat(4,minmax(0,1fr)); width:min(100%,52rem); }
+.aiContact { display:inline-flex; align-items:center; gap:.65rem; padding:.65rem 1rem; margin-top:1rem; font-size:.85rem; }
+@media(max-width:480px) { .tabs { grid-template-columns:repeat(2,minmax(0,1fr)); border-radius:1.25rem; } .tab { font-size:.85rem; } }

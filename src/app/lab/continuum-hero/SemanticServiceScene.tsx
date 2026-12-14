@@ -4,8 +4,9 @@ import { useId, useRef, useEffect, useState } from "react"
 import { motion, useTransform } from "framer-motion"
 import type { MotionValue } from "framer-motion"
 import styles from "./ServiceExperience.module.css"
+import NeuralCore from "./NeuralCore"
 
-const names=["websites","applications","automation"] as const
+const names=["websites","applications","automation","ai-integration"] as const
 type Point = readonly [number,number]
 const outputs=[
   {x:345,y:61,label:"Availability",icon:"box",id:"availability"},
@@ -37,6 +38,7 @@ function Flow({from,to,start,end,live,source,destination}:{from:Point;to:Point;s
 }
 
 function Icon({kind}:{kind:string}){
+  if(kind==="document")return <path d="M-10 -13H4L11 -6V13H-10Z M4 -13V-6H11M-5 0H6M-5 5H6" />
   if(kind==="calendar")return <g><rect x="-12" y="-10" width="24" height="22" rx="3"/><path d="M-12 -3H12M-6 -13V-7M6 -13V-7M-6 3H-3M3 3H6M-6 8H-3"/></g>
   if(kind==="message")return <path d="M-12 -10H12V7H0L-7 13V7H-12Z M-6 -3H6M-6 2H3" />
   if(kind==="box")return <path d="M0 -13L13 -6V7L0 14L-13 7V-6Z M-13 -6L0 1L13 -6M0 1V14M-6 -10L7 -3" />
@@ -56,6 +58,8 @@ export default function SemanticServiceScene({active,playing,color,x,y}:{active:
   const id=useId()
   const ref=useRef<SVGSVGElement>(null)
   const [visible,setVisible]=useState(false)
+  const [documentVisible,setDocumentVisible]=useState(true)
+  useEffect(()=>{const sync=()=>setDocumentVisible(!document.hidden);sync();document.addEventListener("visibilitychange",sync);return ()=>document.removeEventListener("visibilitychange",sync)},[])
   useEffect(()=>{
     const svg=ref.current
     if(!svg)return
@@ -66,7 +70,7 @@ export default function SemanticServiceScene({active,playing,color,x,y}:{active:
   const dx=useTransform(x,[-1,1],[-7,7])
   const dy=useTransform(y,[-1,1],[-5,5])
   const fill="url(#"+id+"-glass)"
-  const live=playing&&visible
+  const live=playing&&visible&&documentVisible
   const transition=playing?{duration:.46,ease:[.22,1,.36,1] as [number,number,number,number]}:{duration:0}
   return <motion.svg ref={ref} viewBox="0 0 420 320" className={styles.geometry} style={{color}} data-service-geometry>
     <defs>
@@ -140,6 +144,22 @@ export default function SemanticServiceScene({active,playing,color,x,y}:{active:
             <text x={node.x} y={node.y+44} className={styles.sceneLabel}>{node.label}</text>
           </g>)}
           <text x="210" y="309" className={styles.sceneEyebrow}>RECEIVE → PROCESS → UPDATE</text>
+        </>}
+        {i===3&&<>
+          <text x="210" y="25" className={styles.sceneEyebrow}>AI · GROUNDED IN YOUR BUSINESS</text>
+          <Flow from={[94,100]} to={[147,150]} start={.05} end={.27} live={live&&active===3} source="question" destination="ai"/>
+          <Flow from={[94,216]} to={[147,150]} start={.12} end={.34} live={live&&active===3} source="knowledge" destination="ai"/>
+          <Flow from={[273,150]} to={[326,100]} start={.56} end={.78} live={live&&active===3} source="ai" destination="answer"/>
+          <Flow from={[273,150]} to={[326,216]} start={.65} end={.87} live={live&&active===3} source="ai" destination="review"/>
+          {([{x:63,y:100,label:"Question",icon:"message"},{x:63,y:216,label:"Knowledge",icon:"document"},{x:357,y:100,label:"Answer",icon:"message"},{x:357,y:216,label:"Review",icon:"document"}] as const).map(node=><g key={node.label}>
+            <Panel x={node.x-31} y={node.y-27} w={62} h={54} fill={fill}>
+              <g transform="translate(31 27)" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" fill="none"><Icon kind={node.icon}/></g>
+            </Panel>
+            <text x={node.x} y={node.y+44} className={styles.sceneLabel}>{node.label}</text>
+          </g>)}
+          <NeuralCore live={live&&active===3}/>
+          <text x="210" y="238" className={styles.sceneLabel}>AI</text>
+          <text x="210" y="302" className={styles.sceneEyebrow}>UNDERSTAND · RESPOND · ASSIST</text>
         </>}
       </motion.g>)}
     </motion.g>

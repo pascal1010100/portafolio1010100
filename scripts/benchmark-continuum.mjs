@@ -57,7 +57,7 @@ try {
             const geometry=page.locator("[data-service-geometry]");
             await geometry.waitFor({state:"visible"});
             // Capture only the first repetition, without modifying the timing of samples.
-            for(const name of ["Applications","Automation","Websites"]){
+            for(const name of ["Applications","Automation","AI Integration","Websites"]){
               const button=tabs.getByRole("tab",{name,exact:true});
               await page.evaluate(()=>{
                 const stage=document.querySelector("[data-service-geometry]");

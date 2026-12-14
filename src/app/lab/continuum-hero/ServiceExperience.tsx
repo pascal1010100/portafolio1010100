@@ -13,6 +13,7 @@ const services = [
   { tab: "Websites", title: "Reach more customers", service: "Websites and online stores", description: "Help people find you, book a service or buy online.", color: "#a0dbe8", wash: "#274653", cases: [["Mandalas Hostal: Direct online bookings", "mandalas-hostal"], ["GuateRaw Travel: Website with booking options", "guateraw-travel"]] },
   { tab: "Applications", title: "Bring your idea to life", service: "Custom web applications", description: "Turn your idea into an application people can use.", color: "#c7b9ee", wash: "#413451", cases: [["Nativa Market: Online store demo", "nativa-market"], ["Open Narrative: AI writing tool", "open-narrative"]] },
   { tab: "Automation", title: "Simplify your business", service: "Business tools and automation", description: "Connect your information and reduce repetitive work.", color: "#a5dcc6", wash: "#294a43", cases: [["Not Your Money Laundry: Pickup requests via WhatsApp", "not-your-money-laundry"], ["Mandalas Hostal: Connected reservation and room information", "mandalas-hostal"]] },
+  { tab: "AI Integration", title: "Bring intelligence to your business", service: "AI assistants and integrations", description: "Connect AI to your systems so it can answer questions, use your information and support your team.", color: "#b2c8ff", wash: "#303e60", cases: [["Open Narrative: AI-powered writing assistant", "open-narrative"]] },
 ] as const
 
 const spring = { type:"spring", stiffness:155,damping:25,mass:.9 } as const
@@ -30,8 +31,8 @@ export default function ServiceExperience() {
   const scene = useSpring(target, sceneSpring)
   const x = useSpring(targetX, {stiffness:120,damping:24,mass:.85})
   const y = useSpring(targetY, {stiffness:120,damping:24,mass:.85})
-  const color = useTransform(scene,[0,1,2],services.map<string>(s=>s.color),{clamp:true})
-  const wash = useTransform(scene,[0,1,2],services.map<string>(s=>s.wash),{clamp:true})
+  const color = useTransform(scene,services.map((_,index)=>index),services.map<string>(s=>s.color),{clamp:true})
+  const wash = useTransform(scene,services.map((_,index)=>index),services.map<string>(s=>s.wash),{clamp:true})
   useEffect(()=>{if(reduced){scene.jump(active);targetX.set(0);targetY.set(0);x.jump(0);y.jump(0)}},[reduced,active,scene,targetX,targetY,x,y])
   const current = services[active]
   function select(index:number) {
@@ -77,12 +78,13 @@ export default function ServiceExperience() {
               <ul aria-label={service.service+" relevant case studies"} className={styles.cases}>
                 {service.cases.map(([label,slug])=><li key={slug}><Link data-continuum-action="quiet" href={"/projects/"+slug}><span>{label}</span><ArrowUpRight size={16} aria-hidden="true" data-continuum-icon/></Link></li>)}
               </ul>
+              {service.tab==="AI Integration"&&<Link href="#contact" data-continuum-action="secondary" className={styles.aiContact}>Discuss your AI integration <ArrowUpRight size={16} aria-hidden="true" data-continuum-icon/></Link>}
             </motion.div>
           </article>)}
         </div>
         <div className={styles.visual} data-service-visual onPointerMove={point} onPointerDown={point} onPointerLeave={resetPointer} onPointerUp={resetPointer} onPointerCancel={resetPointer} aria-hidden="true">
           <SemanticServiceScene active={active} playing={playing} color={color} x={x} y={y} />
-          <motion.span style={{color}} className={styles.visualIndex}>0{active+1} / 03</motion.span>
+          <motion.span style={{color}} className={styles.visualIndex}>0{active+1} / {String(services.length).padStart(2,"0")}</motion.span>
         </div>
       </div>
     </div>
