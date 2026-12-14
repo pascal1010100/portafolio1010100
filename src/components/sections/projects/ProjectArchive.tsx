@@ -1,10 +1,13 @@
 "use client"
 
-import { useState } from "react"
+import { useId, useRef, useState } from "react"
+import type { CSSProperties, KeyboardEvent, PointerEvent } from "react"
 import Image from "next/image"
 import Link from "next/link"
-import { ArrowUpRight, Github, Search, X } from "lucide-react"
+import { ArrowLeft, ArrowRight, ArrowUpRight, Github, Search, X } from "lucide-react"
+import { motion, useMotionValue, useSpring, useTransform, useReducedMotion } from "framer-motion"
 import { projects } from "@/data/projects"
+import { serviceThemes } from "@/app/lab/continuum-hero/serviceThemes"
 import styles from "./ProjectArchive.module.css"
 
 const filters=["All","Websites","Applications","Automation","AI Integration"] as const
@@ -12,23 +15,60 @@ type Filter=typeof filters[number]
 const classification:Record<string,readonly Filter[]>={
   "mandalas-hostal":["Websites","Automation"],
   "nativa-market":["Websites","Applications"],
-  "open-narrative":["Applications","AI Integration"],
-  "not-your-money-laundry":["Applications","Automation"],
+  "open-narrative":["AI Integration","Applications"],
+  "not-your-money-laundry":["Automation","Applications"],
   "nomada-fantasma":["Websites","Applications"],
   "guateraw-travel":["Websites"],
 }
+const order=["mandalas-hostal","nativa-market","open-narrative","not-your-money-laundry","nomada-fantasma","guateraw-travel"]
+const catalogue=[...projects].sort((a,b)=>(order.indexOf(a.slug)<0?99:order.indexOf(a.slug))-(order.indexOf(b.slug)<0?99:order.indexOf(b.slug)))
+const pad=(n:number)=>String(n).padStart(2,"0")
+
 export function ProjectArchive(){
   const [searchQuery,setSearchQuery]=useState("")
   const [filter,setFilter]=useState<Filter>("All")
+  const [selected,setSelected]=useState("mandalas-hostal")
+  const reduced=useReducedMotion()??false
+  const id=useId()
+  const tabs=useRef<Record<string,HTMLButtonElement|null>>({})
   const query=searchQuery.trim().toLowerCase()
-  const filtered=projects.filter(project=>(filter==="All"||classification[project.slug]?.includes(filter))&&(!query||[project.title,project.description,project.category,...project.technologies].some(value=>value.toLowerCase().includes(query))))
-  return <main id="main-content" tabIndex={-1} className={styles.archive}>
+  const filtered=catalogue.filter(project=>(filter==="All"||classification[project.slug]?.includes(filter))&&(!query||[project.title,project.description,project.category,...project.technologies].some(value=>value.toLowerCase().includes(query))))
+  const current=filtered.find(project=>project.slug===selected)??filtered[0]
+  const index=current?filtered.findIndex(project=>project.slug===current.slug):0
+  const accent=serviceThemes.find(theme=>theme.tab===classification[current?.slug??""]?.[0])?.color??"#a0dbe8"
+  const px=useMotionValue(0),py=useMotionValue(0)
+  const sx=useSpring(px,{stiffness:120,damping:24,mass:.85}),sy=useSpring(py,{stiffness:120,damping:24,mass:.85})
+  const rotateX=useTransform(sy,[-1,1],[3,-3]),rotateY=useTransform(sx,[-1,1],[-4,4])
+  function point(event:PointerEvent<HTMLDivElement>){
+    if(reduced||event.pointerType!=="mouse")return
+    const rect=event.currentTarget.getBoundingClientRect()
+    px.set(2*(event.clientX-rect.left)/rect.width-1)
+    py.set(2*(event.clientY-rect.top)/rect.height-1)
+  }
+  function move(next:number,focus=false){
+    const project=filtered[(next+filtered.length)%filtered.length]
+    if(!project)return
+    setSelected(project.slug)
+    if(focus)tabs.current[project.slug]?.focus()
+  }
+  function key(event:KeyboardEvent<HTMLButtonElement>,i:number){
+    let next=i
+    if(event.key==="ArrowDown"||event.key==="ArrowRight")next=i+1
+    else if(event.key==="ArrowUp"||event.key==="ArrowLeft")next=i-1
+    else if(event.key==="Home")next=0
+    else if(event.key==="End")next=filtered.length-1
+    else return
+    event.preventDefault();move(next,true)
+  }
+  return <main id="main-content" tabIndex={-1} className={styles.archive} style={{"--archive-accent":accent} as CSSProperties}>
     <div className={styles.inner}>
       <header className={styles.intro}>
-        <Link href="/" className={styles.back}>← Back to home</Link>
-        <p className={styles.eyebrow}>PASCAL.DEV / SELECTED &amp; ARCHIVED WORK</p>
-        <h1>Explore our projects<span>.</span></h1>
-        <p>Real websites, applications, automation and AI tools. Discover what each project makes possible.</p>
+        <div>
+          <Link href="/" className={styles.back}><ArrowLeft size={15} aria-hidden="true"/> Back to home</Link>
+          <p className={styles.eyebrow}>PASCAL.DEV / WORK</p>
+          <h1>Explore our projects<span>.</span></h1>
+        </div>
+        <p className={styles.lead}>Explore what we've built. Choose a project to discover the idea, the solution and the real product.</p>
       </header>
       <div className={styles.controls}>
         <div className={styles.filters} role="group" aria-label="Filter projects">
@@ -41,27 +81,51 @@ export function ProjectArchive(){
           {searchQuery&&<button type="button" onClick={()=>setSearchQuery("")} aria-label="Clear project search"><X size={17}/></button>}
         </div>
       </div>
-      <p className={styles.count} role="status">{filtered.length} of {projects.length} projects</p>
-      <div className={styles.grid}>
-        {filtered.map(project=><article key={project.slug} className={styles.project+" group"}>
-          <Link href={"/projects/"+project.slug} className={styles.imageLink} aria-label={"Explore "+project.title}>
-            <Image src={project.image} alt={project.imageAlt} fill sizes="(min-width:1024px) 44vw, 88vw" className={styles.image}/>
-            <span aria-hidden="true" className={styles.imageArrow}><ArrowUpRight size={18}/></span>
-          </Link>
-          <div className={styles.meta}><span>{project.category}</span><span>{project.status}</span></div>
-          <h2><Link href={"/projects/"+project.slug}>{project.title}</Link></h2>
-          <p className={styles.description}>{project.description}</p>
-          <div className={styles.actions}>
-            <Link href={"/projects/"+project.slug} data-continuum-action="secondary" className={styles.caseLink}>View project <ArrowUpRight size={16} aria-hidden="true"/></Link>
-            {project.demo&&<a aria-label={"Open "+project.title+" demo"} href={project.demo} target="_blank" rel="noopener noreferrer" className={styles.resource}>Visit site <ArrowUpRight size={15} aria-hidden="true"/></a>}
-            {project.github&&<a aria-label={"Open "+project.title+" repository"} href={project.github} target="_blank" rel="noopener noreferrer" className={styles.resource}><Github size={15} aria-hidden="true"/> Source</a>}
+      {current?<div className={styles.explorer} data-archive-explorer>
+        <aside className={styles.index}>
+          <div className={styles.indexHeader}><span>PROJECT INDEX</span><span role="status">{filtered.length} of {projects.length} projects</span></div>
+          <div role="tablist" aria-label="Project index" className={styles.tabs}>
+            {filtered.map((project,i)=><button key={project.slug} ref={node=>{tabs.current[project.slug]=node}} role="tab" type="button" id={id+"-"+project.slug} aria-controls={id+"-panel"} aria-selected={current.slug===project.slug} tabIndex={current.slug===project.slug?0:-1} onClick={()=>setSelected(project.slug)} onKeyDown={event=>key(event,i)} className={styles.tab} aria-label={project.title}>
+              {current.slug===project.slug&&<motion.span aria-hidden="true" className={styles.indicator} layoutId={id+"-selection"} transition={reduced?{duration:0}:{type:"spring",stiffness:155,damping:25,mass:.9}}/>}
+              <span className={styles.number}>{pad(catalogue.indexOf(project)+1)}</span>
+              <span className={styles.tabText}>{project.title}<small>{project.category}</small></span>
+              <ArrowUpRight size={16} aria-hidden="true" className={styles.tabArrow}/>
+            </button>)}
           </div>
-        </article>)}
-      </div>
-      {!filtered.length&&<div className={styles.empty}><p>No projects match your search.</p><button type="button" data-continuum-action="secondary" onClick={()=>{setSearchQuery("");setFilter("All")}}>Clear filters</button></div>}
+        </aside>
+        <article role="tabpanel" id={id+"-panel"} aria-labelledby={id+"-"+current.slug} className={styles.stage+" group"} data-archive-stage data-project={current.slug}>
+          <div className={styles.screenTop}><span><i/> PROJECT VIEW</span><span>{pad(index+1)} / {pad(filtered.length)}</span></div>
+          <div className={styles.visual} onPointerMove={point} onPointerLeave={()=>{px.set(0);py.set(0)}}>
+            <motion.div className={styles.screen} style={reduced?{}:{transformPerspective:1100,rotateX,rotateY}}>
+              <motion.div key={current.slug} className={styles.frame} initial={reduced?false:{opacity:.4,scale:1.025}} animate={{opacity:1,scale:1}} transition={reduced?{duration:0}:{duration:.45,ease:[.22,1,.36,1]}}>
+                <Link href={"/projects/"+current.slug} aria-label={"Explore "+current.title} className={styles.imageLink}>
+                  <Image src={current.image} alt={current.imageAlt} fill sizes="(min-width:1024px) 64vw, 88vw" className={styles.image} priority={current.slug==="mandalas-hostal"}/>
+                </Link>
+              </motion.div>
+            </motion.div>
+          </div>
+          <div className={styles.screenBottom}>
+            <span>{current.status}</span>
+            <div className={styles.stepper}>
+              <button type="button" aria-label="Previous project" disabled={filtered.length<2} onClick={()=>move(index-1)}><ArrowLeft size={18}/></button>
+              <button type="button" aria-label="Next project" disabled={filtered.length<2} onClick={()=>move(index+1)}><ArrowRight size={18}/></button>
+            </div>
+          </div>
+          <motion.div key={current.slug+"-copy"} className={styles.copy} initial={reduced?false:{opacity:.6,y:5}} animate={{opacity:1,y:0}} transition={reduced?{duration:0}:{duration:.35}}>
+            <p className={styles.category}>{current.category}</p>
+            <h2><Link href={"/projects/"+current.slug}>{current.title}</Link></h2>
+            <p className={styles.description}>{current.description}</p>
+            <div className={styles.actions}>
+              <Link href={"/projects/"+current.slug} data-continuum-action="primary" className={styles.caseLink}>View project <ArrowUpRight size={16} aria-hidden="true"/></Link>
+              {current.demo&&<a aria-label={"Open "+current.title+" demo"} href={current.demo} target="_blank" rel="noopener noreferrer" data-continuum-action="secondary" className={styles.caseLink}>{current.status.includes("demo")?"Explore demo":"Visit website"} <ArrowUpRight size={15} aria-hidden="true"/></a>}
+              {current.github&&<a aria-label={"Open "+current.title+" repository"} href={current.github} target="_blank" rel="noopener noreferrer" className={styles.resource}><Github size={15} aria-hidden="true"/> Source</a>}
+            </div>
+          </motion.div>
+        </article>
+      </div>:<div className={styles.empty}><p role="status">No projects match your search.</p><button type="button" data-continuum-action="secondary" onClick={()=>{setSearchQuery("");setFilter("All")}}>Clear filters</button></div>}
       <section className={styles.contact} aria-labelledby="projects-contact-title">
         <div><h2 id="projects-contact-title">Have a project in mind<span>?</span></h2><p>Tell me what you want to improve.</p></div>
-        <Link href="/#contact" data-continuum-action="primary" className={styles.caseLink}>Discuss a project <ArrowUpRight size={18} aria-hidden="true"/></Link>
+        <Link href="/#contact" data-continuum-action="secondary" className={styles.caseLink}>Discuss a project <ArrowUpRight size={18} aria-hidden="true"/></Link>
       </section>
     </div>
   </main>

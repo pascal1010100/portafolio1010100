@@ -134,7 +134,27 @@ test("archive navigation and service filters work from the mobile homepage",asyn
   await expect(page.getByRole("heading",{name:"Open Narrative",exact:true})).toBeVisible()
   await expect(page.getByRole("heading",{name:"Mandalas Hostal",exact:true})).toHaveCount(0)
   await page.getByRole("button",{name:"All",exact:true}).click()
-  await expect(page.locator("article")).toHaveCount(6)
+  await expect(page.getByRole("tablist",{name:"Project index"}).getByRole("tab")).toHaveCount(6)
+  await expect(page.locator("[data-archive-stage]")).toHaveCount(1)
   await expect(page.getByRole("navigation",{name:"Primary navigation"}).getByRole("link",{name:"Services"})).toHaveAttribute("href","/#expertise")
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth)).toBe(true)
+})
+
+
+test("archive uses one interactive project stage and supports keyboard navigation",async({page})=>{
+  await page.emulateMedia({reducedMotion:"reduce"})
+  for(const width of [320,390,1440]){
+    await page.setViewportSize({width,height:900})
+    await page.goto("/projects")
+    const index=page.getByRole("tablist",{name:"Project index"})
+    await expect(index.getByRole("tab")).toHaveCount(6)
+    await index.getByRole("tab",{name:"Mandalas Hostal"}).press("ArrowRight")
+    await expect(index.getByRole("tab",{name:"Nativa Market"})).toBeFocused()
+    await expect(page.locator("[data-archive-stage]")).toHaveAttribute("data-project","nativa-market")
+    await expect(page.getByRole("img",{name:/Nativa Market ecommerce/})).toBeVisible()
+    await page.getByRole("button",{name:"Next project"}).click()
+    await expect(page.locator("[data-archive-stage]")).toHaveAttribute("data-project","open-narrative")
+    await expect(page.locator("[data-archive-stage]")).toHaveCount(1)
+    expect(await page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth)).toBe(true)
+  }
 })
