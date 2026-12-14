@@ -60,7 +60,7 @@ test("conecta el caso de estudio con el archivo, la portada y contacto", async (
   await page.goto("/projects/nativa-market")
 
   await expect(page.getByRole("heading", { level: 1, name: "Nativa Market" })).toBeVisible()
-  await expect(page.getByRole("link", { name: "Back to projects" })).toHaveAttribute("href", "/projects")
+  await expect(page.getByRole("link", { name: "Back to projects" })).toHaveAttribute("href", "/projects#project-nativa-market")
   await expect(page.getByRole("link", { name: "Browse all work" })).toHaveAttribute("href", "/projects")
   await expect(page.getByRole("link", { name: "Discuss a similar project" })).toHaveAttribute("href", "/#contact")
   await expect(page.getByRole("contentinfo", { name: "Footer" })).toBeVisible()
@@ -219,4 +219,18 @@ test("case studies share the gallery visual language and preserve the full proje
   await expect(page.getByRole("heading",{level:1,name:"Simbiosis"})).toBeVisible()
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth)).toBe(true)
  }
+})
+
+
+test("case navigation follows the gallery sequence and returns to the selected project",async({page})=>{
+ await page.goto("/projects#project-simbiosis")
+ const stage=page.locator("[data-archive-stage]")
+ await expect(stage).toHaveAttribute("data-project","simbiosis")
+ await stage.getByRole("link",{name:"View project",exact:true}).click()
+ await expect(page).toHaveURL(/\/projects\/simbiosis$/)
+ await expect(page.getByRole("link",{name:/Nómada Fantasma/})).toHaveAttribute("href","/projects/nomada-fantasma")
+ await page.getByRole("link",{name:"Back to projects"}).click()
+ await expect(page).toHaveURL(/\/projects#project-simbiosis$/)
+ await expect(stage).toHaveAttribute("data-project","simbiosis")
+ await expect(page.getByRole("tab",{name:"Simbiosis",exact:true})).toHaveAttribute("aria-selected","true")
 })

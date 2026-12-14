@@ -5,6 +5,7 @@ import Image from "next/image"
 import { ArrowLeft, ArrowUpRight, Github, ExternalLink, Layers, ShieldCheck, LockKeyhole } from "lucide-react"
 import type { CSSProperties } from "react"
 import { projectLight } from "@/components/sections/projects/projectLight"
+import { catalogue, archiveLink } from "@/components/sections/projects/projectOrder"
 import styles from "./CaseStudy.module.css"
 import { ProjectShell } from "@/components/layout/ProjectShell"
 import { PRIVATE_PROJECT_EVIDENCE_SOURCE, projects, type ProjectEvidence } from "@/data/projects"
@@ -109,8 +110,8 @@ export async function generateMetadata({ params }: ProjectPageProps) {
 export default async function ProjectPage({ params }: ProjectPageProps) {
     const { slug } = await params
     const project = projects.find((p) => p.slug === slug)
-    const currentIndex = projects.findIndex((p) => p.slug === slug)
-    const nextProject = projects[(currentIndex + 1) % projects.length]
+    const currentIndex = catalogue.findIndex((p) => p.slug === slug)
+    const nextProject = catalogue[(currentIndex + 1) % catalogue.length]
 
     if (!project) {
         notFound()
@@ -164,7 +165,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
         <main id="main-content" tabIndex={-1} className={styles.caseStudy} style={{"--case-accent":projectLight[project.slug]??"#a0dbe8"} as CSSProperties}>
             <div className={styles.ambient} aria-hidden="true"><Image src={project.image} alt="" fill sizes="320px" className={styles.ambientImage}/></div>
             <div className={styles.inner}>
-                <Link href="/projects" className={styles.back}><ArrowLeft size={17} aria-hidden="true"/> Back to projects</Link>
+                <Link href={archiveLink(project.slug)} className={styles.back}><ArrowLeft size={17} aria-hidden="true"/> Back to projects</Link>
                 <header className={styles.hero}>
                     <div className={styles.heroCopy}>
                         <p className={styles.kicker}>{project.category}</p>

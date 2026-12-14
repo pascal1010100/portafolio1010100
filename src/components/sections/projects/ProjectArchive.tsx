@@ -10,6 +10,7 @@ import { projects } from "@/data/projects"
 import { serviceThemes } from "@/app/lab/continuum-hero/serviceThemes"
 import styles from "./ProjectArchive.module.css"
 import { projectLight } from "./projectLight"
+import { catalogue, projectFromHash } from "./projectOrder"
 
 const filters=["All","Websites","Applications","Automation","AI Integration"] as const
 type Filter=typeof filters[number]
@@ -24,8 +25,6 @@ const classification:Record<string,readonly Filter[]>={
   "taller-caos":["Websites","Applications"],
   "simbiosis":["Websites"],
 }
-const order=["mandalas-hostal","taylor-warner-digital","taller-caos","simbiosis","nomada-fantasma","guateraw-travel","open-narrative","not-your-money-laundry","nativa-market"]
-const catalogue=[...projects].sort((a,b)=>(order.indexOf(a.slug)<0?99:order.indexOf(a.slug))-(order.indexOf(b.slug)<0?99:order.indexOf(b.slug)))
 const pad=(n:number)=>String(n).padStart(2,"0")
 const coverSizes="(min-width:1024px) 64vw, 88vw"
 // Optical accents selected from the individual project palettes, not service categories.
@@ -42,7 +41,11 @@ function Cover({project,reduced}:{project:typeof projects[number];reduced:boolea
 export function ProjectArchive(){
   const [searchQuery,setSearchQuery]=useState("")
   const [filter,setFilter]=useState<Filter>("All")
-  const [selected,setSelected]=useState("mandalas-hostal")
+  const [selected,setSelected]=useState(catalogue[0].slug)
+  useEffect(()=>{
+    const restore=()=>{const slug=projectFromHash(window.location.hash);if(slug){setSelected(slug);setFilter("All");setSearchQuery("")}}
+    restore();window.addEventListener("hashchange",restore);return()=>window.removeEventListener("hashchange",restore)
+  },[])
   const reduced=useReducedMotion()??false
   const id=useId()
   const tabs=useRef<Record<string,HTMLButtonElement|null>>({})
