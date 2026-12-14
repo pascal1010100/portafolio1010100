@@ -9,7 +9,7 @@ const socialImage = {
   url: "/social-preview-v2.png",
   width: 1200,
   height: 630,
-  alt: "Pascal.dev — Founder-led product engineering studio",
+  alt: "Pascal.dev — Websites, applications and digital tools",
 }
 
 // Font configuration
@@ -31,9 +31,9 @@ const spaceGrotesk = Space_Grotesk({
 
 export const metadata: Metadata = {
   metadataBase: siteUrlObject,
-  title: "Pascal.dev — Founder-led product engineering studio",
+  title: "Pascal.dev — Websites, applications and digital tools",
   description:
-    "An independent practice building commercial websites, operational tools, and focused web MVPs for founders, small teams, and businesses.",
+    "Independent digital studio building websites, custom applications and tools for businesses.",
   keywords: [
     "pascal.dev",
     "Digital product design",
@@ -56,15 +56,15 @@ export const metadata: Metadata = {
     type: "website",
     locale: "en_US",
     url: siteUrl,
-    title: "Pascal.dev — Founder-led product engineering studio",
-    description: "An independent practice building commercial websites, operational tools, and focused web MVPs around real business needs.",
+    title: "Pascal.dev — Websites, applications and digital tools",
+    description: "Websites, custom applications and tools designed to help businesses grow and simplify daily work.",
     siteName: "pascal.dev",
     images: [socialImage],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Pascal.dev — Founder-led product engineering studio",
-    description: "An independent practice building commercial websites, operational tools, and focused web MVPs around real business needs.",
+    title: "Pascal.dev — Websites, applications and digital tools",
+    description: "Websites, custom applications and tools designed to help businesses grow and simplify daily work.",
     images: [socialImage],
   },
   robots: {

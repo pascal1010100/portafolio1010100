@@ -359,12 +359,12 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
                         </div>
 
                         <section className="overflow-hidden rounded-[2rem] border border-cyan-100/15 bg-gradient-to-br from-cyan-100/[0.09] via-white/[0.025] to-transparent px-6 py-9 sm:px-8 sm:py-10" aria-labelledby="project-contact-title">
-                            <p className="text-xs font-mono uppercase tracking-[0.18em] text-cyan-100/60">A project with similar constraints?</p>
+                            <p className="text-xs font-mono uppercase tracking-[0.18em] text-cyan-100/60">Need something similar?</p>
                             <h2 id="project-contact-title" className="mt-4 text-3xl font-semibold tracking-[-0.035em] text-white">
-                                Let&apos;s define the clearest path from need to release.
+                                Let&apos;s talk about your project.
                             </h2>
                             <p className="mt-4 max-w-xl leading-7 text-white/60">
-                                Tell me what you are trying to improve, what is getting in the way, and what a useful outcome looks like.
+                                Tell me what you want to build or improve. We can figure out what makes sense for your business.
                             </p>
                             <Link href="/#contact" className="liquid-sheen mt-7 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-cyan-50 px-6 py-3 text-sm font-semibold text-[var(--observatory-graphite)] transition hover:bg-white sm:w-auto">
                                 Discuss a similar project <ArrowUpRight className="h-4 w-4" aria-hidden="true" />

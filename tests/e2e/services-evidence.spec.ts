@@ -2,40 +2,40 @@ import { expect, test } from "@playwright/test"
 
 const expectedEvidence = [
   {
-    service: "Conversion Launch",
+    service: "Websites and online stores",
     cases: [
       {
-        name: "Mandalas Hostal: Direct Cloudbeds booking journeys",
+        name: "Mandalas Hostal: Direct online bookings",
         href: "/projects/mandalas-hostal",
       },
       {
-        name: "GuateRaw Travel: Live landing page with verified booking options",
+        name: "GuateRaw Travel: Website with booking options",
         href: "/projects/guateraw-travel",
       },
     ],
   },
   {
-    service: "Operations Flow",
+    service: "Business tools and automation",
     cases: [
       {
-        name: "Not Your Money Laundry: Guided request-to-WhatsApp workflow",
+        name: "Not Your Money Laundry: Pickup requests via WhatsApp",
         href: "/projects/not-your-money-laundry",
       },
       {
-        name: "Mandalas Hostal: Read-only Cloudbeds operations integration",
+        name: "Mandalas Hostal: Connected reservation and room information",
         href: "/projects/mandalas-hostal",
       },
     ],
   },
   {
-    service: "Product MVP",
+    service: "Custom web applications",
     cases: [
       {
-        name: "Nativa Market: Public ecommerce demo with catalogue, cart, and checkout",
+        name: "Nativa Market: Online store demo",
         href: "/projects/nativa-market",
       },
       {
-        name: "Open Narrative: Public SaaS editor with analysis and access flows",
+        name: "Open Narrative: AI writing tool",
         href: "/projects/open-narrative",
       },
     ],
@@ -71,7 +71,7 @@ test("mantiene la evidencia usable y sin overflow en móvil", async ({ page }) =
   await page.goto("/#services")
 
   const evidenceLinks = page.locator("#services").getByRole("link", {
-    name: /Cloudbeds|booking options|WhatsApp workflow|ecommerce demo|SaaS editor/,
+    name: /Direct online bookings|booking options|Pickup requests|Connected reservation|Online store demo|AI writing tool/,
   })
 
   await expect(evidenceLinks).toHaveCount(6)

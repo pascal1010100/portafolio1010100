@@ -80,7 +80,7 @@ export default function ContinuumContactForm() {
             />
             <div>
               <label htmlFor="contact-message" className="mb-3 block text-sm font-medium text-muted-foreground">
-                Tell me about the problem <span aria-hidden="true" className="text-cyan-100/75">*</span>
+                Tell me about your idea <span aria-hidden="true" className="text-cyan-100/75">*</span>
                 <span className="sr-only"> (required)</span>
               </label>
               <textarea
@@ -92,7 +92,7 @@ export default function ContinuumContactForm() {
                 maxLength={4000}
                 aria-describedby="contact-message-hint contact-message-privacy"
                 className="w-full rounded-sm border border-white/10 bg-black/40 px-4 py-4 text-white placeholder:text-white/55 focus-visible:border-white/30"
-                placeholder="Include the goal, the current process or product, who will use it, your expected timeline, and any useful links."
+                placeholder="For example: I run a hostel and would like guests to book directly on my website."
                 value={form.message}
                 onChange={(e) => setForm({ ...form, message: e.target.value })}
               />
@@ -105,7 +105,7 @@ export default function ContinuumContactForm() {
             </div>
             <Button type="submit" size="lg" className="w-full justify-center rounded-sm bg-[#edf4f7] text-[#030609] hover:bg-white">
               <MessageCircle className="mr-2 h-5 w-5" aria-hidden="true" />
-              Review message in WhatsApp
+              Continue to WhatsApp
             </Button>
             {fallbackUrl && (
               <p role="status" className="text-sm leading-6 text-white/70">

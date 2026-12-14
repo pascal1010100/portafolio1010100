@@ -19,7 +19,7 @@ export const projects = [
     {
         title: "Open Narrative",
         slug: "open-narrative",
-        description: "An AI-powered SaaS product for analyzing drafts, adjusting tone, and turning automatically generated text into more natural writing.",
+        description: "An AI writing tool that helps people review their drafts, adjust the tone and make their writing sound more natural.",
         longDescription: "Open Narrative turns a complex technical problem—detecting and refining patterns in AI-generated writing—into a direct editorial experience. The public product combines an editor, content analysis, humanization, accounts, and access plans in one coherent flow.",
         challenges: [
             "Present text analysis and transformation without making the experience difficult to understand.",
@@ -46,12 +46,12 @@ export const projects = [
         github: "",
         demo: "https://opennarrative.co/",
         featured: true,
-        category: "AI SaaS"
+        category: "AI writing application"
     },
     {
         title: "Nativa Market",
         slug: "nativa-market",
-        description: "An ecommerce project for Guatemala with a public Vercel demonstration of its catalogue, product browsing, cart, and checkout experience.",
+        description: "An online store demo for browsing natural products, adding them to a cart and exploring checkout.",
         longDescription: "Nativa Market connects a natural-products catalogue with product browsing, cart, and checkout. The Vercel URL preserves a public demonstration of the customer experience. The original client engagement has ended; the former custom domain is not the portfolio demo. Order persistence and administrative operations are not certified by the current public review.",
         challenges: [
             "Complete the purchase flow without introducing a payment gateway that was outside the validated MVP scope.",
@@ -79,12 +79,12 @@ export const projects = [
         github: "",
         demo: "https://nativa-gamma.vercel.app/",
         featured: true,
-        category: "Ecommerce and operations"
+        category: "Online store demo"
     },
     {
         title: "Mandalas Hostal",
         slug: "mandalas-hostal",
-        description: "A web experience and operational foundation for two properties, with direct Cloudbeds bookings, PostHog conversion analytics, and a read-only PMS integration.",
+        description: "A website that helps travelers explore two hostels, book directly and contact the business. It also connects reservation information for staff.",
         longDescription: "Mandalas needed to distinguish a social town-center property from a quieter lakeside alternative without fragmenting the brand. The current experience connects each stay to its Cloudbeds booking engine, measures booking and contact intent anonymously, and adds a server-side operational layer for reading inventory and reservations without duplicating the PMS source of truth.",
         challenges: [
             "Communicate two properties with distinct personalities under one brand.",
@@ -115,12 +115,12 @@ export const projects = [
         github: "https://github.com/pascal1010100/mandalas",
         demo: "https://www.mandalashostels.com/",
         featured: true,
-        category: "Hospitality and operations"
+        category: "Hostel website and bookings"
     },
     {
         title: "Not Your Money Laundry",
         slug: "not-your-money-laundry",
-        description: "An operational application for requesting laundry pickup, selecting a service level, and coordinating delivery and payment in San Pedro La Laguna.",
+        description: "A web application that lets customers request laundry pickup, choose a service and coordinate delivery through WhatsApp.",
         longDescription: "Not Your Money Laundry turns informal message-based coordination into a guided journey. Customers define service, pickup point, and garment care; the business confirms the route, quantity, and total before washing and keeps every order associated with a coded bag.",
         challenges: [
             "Collect the information needed without turning the request into a heavy form.",
@@ -147,12 +147,12 @@ export const projects = [
         github: "",
         demo: "https://not-your-money-laundry.vercel.app/",
         featured: true,
-        category: "Local operations"
+        category: "Service request application"
     },
     {
         title: "Nómada Fantasma",
         slug: "nomada-fantasma",
-        description: "A bilingual platform for exploring Guatemala through tours, transportation, bookings, and a map of verified places.",
+        description: "A bilingual travel website that helps visitors find tours, transportation and places to explore in Guatemala.",
         longDescription: "Nómada Fantasma organizes information that is usually scattered across messages, social media, and recommendations. The experience brings magical routes, shuttles, and useful places into one map so travelers can understand their options and move toward a booking.",
         challenges: [
             "Unify experiences, transportation, and useful places without losing navigational clarity.",
@@ -179,12 +179,12 @@ export const projects = [
         github: "https://github.com/pascal1010100/nomada-fantasma",
         demo: "https://nomadafantasma.com/es",
         featured: false,
-        category: "Tourism and geolocation"
+        category: "Travel website and map"
     },
     {
         title: "GuateRaw Travel",
         slug: "guateraw-travel",
-        description: "An English-language commercial landing page for discovering and booking high-altitude diving, stays, and transportation around Lake Atitlán.",
+        description: "A website for international travelers to discover and book diving experiences, stays and transportation around Lake Atitlán.",
         longDescription: "GuateRaw Travel needed to replace a basic WordPress presence with a fast experience aimed at international travelers and focused on conversion. The website organizes the current Recurrente catalogue, explains packages, pricing, and inclusions, and connects each decision to an external booking or a direct WhatsApp inquiry.",
         challenges: [
             "Explain high-value travel experiences clearly enough before sending visitors to Recurrente.",
@@ -212,6 +212,6 @@ export const projects = [
         github: "",
         demo: "https://guaterawtravel.com/",
         featured: false,
-        category: "Commercial landing page"
+        category: "Travel and bookings"
     }
 ]

@@ -3,7 +3,7 @@ import { expect, test } from "@playwright/test"
 test("permite buscar y abrir un proyecto", async ({ page }) => {
   await page.goto("/projects")
 
-  await expect(page.getByRole("heading", { name: "Products built around real constraints." })).toBeVisible()
+  await expect(page.getByRole("heading", { name: "Explore our projects." })).toBeVisible()
   await page.getByRole("searchbox", { name: "Search projects by name, category, or technology" }).fill("Open Narrative")
   await expect(page.getByRole("heading", { level: 2, name: "Open Narrative" })).toBeVisible()
   await expect(page.getByRole("heading", { level: 2, name: "Nativa Market" })).toHaveCount(0)
@@ -19,7 +19,7 @@ test("responde con 404 para un proyecto inexistente", async ({ page }) => {
 
   expect(response?.status()).toBe(404)
   await expect(
-    page.getByRole("heading", { name: "This coordinate fell outside the map." }),
+    page.getByRole("heading", { name: "We couldn’t find that page." }),
   ).toBeVisible()
   await expect(page.getByRole("link", { name: "Back to home" })).toHaveAttribute("href", "/")
   await expect(page.getByRole("link", { name: "View projects" })).toHaveAttribute(
@@ -51,7 +51,7 @@ test("mantiene el archivo dentro del recorrido público y ofrece un siguiente pa
   await expect(page.getByRole("banner").getByRole("link", { name: "Pascal.dev home" })).toHaveAttribute("href", "/")
   const navigation = page.getByRole("navigation", { name: "Primary navigation" })
   await expect(navigation.getByRole("link", { name: "Work" })).toHaveAttribute("aria-current", "page")
-  await expect(page.getByRole("heading", { level: 1, name: "Products built around real constraints." })).toBeVisible()
+  await expect(page.getByRole("heading", { level: 1, name: "Explore our projects." })).toBeVisible()
   await expect(page.getByRole("contentinfo", { name: "Footer" })).toBeVisible()
   await expect(page.getByRole("link", { name: "Discuss a project" })).toHaveAttribute("href", "/#contact")
 })

@@ -18,10 +18,10 @@ export default function NotFound() {
         <div className="grid w-full items-end gap-12 border-y border-white/10 py-12 sm:py-16 lg:grid-cols-[1fr_auto] lg:gap-20 lg:py-20">
           <div className="max-w-3xl">
             <p className="text-xs font-medium uppercase tracking-[0.18em] text-cyan-100/65">
-              Signal 404 · Route not found
+              404 · Page not found
             </p>
             <h1 className="mt-6 text-4xl font-medium leading-[1.02] tracking-[-0.04em] text-white sm:text-6xl lg:text-7xl">
-              This coordinate fell outside the map.
+              We couldn’t find that page.
             </h1>
             <p className="mt-6 max-w-2xl text-base leading-7 text-white/65 sm:text-lg sm:leading-8">
               This page does not exist or has moved. Return home or continue exploring the projects.

@@ -27,20 +27,20 @@ export function ProjectArchive() {
           <div>
             <Link href="/" className="group inline-flex min-h-11 items-center gap-2 text-sm text-white/55 transition hover:text-white">
               <span className="transition-transform group-hover:-translate-x-1" aria-hidden="true">←</span>
-              Back to the observatory
+              Back to home
             </Link>
             <h1 className="mt-10 max-w-4xl text-balance font-display text-5xl font-medium leading-[0.96] tracking-[-0.04em] text-[#ecfeff] sm:text-6xl lg:text-7xl">
-              Products built around real constraints.
+              Explore our projects.
             </h1>
             <p className="mt-7 max-w-2xl text-lg leading-8 text-white/60">
-              A working archive of commercial websites, operational tools, and focused platforms. Each case documents the problem, my role, and the evidence available to review.
+              Explore websites, online stores and applications. See what each project needed, what I built and what you can try today.
             </p>
           </div>
 
           <div className="lg:pb-1">
             <div className="mb-3 flex items-center justify-between text-xs text-white/45">
               <span>{filteredProjects.length} of {projects.length} projects</span>
-              {searchQuery && <span>Filtered archive</span>}
+              {searchQuery && <span>Search results</span>}
             </div>
             <div className="group relative">
               <label htmlFor="project-search" className="sr-only">Search projects by name, category, or technology</label>
@@ -48,7 +48,7 @@ export function ProjectArchive() {
               <input
                 id="project-search"
                 type="search"
-                placeholder="Search the archive"
+                placeholder="Search projects"
                 value={searchQuery}
                 onChange={(event) => setSearchQuery(event.target.value)}
                 className="h-12 w-full rounded-xl border border-white/10 bg-black/40 py-3 pl-11 pr-12 text-sm text-white outline-none transition placeholder:text-white/35 focus:border-cyan-100/35 focus:ring-1 focus:ring-cyan-100/20"
@@ -110,11 +110,11 @@ export function ProjectArchive() {
 
                   <div className="mt-8 flex flex-wrap items-center gap-3">
                     <Link href={`/projects/${project.slug}`} className="liquid-sheen inline-flex min-h-12 items-center gap-2 rounded-xl bg-[#ecfeff] px-5 py-3 text-sm font-semibold text-[#030506] transition hover:bg-white">
-                      Read case study <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                      View project <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
                     </Link>
                     {project.demo && (
                       <a aria-label={`Open ${project.title} demo`} href={project.demo} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-12 items-center gap-2 rounded-xl px-4 py-3 text-sm text-white/60 transition hover:bg-white/[0.05] hover:text-white">
-                        Live product <ExternalLink className="h-4 w-4" aria-hidden="true" />
+                        Open website or demo <ExternalLink className="h-4 w-4" aria-hidden="true" />
                       </a>
                     )}
                     {project.github && (
@@ -142,9 +142,9 @@ export function ProjectArchive() {
         <section className="grid gap-8 border-b border-white/10 py-16 lg:grid-cols-[1fr_auto] lg:items-end" aria-labelledby="projects-contact-title">
           <div>
             <h2 id="projects-contact-title" className="max-w-3xl text-balance font-display text-3xl font-medium tracking-[-0.035em] text-[#ecfeff] sm:text-4xl">
-              Have a business need that deserves the same level of focus?
+              Need something similar for your business?
             </h2>
-            <p className="mt-4 max-w-2xl leading-7 text-white/55">Share the context, constraints, and outcome. I’ll help define a practical next step.</p>
+            <p className="mt-4 max-w-2xl leading-7 text-white/55">Tell me what you want to improve. We can work out the next step together.</p>
           </div>
           <Link href="/#contact" className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl border border-cyan-100/25 bg-cyan-100/[0.06] px-6 py-3 text-sm font-medium text-cyan-50 transition hover:border-cyan-100/45 hover:bg-cyan-100/[0.1]">
             Discuss a project <ArrowUpRight className="h-4 w-4" aria-hidden="true" />

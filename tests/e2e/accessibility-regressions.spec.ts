@@ -50,7 +50,7 @@ test("muestra un foco consistente en los campos del formulario de contacto", asy
   const fields = [
     page.getByRole("textbox", { name: /Name.*required/ }),
     page.getByRole("textbox", { name: "What do you need help with?" }),
-    page.getByRole("textbox", { name: /Tell me about the problem.*required/ }),
+    page.getByRole("textbox", { name: /Tell me about your idea.*required/ }),
   ]
 
   for (const field of fields) {

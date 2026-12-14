@@ -2,10 +2,10 @@ import { expect, test } from "@playwright/test"
 
 test("publishes Continuum at the indexable homepage", async ({ page }) => {
   await page.goto("/")
-  await expect(page.getByRole("heading", { level: 1 })).toContainText("Digital experiences with intention")
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("Technology that works for your business")
   await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", /^index,\s*follow/)
   await expect(page.locator("#selected-work article")).toHaveCount(3)
-  await expect(page.getByRole("link", { name: /Explore all work/ })).toHaveAttribute("href", "/projects")
+  await expect(page.getByRole("link", { name: /View all projects/ })).toHaveAttribute("href", "/projects")
   await expect(page.getByRole("navigation", { name: "Main navigation" }).getByRole("link", { name: /Contact/ })).toHaveAttribute("href", "#contact")
   await expect(page.locator("#contact form")).toBeVisible()
   await page.goto("/projects")
@@ -20,10 +20,19 @@ test("prepares an inquiry without sending it automatically", async ({ page }) =>
   await page.locator("#contact-name").fill("Example Visitor")
   await page.locator("#contact-project").fill("Website")
   await page.locator("#contact-message").fill("I would like to discuss a new website.")
-  await page.getByRole("button", { name: "Review message in WhatsApp" }).click()
+  await page.getByRole("button", { name: "Continue to WhatsApp" }).click()
   const link = page.getByRole("link", { name: "Open the prepared message directly" })
   await expect(link).toBeVisible()
   const href = await link.getAttribute("href")
   expect(href).toContain("https://wa.me/50242900009?text=")
   expect(decodeURIComponent(href ?? "")).toContain("Name: Example Visitor")
+})
+
+
+test("makes the services and next step clear to business visitors", async ({ page }) => {
+  await page.goto("/")
+  await expect(page.getByRole("link", { name: "Let's talk" })).toHaveAttribute("href", "#contact")
+  for (const name of ["Reach more customers", "Bring your idea to life", "Simplify your business"]) {
+    await expect(page.getByRole("heading", { name, exact: true })).toBeVisible()
+  }
 })
