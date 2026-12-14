@@ -275,7 +275,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
                         {project.longDescription && (
                             <section>
                                 <h2 className="text-2xl font-bold text-white mb-6 flex items-center gap-3">
-                                    <span className="text-primary font-mono text-sm">01.</span> Context
+                                    <span className="text-primary font-mono text-sm">01.</span> Context: the business need
                                 </h2>
                                 <div className="prose prose-invert prose-lg text-zinc-400">
                                     <p>{project.longDescription}</p>
@@ -287,7 +287,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
                         {project.challenges && (
                             <section>
                                 <h2 className="text-2xl font-bold text-white mb-6 flex items-center gap-3">
-                                    <span className="text-primary font-mono text-sm">02.</span> The challenge
+                                    <span className="text-primary font-mono text-sm">02.</span> What needed to improve
                                 </h2>
                                 <ul className="space-y-4">
                                     {project.challenges.map((challenge: string, i: number) => (
@@ -301,27 +301,31 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
                         )}
 
                         {/* Solutions */}
-                        {project.solutions && (
-                            <section>
-                                <h2 className="text-2xl font-bold text-white mb-6 flex items-center gap-3">
-                                    <span className="text-primary font-mono text-sm">03.</span> What I built
-                                </h2>
-                                <ul className="space-y-4">
+                        <section>
+                            <h2 className="text-2xl font-bold text-white mb-6 flex items-center gap-3">
+                                <span className="text-primary font-mono text-sm">03.</span> What I built
+                            </h2>
+                            <p className="text-lg leading-relaxed text-zinc-300">{project.solutionSummary}</p>
+                            <details className="mt-6 border-y border-white/10">
+                                <summary className="min-h-11 cursor-pointer py-3 text-sm font-medium text-cyan-100/85 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+                                    Technical details
+                                </summary>
+                                <ul className="space-y-3 pb-5">
                                     {project.solutions.map((solution: string, i: number) => (
-                                        <li key={i} className="flex gap-4 items-start p-4 rounded-xl bg-white/[0.025] border border-white/10">
-                                            <span className="mt-1 w-2 h-2 rounded-full bg-cyan-100/50 shrink-0" />
-                                            <span className="text-zinc-300">{solution}</span>
+                                        <li key={i} className="flex gap-3 items-start text-sm leading-relaxed text-zinc-400">
+                                            <span className="mt-2 h-1.5 w-1.5 rounded-full bg-cyan-100/50 shrink-0" />
+                                            <span>{solution}</span>
                                         </li>
                                     ))}
                                 </ul>
-                            </section>
-                        )}
+                            </details>
+                        </section>
 
                         {/* Results */}
                         {project.results && (
                             <section>
                                 <h2 className="text-2xl font-bold text-white mb-6 flex items-center gap-3">
-                                    <span className="text-primary font-mono text-sm">04.</span> Outcome
+                                    <span className="text-primary font-mono text-sm">04.</span> What you can explore today
                                 </h2>
                                 <div className="p-6 rounded-2xl bg-gradient-to-br from-cyan-100/[0.08] to-white/[0.02] border border-cyan-100/15">
                                     <div className="flex items-start gap-4">

@@ -105,3 +105,17 @@ test("activa el panel técnico lateral y sticky solo en escritorio", async ({ pa
   expect(detailsBox!.x).toBeLessThan(contextBox!.x)
   await expect(details.locator("div").first()).toHaveCSS("position", "sticky")
 })
+
+
+test("explains each project in plain language and keeps technical details available", async ({ page }) => {
+  for (const slug of ["mandalas-hostal", "nativa-market", "open-narrative", "not-your-money-laundry", "nomada-fantasma", "guateraw-travel"]) {
+    await page.goto("/projects/" + slug)
+    await expect(page.getByRole("heading", { name: /Context: the business need/ })).toBeVisible()
+    await expect(page.getByRole("heading", { name: /What I built/ })).toBeVisible()
+    const technical = page.locator("details").filter({ has: page.getByText("Technical details", { exact: true }) })
+    await expect(technical).not.toHaveAttribute("open", "")
+    await technical.locator("summary").click()
+    await expect(technical.locator("li").first()).toBeVisible()
+    await expect(page.getByRole("heading", { name: /What you can explore today/ })).toBeVisible()
+  }
+})
