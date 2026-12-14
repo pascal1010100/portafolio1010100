@@ -46,3 +46,8 @@
 .geometry { width:min(100%,34rem); }
 .light { opacity:.48; }
 @media(max-width:767px) { .visual { aspect-ratio:1.4; } .geometry { width:min(90%,21rem); } }
+
+/* A single semantic stage: readable silhouettes, material and connected motion. */
+.geometry { width:min(100%,36rem); overflow:visible; }
+.sceneLabel { font: 500 14px system-ui,sans-serif; text-anchor:middle; fill:#d4e6ed; letter-spacing:.02em; }
+@media(max-width:767px) { .visual { aspect-ratio:1.3; } .geometry { width:min(100%,25rem); } }

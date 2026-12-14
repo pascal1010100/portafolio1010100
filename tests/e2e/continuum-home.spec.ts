@@ -68,15 +68,14 @@ test("keeps the connected visual journey readable and honors reduced motion", as
 })
 
 
-test("transforms the same geometry across service states and supports keyboard", async ({page})=>{
+test("transitions the persistent semantic stage and supports keyboard", async ({page})=>{
   await page.goto("/#services")
   const geometry=page.locator("[data-service-geometry]")
   await expect(geometry).toBeVisible()
-  const path=geometry.locator("[data-service-contour]").nth(5)
-  const initial=await path.getAttribute("d")
+  await expect(geometry.locator("[data-service-scene=websites]")).toHaveAttribute("data-selected","true")
   await page.getByRole("tab",{name:"Applications"}).click()
   await expect(page.getByRole("tab",{name:"Applications"})).toHaveAttribute("aria-selected","true")
-  await expect.poll(()=>path.getAttribute("d")).not.toBe(initial)
+  await expect(geometry.locator("[data-service-scene=applications]")).toHaveAttribute("data-selected","true")
   await expect(geometry).toHaveCount(1)
   await page.getByRole("tab",{name:"Applications"}).press("ArrowRight")
   await expect(page.getByRole("tab",{name:"Automation"})).toBeFocused()
@@ -91,12 +90,12 @@ test("responds to pointer movement without changing the selected service", async
   await page.goto("/#services")
   const visual=page.locator("[data-service-visual]")
   await visual.scrollIntoViewIfNeeded()
-  const path=visual.locator("[data-service-contour]").nth(8)
-  const before=await path.getAttribute("d")
+  const camera=visual.locator("[data-service-camera]")
+  const before=await camera.getAttribute("style")
   const box=await visual.boundingBox()
   expect(box).not.toBeNull()
   await page.mouse.move(box!.x+box!.width*.82,box!.y+box!.height*.28)
-  await expect.poll(()=>path.getAttribute("d")).not.toBe(before)
+  await expect.poll(()=>camera.getAttribute("style")).not.toBe(before)
   await expect(page.getByRole("tab",{name:"Websites"})).toHaveAttribute("aria-selected","true")
 })
 
@@ -193,12 +192,15 @@ test("keeps a single chapter navigation in reach throughout the journey",async({
 })
 
 
-test("keeps illuminated and rear contours in one persistent object",async({page})=>{
+test("service scenes depict distinct systems and retain a single stage",async({page})=>{
+  await page.emulateMedia({reducedMotion:"reduce"})
   await page.goto("/#services")
   const geometry=page.locator("[data-service-geometry]")
-  await expect(geometry.locator("[data-service-contour]")).toHaveCount(17)
-  await expect(geometry.locator("[data-service-front]")).toHaveCount(17)
+  await expect(geometry.locator("[data-service-scene]")).toHaveCount(3)
   await page.getByRole("tab",{name:"Automation"}).click()
+  const network=geometry.locator("[data-service-scene=automation]")
+  await expect(network).toHaveAttribute("data-selected","true")
+  await expect(network.locator("[data-service-connection]")).toHaveCount(4)
+  await expect(network.locator("[data-service-packet]")).toHaveCount(4)
   await expect(geometry).toHaveCount(1)
-  await expect(geometry.locator("[data-service-front]").nth(8)).toHaveAttribute("d",/M/)
 })

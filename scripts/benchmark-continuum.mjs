@@ -60,12 +60,12 @@ try {
             for(const name of ["Applications","Automation","Websites"]){
               const button=tabs.getByRole("tab",{name,exact:true});
               await page.evaluate(()=>{
-                const path=document.querySelectorAll("[data-service-contour]")[5];
-                if(!path)throw new Error("Missing persistent contour");
+                const stage=document.querySelector("[data-service-geometry]");
+                if(!stage)throw new Error("Missing service stage");
                 let clicked=null,first=null,previous=null,lastChange=null;
                 const gaps=[];
-                const observer=new MutationObserver(()=>{if(clicked!==null){if(first===null)first=performance.now();lastChange=performance.now();}});
-                observer.observe(path,{attributes:true,attributeFilter:["d"]});
+                const observer=new MutationObserver(records=>{if(clicked!==null&&records.some(record=>record.target.hasAttribute("data-service-scene"))){if(first===null)first=performance.now();lastChange=performance.now();}});
+                observer.observe(stage,{subtree:true,attributes:true,attributeFilter:["style","opacity","transform"]});
                 const listen=()=>{clicked=performance.now();};
                 document.addEventListener("click",listen,{capture:true,once:true});
                 window.__interactionSample=new Promise(resolve=>{
@@ -77,7 +77,7 @@ try {
                     observer.disconnect();
                     document.removeEventListener("click",listen,true);
                     const sorted=[...gaps].sort((a,b)=>a-b);
-                    resolve({firstGeometryUpdateMs:first===null?null:first-clicked,lastGeometryChangeMs:lastChange===null?null:lastChange-clicked,frameGapP95Ms:sorted[Math.min(sorted.length-1,Math.floor(sorted.length*.95))]??null,frames:gaps.length});
+                    resolve({firstSceneUpdateMs:first===null?null:first-clicked,lastSceneChangeMs:lastChange===null?null:lastChange-clicked,frameGapP95Ms:sorted[Math.min(sorted.length-1,Math.floor(sorted.length*.95))]??null,frames:gaps.length});
                   };
                   requestAnimationFrame(tick);
                 });
@@ -85,7 +85,7 @@ try {
               await button.click();
               if(await button.getAttribute("aria-selected")!=="true")throw new Error("Service state did not change: "+name);
               const metrics=await page.evaluate(()=>window.__interactionSample);
-              if(metrics.firstGeometryUpdateMs===null)throw new Error("No contour update: "+name);
+              if(metrics.firstSceneUpdateMs===null)throw new Error("No scene update: "+name);
               interactions.push({viewport,run:run+1,service:name,...metrics});
               if(run===0)await page.locator("#services").screenshot({path:"continuum-captures/"+viewport.width+"-"+name.toLowerCase()+".png",animations:"allow"});
             }
@@ -94,5 +94,5 @@ try {
       }
     }
   }
-  console.log(JSON.stringify({note:"Synthetic Chromium measurements; draw calls are not presented FPS; viewport emulation is not physical mobile hardware. LCP and CLS are observed during the initial sampling window. Interaction timing uses click-to-SVG-mutation and requestAnimationFrame intervals, not display latency.",results,interactions},null,2));
+  console.log(JSON.stringify({note:"Synthetic Chromium measurements; draw calls are not presented FPS; viewport emulation is not physical mobile hardware. LCP and CLS are observed during the initial sampling window. Interaction timing uses click-to-scene-group-mutation and requestAnimationFrame intervals, not display latency.",results,interactions},null,2));
 }finally{await browser.close();}
