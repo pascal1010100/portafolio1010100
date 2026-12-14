@@ -256,3 +256,18 @@ test("each interactive case journey changes its illustrative scene without navig
   await expect(scene).toHaveAttribute("data-scene-step","0")
  }
 })
+
+
+test("curated case galleries expose real additional screenshots in a single stage",async({page})=>{
+ await page.emulateMedia({reducedMotion:"reduce"})
+ for(const [slug,label,alt] of [["simbiosis","Solutions",/Simbiosis website section/],["taller-caos","Creative process",/Taller Caos website section/]] as const){
+  await page.goto("/projects/"+slug)
+  const gallery=page.locator("[data-case-gallery]")
+  await gallery.getByRole("button",{name:label,exact:true}).click()
+  await expect(gallery.getByRole("button",{name:label,exact:true})).toHaveAttribute("aria-pressed","true")
+  await expect(gallery.getByRole("img",{name:alt})).toBeVisible()
+  await expect(gallery.locator("[data-case-cover]")).toHaveCount(1)
+  await gallery.getByRole("button",{name:"Overview",exact:true}).click()
+  await expect(gallery.locator("[data-case-cover]")).toHaveAttribute("data-view","0")
+ }
+})

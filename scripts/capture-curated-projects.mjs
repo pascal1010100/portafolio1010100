@@ -31,7 +31,7 @@ try{
        const sha256=createHash("sha256").update(bytes).digest("hex");
        const gitBlob=createHash("sha1").update("blob "+bytes.length+"\0").update(bytes).digest("hex");
        report.push({file,url:page.url(),title,selector,viewport,sha256,gitBlob});
-       if(viewport.width===1440){
+       if(viewport.width===390){
         const base64=bytes.toString("base64");
         for(let i=0;i<base64.length;i+=4096)console.log("COVER "+file+" "+base64.slice(i,i+4096));
        }

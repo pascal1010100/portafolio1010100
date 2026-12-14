@@ -33,3 +33,8 @@ Simbiosis added as an independent initiative with its original hero artwork (sou
 
 ## Curated covers
 The curated review artifact 16768242063 contains fourteen desktop/mobile screenshots. The actual Simbiosis and Taller Caos heroes and Taylor services section were selected after inspecting all fourteen. All three imported JPEGs match the artifact Git blob hashes exactly. Taylor's about-section capture is misaligned and was not selected; its video hero remains unsuitable for automated capture. No changes to the source websites were made.
+
+
+## Additional actual project views
+
+The following curated desktop captures were visually reviewed and checked against their Git blob fingerprints: Simbiosis solutions (9ec5dd55ee18b9bb4bc3873fcf422fc6e46f7159), Taller Caos conceptual archive (361b9714e0ad86e385ebbd78cd5fc2c4eaac2e49), Taller Caos process (acc9466fd1de5590a158a4bb002aac86527dafc7). These supplement, not replace, the reviewed project covers. The gallery is prepared for genuine mobile screenshots; a device switch is only exposed when a mobile image has been reviewed and included. Taylor's video and about views remain excluded until independently verified.

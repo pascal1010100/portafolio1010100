@@ -10,6 +10,8 @@ import { ProjectTransitionLink } from "@/components/sections/projects/ProjectTra
 import styles from "./CaseStudy.module.css"
 import { projectStories } from "@/components/sections/projects/projectStories"
 import { CaseJourney } from "@/components/sections/projects/CaseJourney"
+import { CaseGallery } from "@/components/sections/projects/CaseGallery"
+import { additionalViews } from "@/components/sections/projects/projectViews"
 import { ProjectShell } from "@/components/layout/ProjectShell"
 import { PRIVATE_PROJECT_EVIDENCE_SOURCE, projects, type ProjectEvidence } from "@/data/projects"
 import { absoluteUrl } from "@/lib/site"
@@ -182,10 +184,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
                             <Link href="#case-context" data-continuum-action="quiet" className={styles.action}>Explore the case <span aria-hidden="true">↓</span></Link>
                         </div>
                     </div>
-                    <figure className={styles.visual}>
-                        <div className={styles.cover} data-case-cover data-project-cover={project.slug}><Image src={project.image} alt={project.imageAlt} fill sizes="(min-width:1024px) 60vw, 88vw" priority className={styles.image}/></div>
-                        <figcaption><span>{project.slug==="open-narrative"?"Historical project image":"Project image"}</span><span>{String(currentIndex+1).padStart(2,"0")} / {String(projects.length).padStart(2,"0")}</span></figcaption>
-                    </figure>
+                    <CaseGallery slug={project.slug} index={currentIndex+1} total={projects.length} views={[{label:"Overview",src:project.image,alt:project.imageAlt},...(additionalViews[project.slug]??[])]}/>
                 </header>
                 <section id="case-context" className={styles.narrative} aria-label="Project story">
                     <div className={styles.storyIntro}>
