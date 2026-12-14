@@ -81,8 +81,8 @@ export default function ProjectExperience(){
       <div className={styles.nextStep}>
         <div className={styles.nextCopy}><p>Have something similar in mind?</p><span>Use this project as a starting point for your own idea.</span></div>
         <div className={styles.nextActions}>
-          <Link href="#contact" data-continuum-action="primary" className={styles.nextLink} onClick={event=>{if(!event.metaKey&&!event.ctrlKey&&!event.shiftKey&&!event.altKey)chooseInquiry(current.inquiry,current.project.title)}}>Discuss a similar project <ArrowUpRight size={17} aria-hidden="true" data-continuum-icon/></Link>
-          <Link href="/projects" data-continuum-action="quiet" className={styles.liveLink}>View all projects <ArrowUpRight size={15} aria-hidden="true"/></Link>
+          <Link href="#contact" data-continuum-action="secondary" className={styles.nextLink} onClick={event=>{if(!event.metaKey&&!event.ctrlKey&&!event.shiftKey&&!event.altKey)chooseInquiry(current.inquiry,current.project.title)}}>Discuss a similar project <ArrowUpRight size={17} aria-hidden="true" data-continuum-icon/></Link>
+          <Link href="/projects" data-continuum-action="primary" className={styles.archiveLink}>View all projects <span className={styles.archiveCount}>{projects.length}</span><ArrowUpRight size={18} aria-hidden="true" data-continuum-icon/></Link>
         </div>
       </div>
     </div>

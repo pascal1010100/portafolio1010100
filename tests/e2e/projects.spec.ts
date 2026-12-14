@@ -119,3 +119,22 @@ test("explains each project in plain language and keeps technical details availa
     await expect(page.getByRole("heading", { name: /What you can explore today/ })).toBeVisible()
   }
 })
+
+
+test("archive navigation and service filters work from the mobile homepage",async({page})=>{
+  await page.setViewportSize({width:390,height:844})
+  await page.goto("/")
+  const link=page.getByRole("link",{name:/View all projects/})
+  await link.scrollIntoViewIfNeeded()
+  await expect(link).toBeVisible()
+  expect((await link.boundingBox())!.height).toBeGreaterThanOrEqual(48)
+  await link.click()
+  await expect(page).toHaveURL(/\/projects$/)
+  await page.getByRole("button",{name:"AI Integration",exact:true}).click()
+  await expect(page.getByRole("heading",{name:"Open Narrative",exact:true})).toBeVisible()
+  await expect(page.getByRole("heading",{name:"Mandalas Hostal",exact:true})).toHaveCount(0)
+  await page.getByRole("button",{name:"All",exact:true}).click()
+  await expect(page.locator("article")).toHaveCount(6)
+  await expect(page.getByRole("navigation",{name:"Primary navigation"}).getByRole("link",{name:"Services"})).toHaveAttribute("href","/#expertise")
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth)).toBe(true)
+})

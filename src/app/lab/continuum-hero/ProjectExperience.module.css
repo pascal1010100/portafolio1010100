@@ -43,3 +43,7 @@
 .nextActions { display:flex; flex-wrap:wrap; align-items:center; gap:.7rem 1rem; }
 .nextLink { display:inline-flex; align-items:center; justify-content:center; gap:.65rem; padding:.75rem 1rem; font-size:.85rem; min-height:48px; }
 @media(max-width:480px) { .nextActions { width:100%; } .nextLink { width:100%; } }
+
+.archiveLink { display:inline-flex; align-items:center; justify-content:center; gap:.7rem; min-height:52px; padding:.8rem 1.25rem; font-size:.95rem; font-weight:600; order:-1; }
+.archiveCount { font-size:.75rem; font-weight:400; opacity:.75; }
+@media(max-width:480px){.archiveLink{width:100%;}.nextActions{gap:.65rem;}}
