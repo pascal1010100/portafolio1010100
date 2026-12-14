@@ -55,9 +55,9 @@ function contour(ring: number, scene: number, px: number, py: number) {
   }
   return points.join(" ") + " Z"
 }
-function Ring({ index, scene, x, y, color }: { index: number; scene: MotionValue<number>; x: MotionValue<number>; y: MotionValue<number>; color: MotionValue<string> }) {
+function Ring({ index, scene, x, y, material }: { index: number; scene: MotionValue<number>; x: MotionValue<number>; y: MotionValue<number>; material: string }) {
   const d = useTransform([scene,x,y], values => contour(index, values[0] as number, values[1] as number, values[2] as number))
-  return <motion.path d={d} style={{stroke:color}} fill="none" strokeWidth={index%5===0?1.2:.62} opacity={.24 + index/40} />
+  return <motion.path d={d} stroke={material} fill="none" strokeWidth={index%5===0?1.25:.72} opacity={.48 + index/40} />
 }
 
 export default function ServiceExperience() {
@@ -101,8 +101,8 @@ export default function ServiceExperience() {
   return <MotionConfig reducedMotion="user">
     <div id="services" className={styles.root} data-active-service={current.tab.toLowerCase()}>
       <div role="tablist" aria-label="Explore services" className={styles.tabs}>
-        {services.map((service,index)=><motion.button key={service.tab} ref={node=>{tabs.current[index]=node}} id={id+"-tab-"+index} type="button" role="tab" aria-selected={active===index} aria-controls={id+"-panel-"+index} tabIndex={active===index?0:-1} className={styles.tab} onKeyDown={event=>keys(event,index)} onClick={()=>select(index)} whileTap={reduced?undefined:{scale:.965}} transition={spring}>
-          {active===index&&<motion.span aria-hidden="true" className={styles.indicator} layoutId={id+"-indicator"} transition={reduced?{duration:0}:spring}/>}
+        {services.map((service,index)=><motion.button key={service.tab} ref={node=>{tabs.current[index]=node}} id={id+"-tab-"+index} type="button" data-continuum-action="tab" role="tab" aria-selected={active===index} aria-controls={id+"-panel-"+index} tabIndex={active===index?0:-1} className={styles.tab} onKeyDown={event=>keys(event,index)} onClick={()=>select(index)} whileTap={reduced?undefined:{scale:.965}} transition={spring}>
+          {active===index&&<motion.span aria-hidden="true" className={styles.indicator} style={{borderColor:color,backgroundColor:wash}} layoutId={id+"-indicator"} transition={reduced?{duration:0}:spring}/>}
           <span aria-hidden="true" className={styles.number}>0{index+1}</span><span>{service.tab}</span>
         </motion.button>)}
       </div>
@@ -115,18 +115,26 @@ export default function ServiceExperience() {
               <h4>{service.service}</h4>
               <p>{service.description}</p>
               <ul aria-label={service.service+" relevant case studies"} className={styles.cases}>
-                {service.cases.map(([label,slug])=><li key={slug}><Link data-continuum-action href={"/projects/"+slug}><span>{label}</span><ArrowUpRight size={16} aria-hidden="true"/></Link></li>)}
+                {service.cases.map(([label,slug])=><li key={slug}><Link data-continuum-action="quiet" href={"/projects/"+slug}><span>{label}</span><ArrowUpRight size={16} aria-hidden="true" data-continuum-icon/></Link></li>)}
               </ul>
             </motion.div>
           </article>)}
         </div>
         <div className={styles.visual} data-service-visual onPointerMove={point} onPointerDown={point} onPointerLeave={resetPointer} onPointerUp={resetPointer} onPointerCancel={resetPointer} aria-hidden="true">
-          <svg viewBox="0 0 360 360" className={styles.geometry} data-service-geometry>
-            <defs><radialGradient id={id+"-halo"}><stop stopColor="#d2edf2" stopOpacity=".12"/><stop offset="1" stopColor="#0b1018" stopOpacity="0"/></radialGradient></defs>
+          <motion.svg viewBox="0 0 360 360" className={styles.geometry} style={{color}} data-service-geometry>
+            <defs>
+              <radialGradient id={id+"-halo"} cx="40%" cy="38%" r="62%"><stop stopColor="currentColor" stopOpacity=".19"/><stop offset=".6" stopColor="currentColor" stopOpacity=".055"/><stop offset="1" stopColor="#0b1018" stopOpacity="0"/></radialGradient>
+              <linearGradient id={id+"-material"} gradientUnits="userSpaceOnUse" x1="76" y1="46" x2="266" y2="310">
+                <stop stopColor="#f0f9fc" stopOpacity=".95"/>
+                <stop offset=".28" stopColor="currentColor" stopOpacity=".95"/>
+                <stop offset=".62" stopColor="currentColor" stopOpacity=".52"/>
+                <stop offset="1" stopColor="currentColor" stopOpacity=".16"/>
+              </linearGradient>
+            </defs>
             <circle cx="180" cy="180" r="158" fill={"url(#"+id+"-halo)"}/>
             <circle cx="180" cy="180" r="150" stroke="currentColor" opacity=".10" fill="none" strokeDasharray="1 7"/>
-            {rings.map(index=><Ring key={index} index={index} scene={scene} x={x} y={y} color={color}/>)}
-          </svg>
+            {rings.map(index=><Ring key={index} index={index} scene={scene} x={x} y={y} material={"url(#"+id+"-material)"}/>)}
+          </motion.svg>
           <motion.span style={{color}} className={styles.visualIndex}>0{active+1} / 03</motion.span>
         </div>
       </div>

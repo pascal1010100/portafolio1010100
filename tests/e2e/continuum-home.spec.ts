@@ -115,3 +115,20 @@ test("service changes preserve the stage height on mobile and desktop", async ({
     }
   }
 })
+
+
+test("shares clear button feedback without changing the native action",async({page})=>{
+  await page.emulateMedia({reducedMotion:"no-preference"})
+  await page.goto("/")
+  const primary=page.getByRole("link",{name:"Explore projects"})
+  const secondary=page.getByRole("link",{name:"Let's talk"})
+  await expect(primary).toHaveAttribute("data-continuum-action","primary")
+  await expect(secondary).toHaveAttribute("data-continuum-action","secondary")
+  await primary.focus()
+  await expect(primary).toHaveCSS("outline-style","solid")
+  await expect(primary).toHaveAttribute("href","#selected-work")
+  await page.getByRole("tab",{name:"Applications"}).click()
+  await expect(page.getByRole("tab",{name:"Applications"})).toHaveAttribute("aria-selected","true")
+  await expect(page.locator("[data-service-geometry]")).toHaveCount(1)
+  await expect(page.getByRole("button",{name:"Continue to WhatsApp"})).toHaveAttribute("data-continuum-action","primary")
+})

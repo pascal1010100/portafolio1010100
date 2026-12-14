@@ -103,14 +103,14 @@ export default function ContinuumContactForm() {
                 Nothing is sent automatically. You can review and confirm the message inside WhatsApp.
               </p>
             </div>
-            <Button type="submit" size="lg" className="w-full justify-center rounded-sm bg-[#edf4f7] text-[#030609] hover:bg-white">
-              <MessageCircle className="mr-2 h-5 w-5" aria-hidden="true" />
+            <Button type="submit" size="lg" data-continuum-action="primary" className="min-h-12 w-full justify-center">
+              <MessageCircle className="mr-2 h-5 w-5" aria-hidden="true" data-continuum-icon />
               Continue to WhatsApp
             </Button>
             {fallbackUrl && (
               <p role="status" className="text-sm leading-6 text-white/70">
                 If WhatsApp did not open, {" "}
-                <a href={fallbackUrl} target="_blank" rel="noreferrer" className="font-medium text-cyan-100 underline underline-offset-4">
+                <a href={fallbackUrl} data-continuum-action="quiet" target="_blank" rel="noreferrer" className="font-medium text-cyan-100 underline underline-offset-4">
                   Open the prepared message directly
                 </a>.
               </p>

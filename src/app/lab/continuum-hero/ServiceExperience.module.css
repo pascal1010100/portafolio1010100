@@ -31,3 +31,6 @@
 .tab { -webkit-tap-highlight-color:transparent; }
 .tab[aria-selected=true] .number { color:#d8f5ff; }
 @media (prefers-reduced-motion:no-preference) { .tab { transition:color .2s, background-color .2s; } .tab:not([aria-selected=true]):hover { background-color:#ffffff09; } }
+
+.indicator { background: linear-gradient(150deg,rgba(235,250,255,.09),transparent 55%); box-shadow: inset 0 1px 0 rgba(235,250,255,.14); }
+.geometry { overflow:visible; }
