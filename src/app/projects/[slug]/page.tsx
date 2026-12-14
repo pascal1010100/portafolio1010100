@@ -200,7 +200,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
                             <p>{story.build}</p>
                         </div>
                     </div>
-                    {story.journey.length>0&&<CaseJourney steps={story.journey} historic={project.slug==="open-narrative"||project.slug==="not-your-money-laundry"||project.slug==="nativa-market"}/>}
+                    {story.journey.length>0&&<CaseJourney slug={project.slug} steps={story.journey} historic={project.slug==="open-narrative"||project.slug==="not-your-money-laundry"||project.slug==="nativa-market"}/>}
                     <div className={styles.storyResult}>
                         <div><p className={styles.chapterIndex}>03 / Today</p><h2>What you can explore today</h2></div>
                         <div><p>{story.available}</p><p className={styles.scope}>{story.scope}</p></div>

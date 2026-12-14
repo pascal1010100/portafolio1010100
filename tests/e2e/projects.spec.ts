@@ -238,3 +238,21 @@ test("project cover navigation progressively enhances the native transition and 
  await expect(stage).toHaveAttribute("data-project","simbiosis")
  await expect(page.locator("html")).not.toHaveAttribute("data-native-transition-used","true")
 })
+
+
+test("each interactive case journey changes its illustrative scene without navigating",async({page})=>{
+ await page.emulateMedia({reducedMotion:"reduce"})
+ for(const [slug,type] of [["simbiosis","network"],["mandalas-hostal","stay"],["taller-caos","matter"],["open-narrative","editor"]]){
+  await page.goto("/projects/"+slug,{waitUntil:"domcontentloaded"})
+  const journey=page.locator("[data-case-journey]"),scene=journey.locator("[data-case-scene]")
+  await expect(scene).toHaveAttribute("data-case-scene",type)
+  await expect(scene).toHaveAttribute("data-scene-step","0")
+  const buttons=journey.getByRole("button")
+  await buttons.nth(2).click()
+  await expect(buttons.nth(2)).toHaveAttribute("aria-pressed","true")
+  await expect(scene).toHaveAttribute("data-scene-step","2")
+  await expect(page).toHaveURL(new RegExp("/projects/"+slug+"$"))
+  await buttons.nth(0).click()
+  await expect(scene).toHaveAttribute("data-scene-step","0")
+ }
+})
