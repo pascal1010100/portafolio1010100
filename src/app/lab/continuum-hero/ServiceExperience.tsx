@@ -59,8 +59,8 @@ export default function ServiceExperience() {
   const scene = useSpring(target, spring)
   const x = useSpring(targetX, {stiffness:120,damping:24,mass:.85})
   const y = useSpring(targetY, {stiffness:120,damping:24,mass:.85})
-  const color = useTransform(scene,[0,1,2],services.map(s=>s.color),{clamp:true})
-  const wash = useTransform(scene,[0,1,2],services.map(s=>s.wash),{clamp:true})
+  const color = useTransform(scene,[0,1,2],services.map<string>(s=>s.color),{clamp:true})
+  const wash = useTransform(scene,[0,1,2],services.map<string>(s=>s.wash),{clamp:true})
   const current = services[active]
   function select(index:number) {
     setActive(index)
