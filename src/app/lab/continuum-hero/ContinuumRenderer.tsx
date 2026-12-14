@@ -221,17 +221,13 @@ export default function ContinuumRenderer(){
  };
  },[]);
  return (
- <div data-continuum-hero className={`${styles.heroScene} relative isolate flex min-h-[100svh] flex-col overflow-hidden text-[#edf4f7]`}
+ <div data-continuum-hero className={`${styles.heroScene} relative isolate flex min-h-[calc(100svh-72px)] flex-col overflow-hidden text-[#edf4f7]`}
  onPointerMove={event=>{if(!playing||event.pointerType!=="mouse")return;const rect=event.currentTarget.getBoundingClientRect();gesture.current={x:Math.max(-1,Math.min(1,2*(event.clientX-rect.left)/rect.width-1)),y:Math.max(-1,Math.min(1,2*(event.clientY-rect.top)/rect.height-1))};}}
  onPointerLeave={()=>{gesture.current={x:0,y:0};}}>
  <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-30 bg-[#030609]" style={{backgroundImage:"radial-gradient(ellipse at 85% 62%, #263d50 0%, transparent 48%), radial-gradient(ellipse at 72% 30%, #36334b 0%, transparent 42%), linear-gradient(125deg, #030609 35%, #13232e 68%, #080e18 100%)"}}/>
  <canvas ref={canvas} width={960} height={600} aria-hidden="true" className="pointer-events-none absolute inset-0 -z-20 h-full w-full object-cover object-[65%_center] sm:object-center" style={{visibility:error||!ready?"hidden":"visible"}}/>
  <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 bg-[linear-gradient(90deg,rgba(3,6,9,.97),rgba(3,6,9,.76)_32%,rgba(3,6,9,.08)_100%)]"/>
  <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-t from-[#0a141d] via-transparent to-transparent"/>
- <header className="mx-auto flex w-[88%] max-w-[1440px] items-center justify-between gap-2 border-b border-white/10 py-7 sm:gap-4">
- <Link href="#top" data-continuum-action="quiet" aria-label="pascal.dev" className="inline-flex min-h-11 shrink-0 items-center text-lg font-semibold tracking-[.12em] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4">pascal<span className="text-[#8ecedc]">.</span>dev</Link>
- <nav aria-label="Main navigation" className="flex items-center gap-2 text-xs text-[#bacbd4] sm:gap-8 sm:text-sm"><Link href="#expertise" data-continuum-action="nav" className="inline-flex min-h-11 min-w-11 items-center justify-center transition-colors hover:text-white focus-visible:outline focus-visible:outline-2">Services</Link><Link href="#selected-work" data-continuum-action="nav" className="inline-flex min-h-11 min-w-11 items-center justify-center py-3 transition-colors hover:text-white focus-visible:outline focus-visible:outline-2">Work</Link><Link href="#contact" data-continuum-action="nav" className="inline-flex min-h-11 min-w-11 items-center gap-1 border-b border-[#8ecedc]/50 py-2 text-[#edf4f7] hover:border-[#8ecedc] focus-visible:outline focus-visible:outline-2">Contact <span aria-hidden="true" data-continuum-icon className="hidden sm:inline">↗</span></Link></nav>
- </header>
  <section id="main-content" tabIndex={-1} className="mx-auto flex w-[88%] max-w-[1440px] flex-1 flex-col items-start justify-center py-20 sm:py-28">
  <p className="mb-6 text-[10px] tracking-[.24em] text-[#8ecedc]">INDEPENDENT DIGITAL STUDIO</p>
  <h1 className="max-w-[13ch] text-[clamp(2.75rem,6.5vw,6.5rem)] font-medium leading-[1.04] tracking-[-.055em]">Technology that works for your business<span className="text-[#8ecedc]">.</span></h1>

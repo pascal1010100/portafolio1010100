@@ -263,3 +263,18 @@
   animation: none !important;
   transition: none !important;
 }
+
+/* Keep navigation in reach across the entire experience without duplicating links. */
+.navigation { position:sticky; top:0; z-index:30; height:72px; background:#080f17; border-bottom:1px solid rgba(160,219,232,.10); }
+.navigation[data-scrolled="true"] { background:#0b151e; border-bottom-color:rgba(160,219,232,.22); }
+.navigationInner { display:flex; align-items:center; justify-content:space-between; gap:.5rem; width:88%; max-width:1440px; height:100%; margin-inline:auto; }
+.brand { display:inline-flex; align-items:center; min-height:44px; flex-shrink:0; font-size:clamp(.95rem,2vw,1.15rem); font-weight:600; letter-spacing:.08em; color:#edf4f7; }
+.brand span { color:#a0dbe8; }
+.navigationLinks { display:flex; align-items:center; gap:clamp(.15rem,1vw,1rem); font-size:clamp(.75rem,1.5vw,.9rem); }
+.navigationLink { display:inline-flex; justify-content:center; align-items:center; min-height:44px; min-width:44px; color:#bacbd4; white-space:nowrap; }
+.portfolio .navigationLink[aria-current="location"] { color:#f0f9fc; background:#263e49; border-color:rgba(160,219,232,.5); }
+.portfolio :global(section[id]) { scroll-margin-top:90px; }
+@media (max-width:400px) { .navigationInner { width:92%; } .navigationLinks { gap:0; } }
+@media (prefers-reduced-motion:no-preference) {
+  .navigation { transition:background-color .28s,border-color .28s; }
+}

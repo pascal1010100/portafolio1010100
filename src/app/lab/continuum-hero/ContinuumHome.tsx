@@ -5,11 +5,13 @@ import styles from "./ContinuumHome.module.css";
 import ServiceExperience from "./ServiceExperience";
 import ProjectExperience from "./ProjectExperience";
 import ContinuumExperience from "./ContinuumExperience";
+import ContinuumNavigation from "./ContinuumNavigation";
 
 export default function ContinuumHome(){
  return (
  <ContinuumExperience className={`${styles.portfolio} bg-[#030609] text-[#edf4f7]`}>
  <a href="#main-content" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:bg-[#edf4f7] focus:px-4 focus:py-3 focus:text-[#030609]">Skip to main content</a>
+ <ContinuumNavigation />
  <ContinuumRenderer />
  <div className={styles.journey}>
  <div aria-hidden="true" className={styles.atmosphere}/>

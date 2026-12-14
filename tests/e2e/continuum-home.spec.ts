@@ -167,3 +167,24 @@ test("featured projects share a stable stage with keyboard and direct case links
     await expect(work.getByRole("tab",{name:"Nativa Market"})).toBeFocused()
   }
 })
+
+
+test("keeps a single chapter navigation in reach throughout the journey",async({page})=>{
+  await page.setViewportSize({width:390,height:844})
+  await page.emulateMedia({reducedMotion:"reduce"})
+  await page.goto("/")
+  const nav=page.getByRole("navigation",{name:"Main navigation"})
+  await expect(nav).toHaveCount(1)
+  for(const [label,id] of [["Services","expertise"],["Work","selected-work"],["Contact","contact"]]){
+    const link=nav.getByRole("link",{name:label,exact:true})
+    await link.click()
+    await expect(page).toHaveURL(new RegExp("#"+id+"$"))
+    await expect(link).toHaveAttribute("aria-current","location")
+    await expect(nav).toBeInViewport()
+    const box=await page.locator("#"+id).boundingBox()
+    expect(box!.y).toBeGreaterThanOrEqual(70)
+  }
+  await page.getByRole("link",{name:"pascal.dev"}).click()
+  await expect(page).toHaveURL(/#top$/)
+  await expect(nav.locator("[aria-current]")).toHaveCount(0)
+})
