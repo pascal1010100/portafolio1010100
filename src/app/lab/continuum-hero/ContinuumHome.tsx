@@ -12,7 +12,7 @@ import ServiceExperience from "./ServiceExperience";
 
 export default function ContinuumHome(){
  return (
- <main id="top" className="bg-[#030609] text-[#edf4f7]">
+ <main id="top" className={`${styles.portfolio} bg-[#030609] text-[#edf4f7]`}>
  <a href="#main-content" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:bg-[#edf4f7] focus:px-4 focus:py-3 focus:text-[#030609]">Skip to main content</a>
  <ContinuumRenderer />
  <div className={styles.journey}>

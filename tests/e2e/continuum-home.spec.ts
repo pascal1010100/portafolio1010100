@@ -84,3 +84,18 @@ test("transforms the same geometry across service states and supports keyboard",
   await page.getByRole("tab",{name:"Automation"}).press("Home")
   await expect(page.getByRole("tab",{name:"Websites"})).toHaveAttribute("aria-selected","true")
 })
+
+
+test("responds to pointer movement without changing the selected service", async ({page})=>{
+  await page.emulateMedia({reducedMotion:"no-preference"})
+  await page.goto("/#services")
+  const visual=page.locator("[data-service-visual]")
+  await visual.scrollIntoViewIfNeeded()
+  const path=visual.locator("path").nth(8)
+  const before=await path.getAttribute("d")
+  const box=await visual.boundingBox()
+  expect(box).not.toBeNull()
+  await page.mouse.move(box!.x+box!.width*.82,box!.y+box!.height*.28)
+  await expect.poll(()=>path.getAttribute("d")).not.toBe(before)
+  await expect(page.getByRole("tab",{name:"Websites"})).toHaveAttribute("aria-selected","true")
+})

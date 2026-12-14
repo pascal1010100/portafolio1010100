@@ -179,8 +179,8 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  :global([data-continuum-action]) { transition: transform .28s cubic-bezier(.22,1,.36,1), background-color .3s, border-color .3s, color .3s; }
-  :global([data-continuum-action]:active) { transform: scale(.97); }
-  :global([data-continuum-action] span[aria-hidden]) { display: inline-block; transition: transform .38s cubic-bezier(.22,1,.36,1); }
-  :global([data-continuum-action]:hover span[aria-hidden]), :global([data-continuum-action]:focus-visible span[aria-hidden]) { transform: translate(3px,-3px); }
+  .portfolio :global([data-continuum-action]) { transition: transform .28s cubic-bezier(.22,1,.36,1), background-color .3s, border-color .3s, color .3s; }
+  .portfolio :global([data-continuum-action]:active) { transform: scale(.97); }
+  .portfolio :global([data-continuum-action] span[aria-hidden]) { display: inline-block; transition: transform .38s cubic-bezier(.22,1,.36,1); }
+  .portfolio :global([data-continuum-action]:hover span[aria-hidden]), .portfolio :global([data-continuum-action]:focus-visible span[aria-hidden]) { transform: translate(3px,-3px); }
 }
