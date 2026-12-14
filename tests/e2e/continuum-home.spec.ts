@@ -260,3 +260,22 @@ test("rapid service switches settle on exactly the last selected scene",async({p
   await expect(services.locator("[data-service-scene=ai-integration]")).toHaveCSS("opacity","0")
   await expect(services.getByRole("tabpanel")).toHaveCount(1)
 })
+
+
+test("spatial camera and projected neural coordinates respond to the same gesture",async({page})=>{
+  await page.emulateMedia({reducedMotion:"no-preference"})
+  await page.goto("/#services")
+  await page.getByRole("tab",{name:"AI Integration",exact:true}).click()
+  const visual=page.locator("[data-service-visual]")
+  await visual.scrollIntoViewIfNeeded()
+  const tilt=visual.locator("[data-service-tilt]")
+  const node=visual.locator("[data-neural-node]").nth(7)
+  const edge=visual.locator("[data-neural-edge]").nth(2)
+  const before={node:await node.getAttribute("cx"),edge:await edge.getAttribute("d")}
+  const box=(await visual.boundingBox())!
+  await page.mouse.move(box.x+box.width*.8,box.y+box.height*.3)
+  await expect.poll(()=>tilt.getAttribute("style")).toContain("rotateY")
+  await expect.poll(()=>node.getAttribute("cx")).not.toBe(before.node)
+  await expect.poll(()=>edge.getAttribute("d")).not.toBe(before.edge)
+  await expect(page.getByRole("tab",{name:"AI Integration"})).toHaveAttribute("aria-selected","true")
+})

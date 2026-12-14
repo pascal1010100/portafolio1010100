@@ -47,7 +47,8 @@ function Icon({kind}:{kind:string}){
 
 function Panel({x,y,w,h,fill,children}:{x:number;y:number;w:number;h:number;fill:string;children?:React.ReactNode}){
   return <g transform={"translate("+x+" "+y+")"}>
-    <rect x="3" y="6" width={w} height={h} rx="10" fill="#030609" opacity=".8"/>
+    <rect x="6" y="7" width={w} height={h} rx="10" fill="#08131e" stroke="currentColor" strokeOpacity=".19"/>
+    <path data-panel-depth d={"M"+w+" 10L"+(w+6)+" 17V"+(h-3)+"Q"+(w+6)+" "+(h+7)+" "+(w-4)+" "+(h+7)+"H16L10 "+h+"H"+(w-10)+"Q"+w+" "+h+" "+w+" "+(h-10)+"Z"} fill="currentColor" fillOpacity=".12" stroke="currentColor" strokeOpacity=".23"/>
     <rect width={w} height={h} rx="10" fill={fill} stroke="currentColor" strokeOpacity=".62"/>
     <path d={"M12 1H"+(w-12)} stroke="#effaff" strokeOpacity=".44" strokeLinecap="round"/>
     {children}
@@ -74,7 +75,7 @@ export default function SemanticServiceScene({active,playing,color,x,y}:{active:
   const transition=playing?{duration:.46,ease:[.22,1,.36,1] as [number,number,number,number]}:{duration:0}
   return <motion.svg ref={ref} viewBox="0 0 420 320" className={styles.geometry} style={{color}} data-service-geometry>
     <defs>
-      <linearGradient id={id+"-glass"} x1="0" y1="0" x2="1" y2="1"><stop stopColor="currentColor" stopOpacity=".21"/><stop offset=".48" stopColor="#14232e"/><stop offset="1" stopColor="#080f18"/></linearGradient>
+      <linearGradient id={id+"-glass"} x1="0" y1="0" x2="1" y2="1"><stop stopColor="currentColor" stopOpacity=".29"/><stop offset=".24" stopColor="#233646"/><stop offset=".55" stopColor="#111f2c"/><stop offset="1" stopColor="#080f18"/></linearGradient>
       <radialGradient id={id+"-glow"}><stop stopColor="currentColor" stopOpacity=".12"/><stop offset="1" stopColor="currentColor" stopOpacity="0"/></radialGradient>
       <linearGradient id={id+"-line"}><stop stopColor="currentColor" stopOpacity=".2"/><stop offset=".5" stopColor="currentColor" stopOpacity=".9"/><stop offset="1" stopColor="currentColor" stopOpacity=".25"/></linearGradient>
     </defs>
@@ -157,7 +158,7 @@ export default function SemanticServiceScene({active,playing,color,x,y}:{active:
             </Panel>
             <text x={node.x} y={node.y+44} className={styles.sceneLabel}>{node.label}</text>
           </g>)}
-          <NeuralCore live={live&&active===3}/>
+          <NeuralCore live={live&&active===3} x={x} y={y}/>
           <text x="210" y="238" className={styles.sceneLabel}>AI</text>
           <text x="210" y="302" className={styles.sceneEyebrow}>UNDERSTAND · RESPOND · ASSIST</text>
         </>}

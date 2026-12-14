@@ -31,6 +31,8 @@ export default function ServiceExperience() {
   const scene = useSpring(target, sceneSpring)
   const x = useSpring(targetX, {stiffness:120,damping:24,mass:.85})
   const y = useSpring(targetY, {stiffness:120,damping:24,mass:.85})
+  const rotateX=useTransform(y,[-1,1],[6,-6])
+  const rotateY=useTransform(x,[-1,1],[-9,9])
   const color = useTransform(scene,services.map((_,index)=>index),services.map<string>(s=>s.color),{clamp:true})
   const wash = useTransform(scene,services.map((_,index)=>index),services.map<string>(s=>s.wash),{clamp:true})
   useEffect(()=>{if(reduced){scene.jump(active);targetX.set(0);targetY.set(0);x.jump(0);y.jump(0)}},[reduced,active,scene,targetX,targetY,x,y])
@@ -83,7 +85,9 @@ export default function ServiceExperience() {
           </article>)}
         </div>
         <div className={styles.visual} data-service-visual onPointerMove={point} onPointerDown={point} onPointerLeave={resetPointer} onPointerUp={resetPointer} onPointerCancel={resetPointer} aria-hidden="true">
-          <SemanticServiceScene active={active} playing={playing} color={color} x={x} y={y} />
+          <motion.div className={styles.spatialStage} data-service-tilt style={{transformPerspective:850,rotateX,rotateY}}>
+            <SemanticServiceScene active={active} playing={playing} color={color} x={x} y={y} />
+          </motion.div>
         </div>
       </div>
     </div>

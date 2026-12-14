@@ -67,3 +67,7 @@
   .panel h3 { font-size:clamp(1.8rem,6.8vw,2.25rem); }
   .serviceContact { max-width:100%; }
 }
+
+/* One perspective camera for every semantic scene; pointer stays on the stable parent. */
+.spatialStage { display:grid; width:100%; min-width:0; place-items:center; transform-origin:center; }
+@media(prefers-reduced-motion:reduce) { .spatialStage { transform:none !important; } }
