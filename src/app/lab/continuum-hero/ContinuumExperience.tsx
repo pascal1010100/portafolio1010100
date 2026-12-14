@@ -1,7 +1,8 @@
 "use client"
 import { createContext, useContext, useEffect, useState } from "react"
 import type { ReactNode } from "react"
-type Experience = { playing: boolean; reduced: boolean; toggle: () => void }
+type Inquiry = { service: string; revision: number }
+type Experience = { playing: boolean; reduced: boolean; toggle: () => void; inquiry: Inquiry | null; chooseInquiry: (service:string)=>void }
 const ExperienceContext = createContext<Experience | null>(null)
 export function useContinuumExperience() {
   const value = useContext(ExperienceContext)
@@ -10,6 +11,7 @@ export function useContinuumExperience() {
 }
 export default function ContinuumExperience({ children, className }: {children:ReactNode; className:string}) {
   const [paused, setPaused] = useState(false)
+  const [inquiry,setInquiry]=useState<Inquiry|null>(null)
   const [reduced, setReduced] = useState(false)
   useEffect(()=>{
     const preference = window.matchMedia("(prefers-reduced-motion: reduce)")
@@ -19,7 +21,7 @@ export default function ContinuumExperience({ children, className }: {children:R
     return ()=>preference.removeEventListener("change",sync)
   },[])
   const playing = !paused && !reduced
-  return <ExperienceContext.Provider value={{playing,reduced,toggle:()=>setPaused(p=>!p)}}>
+  return <ExperienceContext.Provider value={{playing,reduced,toggle:()=>setPaused(p=>!p),inquiry,chooseInquiry:service=>setInquiry(previous=>({service,revision:(previous?.revision??0)+1}))}}>
     <main id="top" className={className} data-experience-motion={playing?"live":"still"}>{children}</main>
   </ExperienceContext.Provider>
 }

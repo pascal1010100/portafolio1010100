@@ -23,7 +23,7 @@ export default function ServiceExperience() {
   const id=useId()
   const [active, setActive] = useState(0)
   const tabs = useRef<Array<HTMLButtonElement | null>>([])
-  const {playing} = useContinuumExperience()
+  const {playing,chooseInquiry} = useContinuumExperience()
   const reduced = !playing
   const target = useMotionValue(0)
   const targetX = useMotionValue(0)
@@ -78,13 +78,12 @@ export default function ServiceExperience() {
               <ul aria-label={service.service+" relevant case studies"} className={styles.cases}>
                 {service.cases.map(([label,slug])=><li key={slug}><Link data-continuum-action="quiet" href={"/projects/"+slug}><span>{label}</span><ArrowUpRight size={16} aria-hidden="true" data-continuum-icon/></Link></li>)}
               </ul>
-              {service.tab==="AI Integration"&&<Link href="#contact" data-continuum-action="secondary" className={styles.aiContact}>Discuss your AI integration <ArrowUpRight size={16} aria-hidden="true" data-continuum-icon/></Link>}
+              <Link href="#contact" onClick={event=>{if(!event.metaKey&&!event.ctrlKey&&!event.shiftKey&&!event.altKey)chooseInquiry(service.tab)}} data-continuum-action="secondary" className={styles.serviceContact}>{["Discuss your website","Discuss your application","Discuss your automation","Discuss your AI integration"][index]} <ArrowUpRight size={16} aria-hidden="true" data-continuum-icon/></Link>
             </motion.div>
           </article>)}
         </div>
         <div className={styles.visual} data-service-visual onPointerMove={point} onPointerDown={point} onPointerLeave={resetPointer} onPointerUp={resetPointer} onPointerCancel={resetPointer} aria-hidden="true">
           <SemanticServiceScene active={active} playing={playing} color={color} x={x} y={y} />
-          <motion.span style={{color}} className={styles.visualIndex}>0{active+1} / {String(services.length).padStart(2,"0")}</motion.span>
         </div>
       </div>
     </div>

@@ -20,7 +20,6 @@
 .cases svg { flex-shrink:0; color:#a0dbe8; }
 .visual { position:relative; min-width:0; display:grid; place-items:center; touch-action:pan-y; aspect-ratio:1.1; color:#a0dbe8; }
 .geometry { display:block; width:min(100%,32rem); height:auto; pointer-events:none; }
-.visualIndex { position:absolute; bottom:1rem; right:1rem; font-size:.7rem; letter-spacing:.15em; }
 @media(max-width:767px) { .stage { grid-template-columns:minmax(0,1fr); min-height:0; margin-top:.8rem; } .visual { grid-row:1; aspect-ratio:1.6; } .geometry { width:min(80%,19rem); } .light { mask-image:radial-gradient(ellipse at 50% 28%,#000,transparent 75%); } .copy { padding:0 0 1.6rem; } .panel h3 { max-width:18ch; } .number { display:none; } }
 @media(prefers-reduced-motion:no-preference) { .tab { transition:color .25s; } .tab:hover { color:#fff; } }
 
@@ -56,5 +55,15 @@
 
 /* Four service states, with legible labels even at narrow widths. */
 .tabs { grid-template-columns:repeat(4,minmax(0,1fr)); width:min(100%,52rem); }
-.aiContact { display:inline-flex; align-items:center; gap:.65rem; padding:.65rem 1rem; margin-top:1rem; font-size:.85rem; }
+.serviceContact { display:inline-flex; align-items:center; gap:.65rem; padding:.65rem 1rem; margin-top:1rem; font-size:.85rem; }
 @media(max-width:480px) { .tabs { grid-template-columns:repeat(2,minmax(0,1fr)); border-radius:1.25rem; } .tab { font-size:.85rem; } }
+
+/* Let the illustration carry the meaning without overlapping index labels. */
+@media(max-width:767px) {
+  .visual { aspect-ratio:1.3; margin-block:.65rem .8rem; }
+  .sceneLabel { font-size:15px; }
+  .sceneEyebrow { font-size:11px; letter-spacing:.08em; }
+  .copy { padding-bottom:1rem; }
+  .panel h3 { font-size:clamp(1.8rem,6.8vw,2.25rem); }
+  .serviceContact { max-width:100%; }
+}

@@ -226,3 +226,37 @@ test("AI integration connects business knowledge with assisted responses",async(
   await services.getByRole("tab",{name:"AI Integration"}).press("ArrowRight")
   await expect(services.getByRole("tab",{name:"Websites"})).toBeFocused()
 })
+
+
+test("service inquiries carry context to contact without discarding entered details",async({page})=>{
+  await page.emulateMedia({reducedMotion:"reduce"})
+  await page.setViewportSize({width:390,height:844})
+  await page.goto("/#services")
+  await page.locator("#contact-name").fill("Example Visitor")
+  await page.locator("#contact-message").fill("I would like to discuss my business.")
+  for(const [tab,action] of [["Websites","Discuss your website"],["Applications","Discuss your application"],["Automation","Discuss your automation"],["AI Integration","Discuss your AI integration"]]){
+    await page.locator("#services").getByRole("tab",{name:tab,exact:true}).click()
+    await page.getByRole("link",{name:action,exact:true}).click()
+    await expect(page).toHaveURL(/#contact$/)
+    await expect(page.locator("#contact-project")).toHaveValue(tab)
+    await expect(page.locator("#contact-name")).toHaveValue("Example Visitor")
+    await expect(page.locator("#contact-message")).toHaveValue("I would like to discuss my business.")
+  }
+  await page.locator("#contact-project").fill("My specific use case")
+  await page.locator("#services").getByRole("tab",{name:"Websites",exact:true}).click()
+  await expect(page.locator("#contact-project")).toHaveValue("My specific use case")
+})
+
+test("rapid service switches settle on exactly the last selected scene",async({page})=>{
+  await page.emulateMedia({reducedMotion:"no-preference"})
+  await page.goto("/#services")
+  const services=page.locator("#services")
+  await services.getByRole("tab",{name:"AI Integration",exact:true}).click()
+  await services.getByRole("tab",{name:"Automation",exact:true}).click()
+  await services.getByRole("tab",{name:"Applications",exact:true}).click()
+  await expect(services.getByRole("tab",{name:"Applications"})).toHaveAttribute("aria-selected","true")
+  await expect(services.locator("[data-service-scene][data-selected=true]")).toHaveCount(1)
+  await expect(services.locator("[data-service-scene=applications]")).toHaveCSS("opacity","1")
+  await expect(services.locator("[data-service-scene=ai-integration]")).toHaveCSS("opacity","0")
+  await expect(services.getByRole("tabpanel")).toHaveCount(1)
+})

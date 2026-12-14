@@ -1,6 +1,7 @@
 "use client"
 
-import { useState } from "react"
+import { useEffect, useState } from "react"
+import { useContinuumExperience } from "./ContinuumExperience"
 import { MessageCircle } from "lucide-react"
 import { Button } from "@/components/ui/button"
 
@@ -19,6 +20,13 @@ export default function ContinuumContactForm() {
     project: "",
     message: "",
   })
+
+  const {inquiry}=useContinuumExperience()
+  useEffect(()=>{
+    if(!inquiry)return
+    setForm(previous=>({...previous,project:inquiry.service}))
+    setFallbackUrl(null)
+  },[inquiry])
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault()
