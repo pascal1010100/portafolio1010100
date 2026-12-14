@@ -11,6 +11,7 @@ test("permite buscar y abrir un proyecto", async ({ page }) => {
   await page.getByRole("heading", { name: "Open Narrative" }).click()
   await expect(page).toHaveURL(/\/projects\/open-narrative$/)
   await expect(page.getByRole("heading", { level: 1, name: "Open Narrative" })).toBeVisible()
+  await page.locator("aside details > summary").click()
   await expect(page.getByRole("heading", { name: /Evidence links/i })).toBeVisible()
 })
 
@@ -66,53 +67,31 @@ test("conecta el caso de estudio con el archivo, la portada y contacto", async (
   await expect(page.getByRole("contentinfo", { name: "Footer" })).toBeVisible()
 })
 
-test("mantiene el relato en una columna hasta escritorio y sin overflow", async ({ page }) => {
-  for (const viewport of [
-    { width: 390, height: 844 },
-    { width: 768, height: 1024 },
-    { width: 1023, height: 768 },
-  ]) {
-    await page.setViewportSize(viewport)
-    await page.goto("/projects/nativa-market", { waitUntil: "domcontentloaded" })
-
-    const context = page.getByRole("heading", { name: /Context/ })
-    const details = page.getByRole("complementary", { name: "Project details" })
-    const [contextBox, detailsBox] = await Promise.all([context.boundingBox(), details.boundingBox()])
-
-    expect(contextBox).not.toBeNull()
-    expect(detailsBox).not.toBeNull()
-    expect(detailsBox!.y).toBeGreaterThan(contextBox!.y)
-    expect(Math.abs(detailsBox!.x - contextBox!.x)).toBeLessThanOrEqual(1)
-
-    const dimensions = await page.evaluate(() => ({
-      clientWidth: document.documentElement.clientWidth,
-      scrollWidth: document.documentElement.scrollWidth,
-    }))
-    expect(dimensions.scrollWidth).toBeLessThanOrEqual(dimensions.clientWidth)
-  }
-})
-
-test("activa el panel técnico lateral y sticky solo en escritorio", async ({ page }) => {
-  await page.setViewportSize({ width: 1280, height: 800 })
+test("the client story leads and technical evidence stays optional on every screen", async ({ page }) => {
+ for(const width of [320,390,768,1023,1280,1440]){
+  await page.setViewportSize({width,height:900})
   await page.goto("/projects/nativa-market")
-
-  const context = page.getByRole("heading", { name: /Context/ })
-  const details = page.getByRole("complementary", { name: "Project details" })
-  const [contextBox, detailsBox] = await Promise.all([context.boundingBox(), details.boundingBox()])
-
-  expect(contextBox).not.toBeNull()
-  expect(detailsBox).not.toBeNull()
-  expect(detailsBox!.x).toBeLessThan(contextBox!.x)
-  await expect(details.locator("div").first()).toHaveCSS("position", "sticky")
+  const story=page.getByRole("region",{name:"Project story"})
+  const details=page.getByRole("complementary",{name:"Project details"})
+  await expect(story.getByRole("heading",{name:"The challenge"})).toBeVisible()
+  await expect(story.locator("[data-journey-step]")).toHaveCount(3)
+  await expect(details.locator("details")).not.toHaveAttribute("open","")
+  const a=await story.boundingBox(),b=await details.boundingBox()
+  expect(b!.y).toBeGreaterThanOrEqual(a!.y+a!.height-1)
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth)).toBe(true)
+  await details.locator("summary").click()
+  await expect(details.getByRole("heading",{name:"Evidence links and records"})).toBeVisible()
+ }
 })
 
 
 test("explains each project in plain language and keeps technical details available", async ({ page }) => {
   for (const slug of ["mandalas-hostal", "nativa-market", "open-narrative", "not-your-money-laundry", "nomada-fantasma", "guateraw-travel", "taylor-warner-digital", "taller-caos", "simbiosis"]) {
     await page.goto("/projects/" + slug)
-    await expect(page.getByRole("heading", { name: /Context: the business need/ })).toBeVisible()
+    await expect(page.getByRole("heading", { name: "The challenge", exact: true })).toBeVisible()
+    await expect(page.locator("[data-journey-step]")).toHaveCount(3)
     await expect(page.getByRole("heading", { name: /What I built/ })).toBeVisible()
-    const technical = page.locator("details").filter({ has: page.getByText("Technical details", { exact: true }) })
+    const technical = page.getByRole("complementary",{name:"Project details"}).locator("details")
     await expect(technical).not.toHaveAttribute("open", "")
     await technical.locator("summary").click()
     await expect(technical.locator("li").first()).toBeVisible()

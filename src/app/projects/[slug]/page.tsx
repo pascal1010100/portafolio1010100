@@ -8,6 +8,8 @@ import { projectLight } from "@/components/sections/projects/projectLight"
 import { catalogue, archiveLink } from "@/components/sections/projects/projectOrder"
 import { ProjectTransitionLink } from "@/components/sections/projects/ProjectTransitionLink"
 import styles from "./CaseStudy.module.css"
+import { projectStories } from "@/components/sections/projects/projectStories"
+import { CaseJourney } from "@/components/sections/projects/CaseJourney"
 import { ProjectShell } from "@/components/layout/ProjectShell"
 import { PRIVATE_PROJECT_EVIDENCE_SOURCE, projects, type ProjectEvidence } from "@/data/projects"
 import { absoluteUrl } from "@/lib/site"
@@ -118,6 +120,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
         notFound()
     }
 
+    const story = projectStories[project.slug] ?? {headline:project.description,need:project.longDescription,build:project.solutionSummary,available:project.results,scope:project.status,journey:[]}
     const pageUrl = absoluteUrl(`/projects/${project.slug}`)
     const projectsUrl = absoluteUrl("/projects")
     const jsonLd = {
@@ -171,8 +174,8 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
                     <div className={styles.heroCopy}>
                         <p className={styles.kicker}>{project.category}</p>
                         <h1>{project.title}<span aria-hidden="true">.</span></h1>
-                        <p className={styles.description}>{project.description}</p>
-                        <p className={styles.status}><i aria-hidden="true"/>{project.status}</p>
+                        <p className={styles.description}>{story.headline}</p>
+                        <p className={styles.status}><i aria-hidden="true"/>{project.slug==="open-narrative"?"Historical project":project.slug==="taller-caos"?"Design concept":project.slug==="simbiosis"?"Independent initiative":project.slug==="nativa-market"?"Archived store demo":"Public website"}</p>
                         <div className={styles.actions}>
                             {project.demo&&<a href={project.demo} target="_blank" rel="noopener noreferrer" data-continuum-action="primary" className={styles.action}>{project.status.includes("demo")?"View demo":"Visit website"} <ExternalLink size={16} aria-hidden="true"/></a>}
                             {project.github&&<a href={project.github} target="_blank" rel="noopener noreferrer" data-continuum-action="secondary" className={styles.action}>View source <Github size={16} aria-hidden="true"/></a>}
@@ -184,47 +187,52 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
                         <figcaption><span>{project.slug==="open-narrative"?"Historical project image":"Project image"}</span><span>{String(currentIndex+1).padStart(2,"0")} / {String(projects.length).padStart(2,"0")}</span></figcaption>
                     </figure>
                 </header>
-                <div className={styles.role}><span>My contribution</span><p>{project.role}</p></div>
-                <div className={styles.storyLayout}>
-                    <aside className={styles.details} aria-label="Project details">
-                        <div className={styles.sticky}>
-                            <h2><Layers size={16} aria-hidden="true"/> Technologies</h2>
-                            <div className={styles.technologies}>{project.technologies.map(tech=><span key={tech}>{tech}</span>)}</div>
-                            <div className={styles.evidence}>
-                                <h2><ShieldCheck size={16} aria-hidden="true"/> Evidence links and records</h2>
-                                <p className={styles.date}>Reviewed {formatVerifiedDate(project.verifiedAt)}</p>
-                                <p className={styles.note}>Public items open their source. Private records are identified but are not publicly accessible.</p>
-                                <ul>{project.evidence.map(item=><li key={item.source+"-"+item.label}><EvidenceItem item={item}/></li>)}</ul>
+                <section id="case-context" className={styles.narrative} aria-label="Project story">
+                    <div className={styles.storyIntro}>
+                        <div className={styles.storyBlock}>
+                            <p className={styles.chapterIndex}>01 / The need</p>
+                            <h2>The challenge</h2>
+                            <p>{story.need}</p>
+                        </div>
+                        <div className={styles.storyBlock}>
+                            <p className={styles.chapterIndex}>02 / The solution</p>
+                            <h2>What I built</h2>
+                            <p>{story.build}</p>
+                        </div>
+                    </div>
+                    {story.journey.length>0&&<CaseJourney steps={story.journey} historic={project.slug==="open-narrative"||project.slug==="not-your-money-laundry"||project.slug==="nativa-market"}/>}
+                    <div className={styles.storyResult}>
+                        <div><p className={styles.chapterIndex}>03 / Today</p><h2>What you can explore today</h2></div>
+                        <div><p>{story.available}</p><p className={styles.scope}>{story.scope}</p></div>
+                    </div>
+                </section>
+                <aside className={styles.detailsDisclosure} aria-label="Project details">
+                    <details>
+                        <summary><span>Behind the project</span><span className={styles.disclosureNote}>Technical details &amp; verification</span></summary>
+                        <div className={styles.detailContent}>
+                            <div className={styles.role}><span>My contribution</span><p>{project.role}</p></div>
+                            <div className={styles.detailsGrid}>
+                                <div>
+                                    <h2><Layers size={16} aria-hidden="true"/> Technologies</h2>
+                                    <div className={styles.technologies}>{project.technologies.map(tech=><span key={tech}>{tech}</span>)}</div>
+                                    <h2 className={styles.detailHeading}>Technical details</h2>
+                                    <ul className={styles.implementation}>{project.solutions.map(solution=><li key={solution}>{solution}</li>)}</ul>
+                                    <h2 className={styles.detailHeading}>Original requirements</h2>
+                                    <p className={styles.note}>{project.longDescription}</p>
+                                    <ul className={styles.implementation}>{project.challenges.map(challenge=><li key={challenge}>{challenge}</li>)}</ul>
+                                    <h2 className={styles.detailHeading}>Verification notes</h2>
+                                    <p className={styles.note}>{project.results}</p>
+                                </div>
+                                <div className={styles.evidence}>
+                                    <h2><ShieldCheck size={16} aria-hidden="true"/> Evidence links and records</h2>
+                                    <p className={styles.date}>Reviewed {formatVerifiedDate(project.verifiedAt)}</p>
+                                    <p className={styles.note}>Public items open their source. Private records are identified but are not publicly accessible.</p>
+                                    <ul>{project.evidence.map(item=><li key={item.source+"-"+item.label}><EvidenceItem item={item}/></li>)}</ul>
+                                </div>
                             </div>
                         </div>
-                    </aside>
-                    <div className={styles.story}>
-                        <section id="case-context" className={styles.chapter}>
-                            <p className={styles.chapterIndex}>01 / The need</p>
-                            <h2>Context: the business need</h2>
-                            <p>{project.longDescription}</p>
-                        </section>
-                        <section className={styles.chapter}>
-                            <p className={styles.chapterIndex}>02 / Challenges</p>
-                            <h2>What needed to improve</h2>
-                            <ol className={styles.challenges}>{project.challenges.map((challenge,i)=><li key={challenge}><span aria-hidden="true">{String(i+1).padStart(2,"0")}</span>{challenge}</li>)}</ol>
-                        </section>
-                        <section className={styles.chapter}>
-                            <p className={styles.chapterIndex}>03 / The solution</p>
-                            <h2>What I built</h2>
-                            <p>{project.solutionSummary}</p>
-                            <details className={styles.technical}>
-                                <summary>Technical details</summary>
-                                <ul>{project.solutions.map(solution=><li key={solution}>{solution}</li>)}</ul>
-                            </details>
-                        </section>
-                        <section className={styles.chapter}>
-                            <p className={styles.chapterIndex}>04 / The result</p>
-                            <h2>What you can explore today</h2>
-                            <p className={styles.result}>{project.results}</p>
-                        </section>
-                    </div>
-                </div>
+                    </details>
+                </aside>
                 <section className={styles.contact} aria-labelledby="project-contact-title">
                     <div><p className={styles.kicker}>Need something similar?</p><h2 id="project-contact-title">Let&apos;s talk about your project.</h2><p>Tell me what you want to build or improve.</p></div>
                     <Link href="/#contact" data-continuum-action="primary" className={styles.action}>Discuss a similar project <ArrowUpRight size={17} aria-hidden="true"/></Link>
