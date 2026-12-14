@@ -11,8 +11,8 @@ const symbols={compass:Compass,hotel:Hotel,calendar:CalendarDays,globe:Globe,map
 export function CaseJourney({steps,slug,historic=false}:{steps:readonly JourneyStep[];slug:string;historic?:boolean}){
  const [active,setActive]=useState(0)
  const reduced=!!useReducedMotion()
- return <section className={styles.journey} aria-labelledby="case-journey-title" data-case-journey>
-   <div className={styles.header}><h2 id="case-journey-title">{historic?"The original experience":"How it works"}</h2><p>Choose a step to explore</p></div>
+ return <section className={styles.journey} aria-labelledby="case-journey-title" data-case-journey data-journey-pilot={slug==="simbiosis"?"true":undefined}>
+   <div className={styles.header}><h2 id="case-journey-title">{historic?"The original experience":"How it works"}</h2><p>{slug==="simbiosis"?"Explore the three steps":"Choose a step to explore"}</p></div>
    <ol className={styles.steps}>
      {steps.map(([icon,title],i)=>{
        const Symbol=symbols[icon as keyof typeof symbols]??Compass

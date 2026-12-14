@@ -17,3 +17,5 @@
 .gallery[data-gallery-pilot="true"] .views button[aria-pressed="true"]{background:#b5d8c515;}
 .gallery[data-gallery-pilot="true"] .stage[data-device="mobile"] .phone{height:94%;width:auto;max-width:90%;}
 @media(max-width:600px){.gallery[data-gallery-pilot="true"] .stage[data-device="mobile"]{aspect-ratio:390/670;}.gallery[data-gallery-pilot="true"] .stage[data-device="mobile"] .phone{height:98%;margin:.5% auto 0;max-width:98%;border-radius:8px;}.gallery[data-gallery-pilot="true"] .views button{padding:.4rem .65rem;}}
+
+@media(max-width:600px){.gallery[data-gallery-pilot="true"] .stage[data-device="mobile"]{aspect-ratio:390/710;}.gallery[data-gallery-pilot="true"] .stage[data-device="mobile"] .phone{height:100%;margin:0 auto;border:0;border-radius:5px;}.gallery[data-gallery-pilot="true"] .controls{align-items:stretch;}.gallery[data-gallery-pilot="true"] .views{flex:1;}.gallery[data-gallery-pilot="true"] .views button{flex:1;white-space:nowrap;}.gallery[data-gallery-pilot="true"] .caption{line-height:1.5;}}

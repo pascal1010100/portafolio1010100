@@ -95,3 +95,14 @@
 .caseStudy[data-case-pilot="simbiosis"] .storyBlock h2{color:#e3f3e8;}
 .caseStudy[data-case-pilot="simbiosis"] .storyResult{padding-top:.7rem;}
 @media(max-width:1023px){.caseStudy[data-case-pilot="simbiosis"] .hero{grid-template-columns:minmax(0,1fr);gap:.85rem;padding:.6rem 0 1.25rem;}.caseStudy[data-case-pilot="simbiosis"] .hero h1{font-size:clamp(2.7rem,11vw,4.5rem);}.caseStudy[data-case-pilot="simbiosis"] .hero .description{grid-row:3;max-width:26ch;}.caseStudy[data-case-pilot="simbiosis"] .hero [data-case-gallery]{grid-row:4;}.caseStudy[data-case-pilot="simbiosis"] .pilotLead{grid-row:5;margin-top:0;}.caseStudy[data-case-pilot="simbiosis"] .hero .status{grid-row:6;margin-top:0;}.caseStudy[data-case-pilot="simbiosis"] .hero .actions{grid-row:7;}.caseStudy[data-case-pilot="simbiosis"] .narrative{padding-top:1.5rem;}}
+
+/* The pilot presents the rationale and interactive explanation as one chapter. */
+.pilotStoryHeader{margin-bottom:clamp(1.35rem,3vw,2.4rem);}
+.pilotStoryHeader h2{font-weight:500;font-size:clamp(1.75rem,3.5vw,3.25rem);line-height:1.12;letter-spacing:-.05em;margin:.5rem 0;}
+.pilotStoryHeader>p:last-child{color:#b4c9c1;font-size:clamp(.95rem,1.2vw,1.1rem);}
+.caseStudy[data-case-pilot="simbiosis"] .storyIntro{gap:1.65rem;}
+.caseStudy[data-case-pilot="simbiosis"] .storyBlock h2{font-size:clamp(1.2rem,2vw,1.75rem);margin:.45rem 0 .65rem;letter-spacing:-.035em;}
+.caseStudy[data-case-pilot="simbiosis"] .storyBlock>p:not(.chapterIndex){font-size:clamp(.95rem,1.15vw,1.05rem);line-height:1.65;}
+.caseStudy[data-case-pilot="simbiosis"] .storyResult{border-top:1px solid #b5d8c52b;padding-top:1.7rem;}
+@media(min-width:1024px){.caseStudy[data-case-pilot="simbiosis"] .narrative{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:2rem clamp(2.2rem,4.5vw,4.5rem);align-items:start;}.pilotStoryHeader{grid-column:1/-1;margin-bottom:0;}.caseStudy[data-case-pilot="simbiosis"] .storyIntro{display:grid;grid-template-columns:1fr;padding-top:.9rem;}.caseStudy[data-case-pilot="simbiosis"] .storyResult{grid-column:1/-1;}.caseStudy[data-case-pilot="simbiosis"] .narrative [data-case-journey]{margin:0;min-width:0;}}
+@media(max-width:1023px){.pilotStoryHeader{margin-bottom:1.4rem;}.caseStudy[data-case-pilot="simbiosis"] .storyIntro{gap:1.15rem;}.caseStudy[data-case-pilot="simbiosis"] .storyResult{padding-top:1.35rem;}}

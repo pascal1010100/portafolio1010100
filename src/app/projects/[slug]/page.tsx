@@ -188,16 +188,17 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
                     <CaseGallery slug={project.slug} index={currentIndex+1} total={projects.length} views={[{label:"Overview",src:project.image,alt:project.imageAlt,mobile:mobileOverviews[project.slug]},...(additionalViews[project.slug]??[])]}/>
                 </header>
                 <section id="case-context" className={styles.narrative} aria-label="Project story">
+                    {project.slug==="simbiosis"&&<div className={styles.pilotStoryHeader}><p className={styles.chapterIndex}>The design behind Simbiosis</p><h2>Make two disciplines feel like one.</h2><p>From understanding a business to finding the right support.</p></div>}
                     <div className={styles.storyIntro}>
                         <div className={styles.storyBlock}>
                             <p className={styles.chapterIndex}>01 / The need</p>
                             <h2>The challenge</h2>
-                            <p>{story.need}</p>
+                            <p>{project.slug==="simbiosis"?"Two distinct services can be hard to understand as one offer. Simbiosis needed a clear starting point for each business.":story.need}</p>
                         </div>
                         <div className={styles.storyBlock}>
                             <p className={styles.chapterIndex}>02 / The solution</p>
                             <h2>What I built</h2>
-                            <p>{story.build}</p>
+                            <p>{project.slug==="simbiosis"?"A single experience that introduces the business needs, brings the two disciplines together and opens a path to a conversation.":story.build}</p>
                         </div>
                     </div>
                     {story.journey.length>0&&<CaseJourney slug={project.slug} steps={story.journey} historic={project.slug==="open-narrative"||project.slug==="not-your-money-laundry"||project.slug==="nativa-market"}/>}

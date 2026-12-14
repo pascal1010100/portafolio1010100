@@ -280,6 +280,7 @@ test("Simbiosis pilot exposes real device captures and preserves the shared prod
   await page.goto("/projects/simbiosis",{waitUntil:"domcontentloaded"})
   await expect(page.locator("[data-case-pilot]")).toHaveAttribute("data-case-pilot","simbiosis")
   const gallery=page.locator("[data-case-gallery]"),stage=gallery.locator("[data-case-cover]")
+  await expect(stage).toHaveAttribute("data-device",width===390?"mobile":"desktop")
   await gallery.getByRole("button",{name:"Mobile",exact:true}).click()
   await expect(stage).toHaveAttribute("data-device","mobile")
   const mobile=gallery.getByRole("img",{name:"Simbiosis website hero on a mobile screen"})
@@ -290,6 +291,9 @@ test("Simbiosis pilot exposes real device captures and preserves the shared prod
   await gallery.getByRole("button",{name:"Desktop",exact:true}).click()
   await expect(stage).toHaveAttribute("data-device","desktop")
   await expect(gallery.getByRole("img",{name:/Simbiosis website section presenting/})).toBeVisible()
+  await gallery.getByRole("button",{name:"Overview",exact:true}).click()
+  await expect(stage).toHaveAttribute("data-device","desktop")
+  await expect(gallery.getByRole("img",{name:/Simbiosis website hero with its/})).toBeVisible()
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth)).toBe(true)
  }
 })

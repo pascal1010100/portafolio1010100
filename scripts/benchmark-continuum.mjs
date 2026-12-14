@@ -111,7 +111,10 @@ try {
               await page.screenshot({path:"continuum-captures/"+viewport.width+"-archive-ai.png",fullPage:true,animations:"disabled"});
               for(const slug of ["simbiosis","taller-caos","taylor-warner-digital"]){
                 await page.goto(new URL("/projects/"+slug,urls[index]).href,{waitUntil:"load"});
+                if(slug==="simbiosis")await page.locator("[data-case-cover][data-device=\""+(viewport.width<=600?"mobile":"desktop")+"\"]").waitFor({state:"visible"});
                 await page.locator("[data-case-cover] img").evaluate(image=>image.decode());
+                const nextImage=page.locator("[data-project-cover]").last().locator("img");
+                if(await nextImage.count())await nextImage.evaluate(async image=>{image.loading="eager";await image.decode()}).catch(()=>{});
                 await page.screenshot({path:"continuum-captures/"+viewport.width+"-case-"+slug+".png",fullPage:true,animations:"disabled"});
                 const journey=page.locator("[data-case-journey]");
                 if(await journey.count()){
