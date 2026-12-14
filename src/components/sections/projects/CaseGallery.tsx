@@ -12,7 +12,7 @@ export function CaseGallery({slug,index,total,views}:{slug:string;index:number;t
  const view=views[selected]??views[0]
  const mobile=device==="mobile"&&!!view.mobile
  const source=mobile?view.mobile!:view
- return <figure className={styles.gallery} data-case-gallery>
+ return <figure className={styles.gallery} data-case-gallery data-gallery-pilot={slug==="simbiosis"?"true":undefined}>
    <div className={styles.stage} data-case-cover data-project-cover={slug} data-view={selected} data-device={mobile?"mobile":"desktop"}>
      <AnimatePresence initial={false} mode="wait">
        <motion.div key={source.src} className={styles.layer} initial={reduced?false:{opacity:0,y:4}} animate={{opacity:1,y:0}} exit={{opacity:0}} transition={{duration:reduced?0:.16}}>
@@ -22,7 +22,7 @@ export function CaseGallery({slug,index,total,views}:{slug:string;index:number;t
        </motion.div>
      </AnimatePresence>
    </div>
-   <figcaption className={styles.caption}><span>{slug==="open-narrative"?"Historical project image":"Actual project screenshot"}</span><span>{String(index).padStart(2,"0")} / {String(total).padStart(2,"0")}</span></figcaption>
+   <figcaption className={styles.caption}><span>{slug==="open-narrative"?"Historical project image":mobile?"Actual mobile screenshot":"Actual project screenshot"}</span><span>{String(index).padStart(2,"0")} / {String(total).padStart(2,"0")}</span></figcaption>
    {(views.length>1||view.mobile)&&<div className={styles.controls}>
      {views.length>1&&<div role="group" aria-label="Project views" className={styles.views}>{views.map((item,i)=><button key={item.src} type="button" aria-pressed={selected===i} onClick={()=>{setSelected(i);if(!item.mobile)setDevice("desktop")}}>{item.label}</button>)}</div>}
      {view.mobile&&<div role="group" aria-label="Device view" className={styles.views}><button type="button" aria-pressed={device==="desktop"} onClick={()=>setDevice("desktop")}>Desktop</button><button type="button" aria-pressed={device==="mobile"} onClick={()=>setDevice("mobile")}>Mobile</button></div>}

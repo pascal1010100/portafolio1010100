@@ -3,7 +3,6 @@ import { motion } from "framer-motion"
 import { caseScenes } from "./caseScenes"
 import styles from "./CaseScene.module.css"
 
-const positions=[[90,116],[270,116],[180,240]]
 const spring={type:"spring",stiffness:120,damping:24} as const
 export function CaseScene({slug,active,reduced}:{slug:string;active:number;reduced:boolean}){
  const scene=caseScenes[slug]
@@ -17,9 +16,22 @@ export function CaseScene({slug,active,reduced}:{slug:string;active:number;reduc
       <defs><radialGradient id="case-orbit-glow"><stop stopColor="currentColor" stopOpacity=".24"/><stop offset="1" stopColor="currentColor" stopOpacity="0"/></radialGradient></defs>
       <circle cx="180" cy="150" r="139" fill="url(#case-orbit-glow)"/>
       {scene.type==="network"?<g>
-        {[0,1,2,3,4,5,6,7,8].map(i=><motion.path key={i} d={`M 34 ${63+i*12} C 104 ${15+i*20} 125 ${226-i*15} 180 150 S 256 ${44+i*18} 326 ${63+i*12}`} fill="none" stroke="currentColor" strokeWidth=".85" animate={{opacity:active===0?.35:active===1?.65:.9,pathLength:active===0?.72:1}} transition={instant}/>)}
-        {positions.map(([x,y],i)=><motion.g key={i} animate={{opacity:active===0&&i<2?.7:1}} transition={instant}><circle cx={x} cy={y} r="5" fill="currentColor"/><circle cx={x} cy={y} r="15" stroke="currentColor" opacity=".45" fill="none"/><text x={x} y={y+30} textAnchor="middle" className={styles.label}>{scene.nodes[i]}</text></motion.g>)}
-        <motion.circle cx="180" cy="150" r="9" fill="currentColor" animate={{scale:active===2?1.4:1}} transition={instant} style={{transformOrigin:"180px 150px"}}/>
+        <defs>
+          <radialGradient id="sym-node"><stop stopColor="#c9efd7" stopOpacity=".85"/><stop offset=".25" stopColor="#9fd0ae" stopOpacity=".32"/><stop offset="1" stopColor="#5a9c84" stopOpacity="0"/></radialGradient>
+          <linearGradient id="sym-link"><stop stopColor="#a5d3ac"/><stop offset="1" stopColor="#86cacc"/></linearGradient>
+        </defs>
+        <g opacity=".32" fill="none" stroke="currentColor" strokeWidth=".6">
+          {[47,69,94,123].map(r=><ellipse key={r} cx="180" cy="148" rx={r} ry={r*.74}/>)}
+        </g>
+        {Array.from({length:13},(_,i)=><motion.path key={i} d={`M 73 ${90+i*7} C 120 ${60+i*9} 117 ${219-i*8} 180 191 S 241 ${60+i*9} 287 ${90+i*7}`} fill="none" stroke="url(#sym-link)" strokeWidth=".9" initial={false} animate={{opacity:active===0?.14:active===1?.43:.8,pathLength:active===0?.45:active===1?.8:1}} transition={instant}/>)}
+        {[[78,119],[282,119],[180,200]].map(([x,y],i)=><motion.g key={i} initial={false} animate={{opacity:i===2||active>0?1:.52}} transition={instant}>
+          <circle cx={x} cy={y} r={i===2?48:39} fill="url(#sym-node)"/>
+          <motion.circle cx={x} cy={y} r={i===2?23:18} fill="#102b22" stroke={i===1?"#86cacc":"#b5d8c5"} strokeWidth="1.3" animate={{r:i===2?active===2?29:23:active===1?24:18}} transition={instant}/>
+          <circle cx={x} cy={y} r="4.5" fill={i===1?"#a1dde0":"#d2f4dd"}/>
+          <text x={x} y={y+(i===2?51:44)} textAnchor="middle" className={styles.label}>{scene.nodes[i]}</text>
+        </motion.g>)}
+        <motion.path d="M78 119 Q100 174 180 200 Q260 174 282 119" fill="none" stroke="url(#sym-link)" strokeWidth="1.65" initial={false} animate={{pathLength:active===0?.05:active===1?.62:1,opacity:active===0?.22:1}} transition={instant}/>
+        {Array.from({length:18},(_,i)=>{const x=37+(i*67)%287,y=40+(i*43)%207;return <motion.circle key={i} cx={x} cy={y} r={i%3===0?1.5:1} fill="currentColor" initial={false} animate={{opacity:active===0?.16:active===1?.3:.48}} transition={instant}/>})}
       </g>:scene.type==="stay"?<g>
         {[0,1].map(i=><motion.g key={i} animate={{opacity:active===0?1:active===1&&i===1?1:i===0?.38:.85,y:active===2?22:0}} transition={instant}><rect x={27+i*166} y="65" width="140" height="117" rx="9" className={styles.surface}/><path d={`M${46+i*166} 127 l51 -32 51 32 v32 h-102z`} fill="none" stroke="currentColor" strokeWidth="1.5"/><path d={`M${84+i*166} 159 v-24 h25 v24`} fill="none" stroke="currentColor"/><text x={97+i*166} y="199" textAnchor="middle" className={styles.label}>{scene.nodes[i]}</text></motion.g>)}
         <motion.g animate={{opacity:active===2?1:.25}} transition={instant}><path d="M263 218 Q263 244 180 244" fill="none" stroke="currentColor" strokeDasharray="3 4"/><rect x="105" y="238" width="150" height="40" rx="20" className={styles.surface}/><text x="180" y="262" textAnchor="middle" className={styles.label}>Direct booking page</text></motion.g>

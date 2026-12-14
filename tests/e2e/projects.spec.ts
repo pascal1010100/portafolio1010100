@@ -271,3 +271,25 @@ test("curated case galleries expose real additional screenshots in a single stag
   await expect(gallery.locator("[data-case-cover]")).toHaveAttribute("data-view","0")
  }
 })
+
+
+test("Simbiosis pilot exposes real device captures and preserves the shared product stage",async({page})=>{
+ await page.emulateMedia({reducedMotion:"reduce"})
+ for(const width of [390,1440]){
+  await page.setViewportSize({width,height:900})
+  await page.goto("/projects/simbiosis",{waitUntil:"domcontentloaded"})
+  await expect(page.locator("[data-case-pilot]")).toHaveAttribute("data-case-pilot","simbiosis")
+  const gallery=page.locator("[data-case-gallery]"),stage=gallery.locator("[data-case-cover]")
+  await gallery.getByRole("button",{name:"Mobile",exact:true}).click()
+  await expect(stage).toHaveAttribute("data-device","mobile")
+  const mobile=gallery.getByRole("img",{name:"Simbiosis website hero on a mobile screen"})
+  await expect(mobile).toBeVisible()
+  expect(await mobile.evaluate(async image=>{await (image as HTMLImageElement).decode();return (image as HTMLImageElement).naturalWidth>0})).toBe(true)
+  await gallery.getByRole("button",{name:"Solutions",exact:true}).click()
+  await expect(gallery.getByRole("img",{name:"Simbiosis website solutions section on a mobile screen"})).toBeVisible()
+  await gallery.getByRole("button",{name:"Desktop",exact:true}).click()
+  await expect(stage).toHaveAttribute("data-device","desktop")
+  await expect(gallery.getByRole("img",{name:/Simbiosis website section presenting/})).toBeVisible()
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth)).toBe(true)
+ }
+})

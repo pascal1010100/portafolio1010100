@@ -11,7 +11,7 @@ import styles from "./CaseStudy.module.css"
 import { projectStories } from "@/components/sections/projects/projectStories"
 import { CaseJourney } from "@/components/sections/projects/CaseJourney"
 import { CaseGallery } from "@/components/sections/projects/CaseGallery"
-import { additionalViews } from "@/components/sections/projects/projectViews"
+import { additionalViews, mobileOverviews } from "@/components/sections/projects/projectViews"
 import { ProjectShell } from "@/components/layout/ProjectShell"
 import { PRIVATE_PROJECT_EVIDENCE_SOURCE, projects, type ProjectEvidence } from "@/data/projects"
 import { absoluteUrl } from "@/lib/site"
@@ -168,15 +168,16 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
             type="application/ld+json"
             dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLd) }}
         />
-        <main id="main-content" tabIndex={-1} className={styles.caseStudy} style={{"--case-accent":projectLight[project.slug]??"#a0dbe8"} as CSSProperties}>
+        <main id="main-content" tabIndex={-1} className={styles.caseStudy} data-case-pilot={project.slug==="simbiosis"?"simbiosis":undefined} style={{"--case-accent":projectLight[project.slug]??"#a0dbe8"} as CSSProperties}>
             <div className={styles.ambient} aria-hidden="true"><Image src={project.image} alt="" fill sizes="320px" className={styles.ambientImage}/></div>
             <div className={styles.inner}>
                 <ProjectTransitionLink href={archiveLink(project.slug)} slug={project.slug} className={styles.back}><ArrowLeft size={17} aria-hidden="true"/> Back to projects</ProjectTransitionLink>
                 <header className={styles.hero}>
                     <div className={styles.heroCopy}>
-                        <p className={styles.kicker}>{project.category}</p>
+                        <p className={styles.kicker}>{project.slug==="simbiosis"?"Independent initiative / Digital experience":project.category}</p>
                         <h1>{project.title}<span aria-hidden="true">.</span></h1>
-                        <p className={styles.description}>{story.headline}</p>
+                        <p className={styles.description}>{project.slug==="simbiosis"?"Two disciplines. One direction.":story.headline}</p>
+                        {project.slug==="simbiosis"&&<p className={styles.pilotLead}>A digital experience that makes business consulting and technology easy to explore, together.</p>}
                         <p className={styles.status}><i aria-hidden="true"/>{project.slug==="open-narrative"?"Historical project":project.slug==="taller-caos"?"Design concept":project.slug==="simbiosis"?"Independent initiative":project.slug==="nativa-market"?"Archived store demo":"Public website"}</p>
                         <div className={styles.actions}>
                             {project.demo&&<a href={project.demo} target="_blank" rel="noopener noreferrer" data-continuum-action="primary" className={styles.action}>{project.status.includes("demo")?"View demo":"Visit website"} <ExternalLink size={16} aria-hidden="true"/></a>}
@@ -184,7 +185,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
                             <Link href="#case-context" data-continuum-action="quiet" className={styles.action}>Explore the case <span aria-hidden="true">↓</span></Link>
                         </div>
                     </div>
-                    <CaseGallery slug={project.slug} index={currentIndex+1} total={projects.length} views={[{label:"Overview",src:project.image,alt:project.imageAlt},...(additionalViews[project.slug]??[])]}/>
+                    <CaseGallery slug={project.slug} index={currentIndex+1} total={projects.length} views={[{label:"Overview",src:project.image,alt:project.imageAlt,mobile:mobileOverviews[project.slug]},...(additionalViews[project.slug]??[])]}/>
                 </header>
                 <section id="case-context" className={styles.narrative} aria-label="Project story">
                     <div className={styles.storyIntro}>

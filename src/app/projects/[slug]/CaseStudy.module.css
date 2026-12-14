@@ -81,3 +81,17 @@
 .detailsGrid .evidence{margin:0;padding:0;border:0;}
 .detailsGrid>div{min-width:0;}
 @media(max-width:700px){.storyIntro,.storyResult,.detailsGrid{grid-template-columns:minmax(0,1fr);gap:1.4rem;}.storyResult{gap:.4rem;}.storyResult h2{margin-bottom:.2rem;}.disclosureNote{margin-left:0;width:100%;}.detailsDisclosure summary{gap:.25rem;}.hero .description{font-size:1.1rem;}.narrative{padding-top:1.6rem;}}
+
+/* Pilot: a continuous organic field links the product preview to the explanation. */
+.pilotLead{color:#b4c9c1;max-width:38ch;font-size:clamp(.95rem,1.25vw,1.08rem);line-height:1.65;margin-top:.9rem;}
+.caseStudy[data-case-pilot="simbiosis"]{background:radial-gradient(ellipse at 76% 7%,#102824 0%,#071512 25%,#030908 58%,#030609 85%);}
+.caseStudy[data-case-pilot="simbiosis"] .ambient{opacity:.32;mask-image:radial-gradient(ellipse at 75% 33%,#000,transparent 70%);}
+.caseStudy[data-case-pilot="simbiosis"] .hero{grid-template-columns:minmax(0,.78fr) minmax(0,1.35fr);gap:clamp(1.8rem,4vw,4.5rem);align-items:center;padding:clamp(1rem,3vw,2.7rem) 0 1.25rem;}
+.caseStudy[data-case-pilot="simbiosis"] .hero h1{font-size:clamp(3rem,6vw,6rem);letter-spacing:-.075em;line-height:.95;}
+.caseStudy[data-case-pilot="simbiosis"] .hero .description{font-size:clamp(1.35rem,2.5vw,2.25rem);line-height:1.1;letter-spacing:-.045em;max-width:16ch;color:#e5f3ea;}
+.caseStudy[data-case-pilot="simbiosis"] .status{margin-top:1.2rem;}
+.caseStudy[data-case-pilot="simbiosis"] .narrative{border-top:1px solid #b5d8c52b;padding-top:clamp(2rem,4.5vw,4.5rem);}
+.caseStudy[data-case-pilot="simbiosis"] .storyIntro{gap:clamp(1.3rem,6vw,6rem);}
+.caseStudy[data-case-pilot="simbiosis"] .storyBlock h2{color:#e3f3e8;}
+.caseStudy[data-case-pilot="simbiosis"] .storyResult{padding-top:.7rem;}
+@media(max-width:1023px){.caseStudy[data-case-pilot="simbiosis"] .hero{grid-template-columns:minmax(0,1fr);gap:.85rem;padding:.6rem 0 1.25rem;}.caseStudy[data-case-pilot="simbiosis"] .hero h1{font-size:clamp(2.7rem,11vw,4.5rem);}.caseStudy[data-case-pilot="simbiosis"] .hero .description{grid-row:3;max-width:26ch;}.caseStudy[data-case-pilot="simbiosis"] .hero [data-case-gallery]{grid-row:4;}.caseStudy[data-case-pilot="simbiosis"] .pilotLead{grid-row:5;margin-top:0;}.caseStudy[data-case-pilot="simbiosis"] .hero .status{grid-row:6;margin-top:0;}.caseStudy[data-case-pilot="simbiosis"] .hero .actions{grid-row:7;}.caseStudy[data-case-pilot="simbiosis"] .narrative{padding-top:1.5rem;}}
