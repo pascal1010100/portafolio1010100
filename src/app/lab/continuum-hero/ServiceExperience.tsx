@@ -1,12 +1,13 @@
 "use client"
 
-import { useId, useRef, useState } from "react"
+import { useEffect, useId, useRef, useState } from "react"
 import type { KeyboardEvent, PointerEvent } from "react"
 import Link from "next/link"
 import { ArrowUpRight } from "lucide-react"
-import { motion, MotionConfig, useMotionValue, useSpring, useTransform, useReducedMotion } from "framer-motion"
+import { motion, MotionConfig, useMotionValue, useSpring, useTransform } from "framer-motion"
 import type { MotionValue } from "framer-motion"
 import styles from "./ServiceExperience.module.css"
+import { useContinuumExperience } from "./ContinuumExperience"
 
 const services = [
   { tab: "Websites", title: "Reach more customers", service: "Websites and online stores", description: "Help people find you, book a service or buy online.", color: "#a0dbe8", wash: "#274653", cases: [["Mandalas Hostal: Direct online bookings", "mandalas-hostal"], ["GuateRaw Travel: Website with booking options", "guateraw-travel"]] },
@@ -64,7 +65,8 @@ export default function ServiceExperience() {
   const id=useId()
   const [active, setActive] = useState(0)
   const tabs = useRef<Array<HTMLButtonElement | null>>([])
-  const reduced = useReducedMotion()
+  const {playing} = useContinuumExperience()
+  const reduced = !playing
   const target = useMotionValue(0)
   const targetX = useMotionValue(0)
   const targetY = useMotionValue(0)
@@ -73,6 +75,7 @@ export default function ServiceExperience() {
   const y = useSpring(targetY, {stiffness:120,damping:24,mass:.85})
   const color = useTransform(scene,[0,1,2],services.map<string>(s=>s.color),{clamp:true})
   const wash = useTransform(scene,[0,1,2],services.map<string>(s=>s.wash),{clamp:true})
+  useEffect(()=>{if(reduced){scene.jump(active);targetX.set(0);targetY.set(0);x.jump(0);y.jump(0)}},[reduced,active,scene,targetX,targetY,x,y])
   const current = services[active]
   function select(index:number) {
     setActive(index)
@@ -98,7 +101,7 @@ export default function ServiceExperience() {
     select(next)
     tabs.current[next]?.focus()
   }
-  return <MotionConfig reducedMotion="user">
+  return <MotionConfig reducedMotion={reduced?"always":"user"}>
     <div id="services" className={styles.root} data-active-service={current.tab.toLowerCase()}>
       <div role="tablist" aria-label="Explore services" className={styles.tabs}>
         {services.map((service,index)=><motion.button key={service.tab} ref={node=>{tabs.current[index]=node}} id={id+"-tab-"+index} type="button" data-continuum-action="tab" role="tab" aria-selected={active===index} aria-controls={id+"-panel-"+index} tabIndex={active===index?0:-1} className={styles.tab} onKeyDown={event=>keys(event,index)} onClick={()=>select(index)} whileTap={reduced?undefined:{scale:.965}} transition={spring}>

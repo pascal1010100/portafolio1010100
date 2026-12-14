@@ -245,3 +245,21 @@
   }
   .portfolio :global([data-continuum-action="project"]:active) .projectFrame { transform: scale(.99); }
 }
+
+/* Both chapters share an optical field. WebGL stays scoped to the hero and
+   suspends offscreen rather than competing with the interactive service object. */
+.portfolio { background: #030609; }
+.heroScene { background: #030609; }
+.atmosphere {
+  background:
+    linear-gradient(180deg,#0a141d 0,rgba(10,20,29,.78) 8rem,transparent 39rem),
+    radial-gradient(ellipse 64% 22% at 75% 5%,rgba(65,100,125,.25),transparent 75%),
+    radial-gradient(ellipse 65% 16% at 95% 66%,rgba(76,64,110,.14),transparent 75%);
+}
+.serviceIntro { margin-bottom: clamp(1.5rem,3vw,2.8rem); }
+.portfolio[data-experience-motion="still"] *,
+.portfolio[data-experience-motion="still"] *::before,
+.portfolio[data-experience-motion="still"] *::after {
+  animation: none !important;
+  transition: none !important;
+}

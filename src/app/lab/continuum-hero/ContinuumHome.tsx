@@ -9,19 +9,20 @@ import ContinuumRenderer from "./ContinuumRenderer";
 import ContinuumContactForm from "./ContinuumContactForm";
 import styles from "./ContinuumHome.module.css";
 import ServiceExperience from "./ServiceExperience";
+import ContinuumExperience from "./ContinuumExperience";
 
 export default function ContinuumHome(){
  return (
- <main id="top" className={`${styles.portfolio} bg-[#030609] text-[#edf4f7]`}>
+ <ContinuumExperience className={`${styles.portfolio} bg-[#030609] text-[#edf4f7]`}>
  <a href="#main-content" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:bg-[#edf4f7] focus:px-4 focus:py-3 focus:text-[#030609]">Skip to main content</a>
  <ContinuumRenderer />
  <div className={styles.journey}>
  <div aria-hidden="true" className={styles.atmosphere}/>
  <div aria-hidden="true" className={styles.spine}><div data-journey-progress className={styles.spineLight}/></div>
- <section id="expertise" aria-labelledby="expertise-title" className={`${styles.chapter} mx-auto w-[88%] max-w-[1440px] scroll-mt-8 pb-20 pt-20 sm:pb-28 sm:pt-28`}>
- <div className="mb-10 sm:mb-16">
+ <section id="expertise" aria-labelledby="expertise-title" className={`${styles.chapter} mx-auto w-[88%] max-w-[1440px] scroll-mt-8 pb-20 pt-12 sm:pb-28 sm:pt-16`}>
+ <div className={styles.serviceIntro}>
  <p className="mb-5 text-[11px] font-medium tracking-[.19em] text-[#8ecedc]">02 — SERVICES</p>
- <h2 id="expertise-title" className="max-w-[19ch] text-balance text-[clamp(2.5rem,5vw,5.5rem)] font-medium leading-[1.04] tracking-[-.055em]">What can we do for your business<span className="text-[#8ecedc]">?</span></h2>
+ <h2 id="expertise-title" className="max-w-[28ch] text-balance text-[clamp(1.8rem,3.8vw,3.5rem)] font-medium leading-[1.04] tracking-[-.055em]">What can we do for your business<span className="text-[#8ecedc]">?</span></h2>
  </div>
  <ServiceExperience />
  </section>
@@ -79,6 +80,6 @@ export default function ContinuumHome(){
  <span>Pascal.dev — Independent digital studio</span><Link href="#top" data-continuum-action="quiet" className="inline-flex min-h-11 items-center hover:text-white focus-visible:outline focus-visible:outline-2">Back to top ↑</Link><Link href="/hiring" data-continuum-action="quiet" className="inline-flex min-h-11 items-center hover:text-white focus-visible:outline focus-visible:outline-2">Hiring</Link><a href="https://www.linkedin.com/in/josema-aguilar-dev" data-continuum-action="quiet" target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center hover:text-white focus-visible:outline focus-visible:outline-2">LinkedIn ↗</a>
  </footer>
  </div>
- </main>
+ </ContinuumExperience>
  );
 }

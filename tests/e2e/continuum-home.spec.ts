@@ -132,3 +132,16 @@ test("shares clear button feedback without changing the native action",async({pa
   await expect(page.locator("[data-service-geometry]")).toHaveCount(1)
   await expect(page.getByRole("button",{name:"Continue to WhatsApp"})).toHaveAttribute("data-continuum-action","primary")
 })
+
+
+test("one motion control governs both chapters without disabling the services",async({page})=>{
+  await page.emulateMedia({reducedMotion:"no-preference"})
+  await page.goto("/")
+  await page.getByRole("button",{name:"Pause motion"}).click()
+  await expect(page.locator("main#top")).toHaveAttribute("data-experience-motion","still")
+  await page.getByRole("tab",{name:"Applications"}).click()
+  await expect(page.getByRole("heading",{name:"Bring your idea to life",exact:true})).toBeVisible()
+  await expect(page.locator("[data-journey-progress]")).toHaveCSS("animation-name","none")
+  await page.getByRole("button",{name:"Play motion"}).click()
+  await expect(page.locator("main#top")).toHaveAttribute("data-experience-motion","live")
+})
