@@ -110,7 +110,7 @@ test("service changes preserve the stage height on mobile and desktop", async ({
     const height=(await stage.boundingBox())!.height
     for(const name of ["Applications","Automation","Websites"]){
       await page.getByRole("tab",{name}).click()
-      await expect(page.getByRole("tabpanel")).toHaveCount(1)
+      await expect(page.locator("#services").getByRole("tabpanel")).toHaveCount(1)
       expect(Math.abs((await stage.boundingBox())!.height-height)).toBeLessThanOrEqual(1)
     }
   }
@@ -144,4 +144,26 @@ test("one motion control governs both chapters without disabling the services",a
   await expect(page.locator("[data-journey-progress]")).toHaveCSS("animation-name","none")
   await page.getByRole("button",{name:"Play motion"}).click()
   await expect(page.locator("main#top")).toHaveAttribute("data-experience-motion","live")
+})
+
+
+test("featured projects share a stable stage with keyboard and direct case links",async({page})=>{
+  await page.emulateMedia({reducedMotion:"reduce"})
+  for(const width of [320,390,1440]){
+    await page.setViewportSize({width,height:844})
+    await page.goto("/#selected-work")
+    const work=page.locator("#selected-work")
+    const stage=work.locator("[data-project-stage]")
+    const height=(await stage.boundingBox())!.height
+    for(const [name,slug] of [["Nativa Market","nativa-market"],["Open Narrative","open-narrative"],["Mandalas Hostal","mandalas-hostal"]]){
+      await work.getByRole("tab",{name,exact:true}).click()
+      const panel=work.getByRole("tabpanel")
+      await expect(panel).toHaveCount(1)
+      await expect(panel.getByRole("heading",{name,exact:true})).toBeVisible()
+      await expect(panel.getByRole("link",{name:"View project"})).toHaveAttribute("href","/projects/"+slug)
+      expect(Math.abs((await stage.boundingBox())!.height-height)).toBeLessThanOrEqual(1)
+    }
+    await work.getByRole("tab",{name:"Mandalas Hostal"}).press("ArrowRight")
+    await expect(work.getByRole("tab",{name:"Nativa Market"})).toBeFocused()
+  }
 })

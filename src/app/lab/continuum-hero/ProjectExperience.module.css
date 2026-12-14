@@ -1,0 +1,20 @@
+.root { position:relative; min-width:0; isolation:isolate; }
+.index { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:4px; border:1px solid #33444c; background:#0c141b; border-radius:999px; width:min(100%,42rem); margin:0 auto 1.4rem; padding:4px; }
+.tab { min-height:48px; min-width:0; display:flex; align-items:center; justify-content:center; gap:.6rem; padding:.4rem; position:relative; isolation:isolate; color:#b0bec8; font-size:clamp(.72rem,1.4vw,.95rem); border-radius:999px; }
+.tab[aria-selected=true] { color:#edf4f7; }
+.indicator { position:absolute; inset:0; border:1px solid #658c99; background:linear-gradient(150deg,#29444f,#18252f); border-radius:inherit; z-index:-1; }
+.number { color:#a0dbe8; font-size:.65rem; font-variant-numeric:tabular-nums; }
+.stage { position:relative; display:grid; grid-template-columns:minmax(0,1fr); isolation:isolate; }
+.ambient { position:absolute; inset:0; z-index:-1; background:radial-gradient(ellipse at 68% 45%,#29414e55,transparent 70%); pointer-events:none; }
+.panel { grid-area:1 / 1; display:grid; grid-template-columns:minmax(0, .85fr) minmax(0, 1.55fr); align-items:center; gap:clamp(1rem,4vw,4rem); min-width:0; }
+.panel[hidden] { display:grid; visibility:hidden; pointer-events:none; }
+.visual { grid-column:2; grid-row:1; min-width:0; padding:clamp(.3rem,.8vw,.65rem); border:1px solid #aeced32c; background:linear-gradient(135deg,#29414e50,#09131c); border-radius:.55rem; }
+.screen { aspect-ratio:16 / 10; overflow:hidden; border-radius:.24rem; display:grid; place-items:center; background:#09131c; }
+.image { display:block; width:100%; height:100%; object-fit:contain; }
+.copy { grid-column:1; grid-row:1; min-width:0; padding-block:1.5rem; }
+.category { color:#a0dbe8; font-size:.8rem; line-height:1.5; }
+.copy h3 { margin-top:.7rem; font-size:clamp(1.9rem,3.8vw,3.7rem); line-height:1.05; letter-spacing:-.05em; font-weight:500; }
+.description { margin-top:1rem; max-width:36ch; line-height:1.7; color:#b1c1ca; font-size:1rem; }
+.action { display:inline-flex; align-items:center; justify-content:center; gap:1rem; padding:.65rem 1.2rem; margin-top:1.5rem; font-size:.9rem; }
+@media(max-width:767px) { .panel { grid-template-columns:minmax(0,1fr); gap:0; } .visual { grid-column:1; grid-row:1; } .copy { grid-column:1; grid-row:2; padding-block:1.4rem; } .number { display:none; } }
+@media (prefers-reduced-motion:no-preference) { .tab { transition:color .2s,background-color .2s; } .tab:hover { color:white; } }
