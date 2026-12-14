@@ -2,9 +2,9 @@ import { expect, test } from "@playwright/test"
 
 test("publishes Continuum at the indexable homepage", async ({ page }) => {
   await page.goto("/")
-  await expect(page.getByRole("heading", { level: 1 })).toContainText("Technology that works for your business")
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("Websites and software for your business")
   await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", /^index,\s*follow/)
-  await expect(page.locator("#selected-work article")).toHaveCount(3)
+  await expect(page.locator("#selected-work article")).toHaveCount(5)
   await expect(page.getByRole("link", { name: /View all projects/ })).toHaveAttribute("href", "/projects")
   await expect(page.getByRole("navigation", { name: "Main navigation" }).getByRole("link", { name: /Contact/ })).toHaveAttribute("href", "#contact")
   await expect(page.locator("#contact form")).toBeVisible()
@@ -362,4 +362,29 @@ test("hero service links open the corresponding scene without starting an inquir
     await expect(page.locator("#contact-project")).toHaveValue("")
     await page.getByRole("link",{name:"pascal.dev",exact:true}).click()
   }
+})
+
+
+test("service selection leads to a relevant project while manual exploration stays independent",async({page})=>{
+ await page.emulateMedia({reducedMotion:"reduce"})
+ for(const width of [390,1440]){
+  await page.setViewportSize({width,height:900})
+  await page.goto("/")
+  const work=page.locator("[data-project-experience]"),services=page.locator("#services")
+  for(const [name,slug,project] of [["Automation","not-your-money-laundry","Not Your Money Laundry"],["AI Integration","open-narrative","Open Narrative"],["Applications","nativa-market","Nativa Market"],["Websites","mandalas-hostal","Mandalas Hostal"]]){
+   await services.getByRole("tab",{name,exact:true}).click()
+   await expect(work).toHaveAttribute("data-active-project",slug)
+   await services.getByRole("link",{name:"See this in a project",exact:true}).click()
+   await expect(page).toHaveURL(/#selected-work$/)
+   await expect(work.getByRole("tabpanel").getByRole("heading",{name:project,exact:true})).toBeVisible()
+   await expect(page.locator("#contact-project")).toHaveValue("")
+  }
+  await work.getByRole("tab",{name:"Simbiosis",exact:true}).click()
+  await expect(work).toHaveAttribute("data-active-project","simbiosis")
+  await expect(services.getByRole("tab",{name:"Websites",exact:true})).toHaveAttribute("aria-selected","true")
+  await expect(work.getByRole("tabpanel").getByRole("link",{name:"View project"})).toHaveAttribute("href","/projects/simbiosis")
+  await work.getByRole("link",{name:"Discuss a similar project"}).click()
+  await expect(page.getByText("Inspired by: Simbiosis",{exact:true})).toBeVisible()
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth)).toBe(true)
+ }
 })

@@ -7,7 +7,7 @@ import { ArrowUpRight } from "lucide-react"
 import { motion, MotionConfig, useMotionValue, useSpring, useTransform } from "framer-motion"
 import SemanticServiceScene from "./SemanticServiceScene"
 import styles from "./ServiceExperience.module.css"
-import { useContinuumExperience } from "./ContinuumExperience"
+import { useContinuumExperience, serviceProject } from "./ContinuumExperience"
 import { serviceThemes } from "./serviceThemes"
 
 const services = [
@@ -23,7 +23,7 @@ const sceneSpring = { stiffness:205,damping:29,mass:.85,restDelta:.002,restSpeed
 export default function ServiceExperience() {
   const id=useId()
   const tabs = useRef<Array<HTMLButtonElement | null>>([])
-  const {playing,chooseInquiry,activeService:active,setActiveService} = useContinuumExperience()
+  const {playing,chooseInquiry,activeService:active,setActiveService,setActiveProject} = useContinuumExperience()
   const reduced = !playing
   const target = useMotionValue(active)
   const targetX = useMotionValue(0)
@@ -81,6 +81,7 @@ export default function ServiceExperience() {
               <ul aria-label={service.service+" relevant case studies"} className={styles.cases}>
                 {service.cases.map(([label,slug])=><li key={slug}><Link data-continuum-action="quiet" href={"/projects/"+slug}><span>{label}</span><ArrowUpRight size={16} aria-hidden="true" data-continuum-icon/></Link></li>)}
               </ul>
+              <Link href="#selected-work" data-continuum-action="quiet" className={styles.relatedWork} onClick={event=>{if(!event.metaKey&&!event.ctrlKey&&!event.shiftKey&&!event.altKey)setActiveProject(serviceProject(index))}}>See this in a project <ArrowUpRight size={16} aria-hidden="true"/></Link>
               <Link href="#contact" onClick={event=>{if(!event.metaKey&&!event.ctrlKey&&!event.shiftKey&&!event.altKey)chooseInquiry(service.tab)}} data-continuum-action="secondary" className={styles.serviceContact}>{["Discuss your website","Discuss your application","Discuss your automation","Discuss your AI integration"][index]} <ArrowUpRight size={16} aria-hidden="true" data-continuum-icon/></Link>
             </motion.div>
           </article>)}

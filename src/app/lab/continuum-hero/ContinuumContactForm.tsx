@@ -67,7 +67,7 @@ export default function ContinuumContactForm() {
   return (
           <form
             onSubmit={handleSubmit}
-            className="space-y-6"
+            className="space-y-4"
             aria-describedby="contact-form-instructions"
           >
             <p id="contact-form-instructions" className="text-sm leading-6 text-white/60">
@@ -107,7 +107,7 @@ export default function ContinuumContactForm() {
               <textarea
                 id="contact-message"
                 name="message"
-                rows={5}
+                rows={4}
                 required
                 minLength={10}
                 maxLength={4000}

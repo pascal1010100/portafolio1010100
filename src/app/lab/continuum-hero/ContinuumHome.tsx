@@ -19,14 +19,14 @@ export default function ContinuumHome(){
  <section id="expertise" aria-labelledby="expertise-title" className={`${styles.chapter} mx-auto w-[88%] max-w-[1440px] scroll-mt-8 pb-12 pt-10 sm:pb-20 sm:pt-16`}>
  <div className={styles.serviceIntro}>
  <p className="mb-5 text-[11px] font-medium tracking-[.19em] text-[#8ecedc]">02 — SERVICES</p>
- <h2 id="expertise-title" className="max-w-[28ch] text-balance text-[clamp(1.8rem,3.8vw,3.5rem)] font-medium leading-[1.04] tracking-[-.055em]">What can we do for your business<span className="text-[#8ecedc]">?</span></h2>
+ <h2 id="expertise-title" className="max-w-[28ch] text-balance text-[clamp(1.8rem,3.8vw,3.5rem)] font-medium leading-[1.04] tracking-[-.055em]">What would you like to improve<span className="text-[#8ecedc]">?</span></h2>
  </div>
  <ServiceExperience />
  </section>
  <section id="selected-work" aria-labelledby="work-title" className={`${styles.chapter} mx-auto w-[88%] max-w-[1440px] scroll-mt-8 border-t border-white/10 pb-12 pt-12 sm:pb-20 sm:pt-20`}>
  <div className={`${styles.serviceIntro} grid items-end gap-4 lg:grid-cols-[1.6fr_1fr]`}>
- <div><p className="mb-6 text-[11px] font-medium tracking-[.19em] text-[#8ecedc]">03 — SELECTED WORK</p><h2 id="work-title" className="max-w-[22ch] text-balance text-[clamp(1.8rem,3.8vw,3.5rem)] font-medium leading-[1.02] tracking-[-.055em]">See what we build<span className="text-[#8ecedc]">.</span></h2></div>
- <p className="max-w-[34ch] text-[15px] leading-[1.75] text-[#b1c1ca] sm:text-base lg:justify-self-end">Explore real projects and see how they solve different needs.</p>
+ <div><p className="mb-6 text-[11px] font-medium tracking-[.19em] text-[#8ecedc]">03 — SELECTED WORK</p><h2 id="work-title" className="max-w-[22ch] text-balance text-[clamp(1.8rem,3.8vw,3.5rem)] font-medium leading-[1.02] tracking-[-.055em]">See it in practice<span className="text-[#8ecedc]">.</span></h2></div>
+ <p className="max-w-[34ch] text-[15px] leading-[1.75] text-[#b1c1ca] sm:text-base lg:justify-self-end">Explore a real project related to your selected service, or choose another example.</p>
  </div>
  <ProjectExperience />
  </section>
@@ -49,9 +49,8 @@ export default function ContinuumHome(){
  <div className="grid items-start gap-10 lg:grid-cols-[1fr_1fr] lg:gap-16">
  <div><p className="mb-8 text-[11px] font-medium tracking-[.19em] text-[#8ecedc]">05 — CONTACT</p>
  <h2 id="contact-title" className="max-w-[14ch] text-balance text-[clamp(2.8rem,6vw,6rem)] font-medium leading-[1.05] tracking-[-.055em]">Let&apos;s talk about your idea<span className="text-[#8ecedc]">.</span></h2>
- <p className="mb-7 mt-6 max-w-[38ch] text-base leading-relaxed text-[#b1c1ca]">Tell me what you want to improve. We can work out the technology together.</p>
- <a href="https://wa.me/50242900009" target="_blank" rel="noopener noreferrer" data-continuum-action="primary" className="inline-flex min-h-12 items-center gap-6 px-5 py-3 text-base">Chat on WhatsApp <span aria-hidden="true" data-continuum-icon>↗</span></a>
- <p className="mt-4 text-xs text-[#a0b5bf]">WhatsApp: <a href="https://wa.me/50242900009" className="underline underline-offset-4">+502 4290 0009</a>.</p></div>
+ <p className="mb-7 mt-6 max-w-[38ch] text-base leading-relaxed text-[#b1c1ca]">Tell me what your business needs. We can work out the right solution together.</p>
+ <p className="mt-4 text-sm text-[#a0b5bf]">Prefer a direct chat? <a href="https://wa.me/50242900009" target="_blank" rel="noopener noreferrer" data-continuum-action="quiet" className="inline-flex min-h-11 items-center underline underline-offset-4">+502 4290 0009</a></p></div>
  <div className={styles.contactPanel}><ContinuumContactForm /></div>
  </div>
  </section>

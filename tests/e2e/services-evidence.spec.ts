@@ -76,7 +76,7 @@ test("mantiene la evidencia usable y sin overflow en móvil", async ({ page }) =
   for (const tab of ["Websites","Applications","Automation","AI Integration"]) {
     await page.getByRole("tab",{name:tab}).click()
     const links = page.locator("#services").getByRole("tabpanel").getByRole("link")
-    await expect(links).toHaveCount(tab==="AI Integration"?2:3)
+    await expect(links).toHaveCount(tab==="AI Integration"?3:4)
     for (const link of await links.all()) {
       const box = await link.boundingBox()
       expect(box).not.toBeNull()
