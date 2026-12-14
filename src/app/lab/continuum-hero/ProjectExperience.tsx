@@ -14,9 +14,9 @@ import { useContinuumExperience } from "./ContinuumExperience"
 import styles from "./ProjectExperience.module.css"
 
 const selection = [
-  {slug:"mandalas-hostal",image:mandalas,short:"Mandalas"},
-  {slug:"nativa-market",image:nativa,short:"Nativa"},
-  {slug:"open-narrative",image:narrative,short:"Narrative"},
+  {slug:"mandalas-hostal",image:mandalas,short:"Mandalas",tone:"#a0dbe8",need:"Help travelers choose between two hostels.",build:"One website with direct booking links for each property.",outcome:"Guests can explore both stays and reach their booking pages.",status:"Live website",steps:["Discover","Choose a stay","Book directly"]},
+  {slug:"nativa-market",image:nativa,short:"Nativa",tone:"#a5dcc6",need:"Make natural products easier to browse and order.",build:"A responsive catalogue, cart and guided checkout.",outcome:"The demo lets customers browse and prepare an order.",status:"Public demo",steps:["Browse products","Add to cart","Review order"]},
+  {slug:"open-narrative",image:narrative,short:"Narrative",tone:"#b2c8ff",need:"Make reviewing and refining text easier.",build:"One editor with AI-powered analysis and rewriting.",outcome:"People can explore the editor and its writing tools.",status:"Public product",steps:["Write","Analyze","Refine"]},
 ].flatMap(item=>{
   const project=projects.find(p=>p.slug===item.slug)
   return project?[{...item,project}]:[]
@@ -49,18 +49,30 @@ export default function ProjectExperience(){
       </div>
       <div className={styles.stage} data-project-stage>
         <div className={styles.ambient} aria-hidden="true"/>
-        {selection.map(({project,image},i)=><article key={project.slug} id={id+"-panel-"+i} role="tabpanel" aria-labelledby={id+"-tab-"+i} hidden={active!==i} inert={active!==i} aria-hidden={active!==i} className={styles.panel}>
+        {selection.map(({project,image,need,build,outcome,status,steps,tone},i)=><article key={project.slug} id={id+"-panel-"+i} role="tabpanel" aria-labelledby={id+"-tab-"+i} hidden={active!==i} inert={active!==i} aria-hidden={active!==i} className={styles.panel} style={{"--project-accent":tone} as React.CSSProperties}>
           <div className={styles.visual} data-project-visual>
             <motion.div key={active===i?project.slug+"-active":project.slug} className={styles.screen} initial={playing&&active===i?{opacity:.6,scale:1.015}:false} animate={{opacity:1,scale:1}} transition={playing?{duration:.48,ease:[.22,1,.36,1]}:{duration:0}}>
               <Image src={image} alt={project.imageAlt} sizes="(min-width: 1024px) 58vw, 88vw" className={styles.image}/>
             </motion.div>
+            <div className={styles.visualCaption}>
+              <span>{status}</span>
+              <span>Actual project image</span>
+            </div>
+            <ol className={styles.journey} aria-label="Example user journey" data-project-journey>
+              {steps.map((step,index)=><li key={step}><span className={styles.stepNumber} aria-hidden="true">0{index+1}</span><span>{step}</span>{index<steps.length-1&&<span className={styles.connector} aria-hidden="true"/>}</li>)}
+            </ol>
           </div>
           <div className={styles.copy}>
             <motion.div key={active===i?project.slug+"-copy-active":project.slug+"-copy"} initial={playing&&active===i?{opacity:.7,y:7}:false} animate={{opacity:1,y:0}} transition={playing?{duration:.36,ease:[.22,1,.36,1]}:{duration:0}}>
               <p className={styles.category}>{project.category}</p>
               <h3>{project.title}</h3>
-              <p className={styles.description}>{project.description}</p>
-              <Link href={"/projects/"+project.slug} data-continuum-action="secondary" className={styles.action}>View project <ArrowUpRight size={17} aria-hidden="true" data-continuum-icon/></Link>
+              <dl className={styles.story} data-project-story>
+                {[["The need",need],["What I built",build],["What it enables",outcome]].map(([label,value])=><div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}
+              </dl>
+              <div className={styles.actions}>
+                <Link href={"/projects/"+project.slug} data-continuum-action="secondary" className={styles.action}>View project <ArrowUpRight size={17} aria-hidden="true" data-continuum-icon/></Link>
+                <Link href={project.demo} target="_blank" rel="noopener noreferrer" data-continuum-action="quiet" className={styles.liveLink}>{status==="Public demo"?"Explore demo":"Visit website"} <ArrowUpRight size={15} aria-hidden="true"/></Link>
+              </div>
             </motion.div>
           </div>
         </article>)}

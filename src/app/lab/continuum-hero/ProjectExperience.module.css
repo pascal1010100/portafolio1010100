@@ -14,7 +14,25 @@
 .copy { grid-column:1; grid-row:1; min-width:0; padding-block:1.5rem; }
 .category { color:#a0dbe8; font-size:.8rem; line-height:1.5; }
 .copy h3 { margin-top:.7rem; font-size:clamp(1.9rem,3.8vw,3.7rem); line-height:1.05; letter-spacing:-.05em; font-weight:500; }
-.description { margin-top:1rem; max-width:36ch; line-height:1.7; color:#b1c1ca; font-size:1rem; }
 .action { display:inline-flex; align-items:center; justify-content:center; gap:1rem; padding:.65rem 1.2rem; margin-top:1.5rem; font-size:.9rem; }
 @media(max-width:767px) { .panel { grid-template-columns:minmax(0,1fr); gap:0; } .visual { grid-column:1; grid-row:1; } .copy { grid-column:1; grid-row:2; padding-block:1.4rem; } .number { display:none; } }
 @media (prefers-reduced-motion:no-preference) { .tab { transition:color .2s,background-color .2s; } .tab:hover { color:white; } }
+
+/* A real project, its evidence and user journey share one composition. */
+.visual { padding:0; border:0; background:none; border-radius:0; }
+.screen { border:1px solid #aeced32c; border-radius:.55rem; padding:clamp(.3rem,.8vw,.65rem); background:linear-gradient(135deg,#29414e50,#09131c); }
+.category { color:var(--project-accent,#a0dbe8); }
+.visualCaption { display:flex; flex-wrap:wrap; justify-content:space-between; gap:.3rem .7rem; padding:.7rem .15rem; font-size:.7rem; color:#a0b5bf; }
+.visualCaption span:first-child { color:var(--project-accent,#a0dbe8); }
+.journey { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); padding:.8rem 0; border-top:1px solid #ffffff18; }
+.journey li { position:relative; display:flex; align-items:flex-start; gap:.45rem; min-width:0; padding-right:.55rem; color:#c7d6de; font-size:clamp(.68rem,1.2vw,.82rem); line-height:1.4; }
+.stepNumber { color:var(--project-accent,#a0dbe8); font-variant-numeric:tabular-nums; font-size:.65rem; }
+.connector { position:absolute; top:1.5rem; left:0; width:calc(100% - .8rem); height:1px; background:linear-gradient(90deg,var(--project-accent,#a0dbe8),transparent); opacity:.45; }
+.story { display:grid; gap:0; margin-top:1.2rem; border-top:1px solid #ffffff20; }
+.story div { display:grid; gap:.25rem; padding:.7rem 0; border-bottom:1px solid #ffffff12; }
+.story dt { color:var(--project-accent,#a0dbe8); font-size:.75rem; font-weight:500; }
+.story dd { color:#b1c1ca; font-size:.9rem; line-height:1.55; margin:0; max-width:40ch; }
+.actions { display:flex; flex-wrap:wrap; align-items:center; gap:.7rem 1rem; margin-top:1.2rem; }
+.actions .action { margin-top:0; }
+.liveLink { display:inline-flex; align-items:center; gap:.35rem; min-height:44px; font-size:.82rem; color:#c7d6de; }
+@media(max-width:767px) { .story div { grid-template-columns:5.3rem minmax(0,1fr); gap:.65rem; } .journey li { flex-direction:column; gap:.2rem; padding-right:.45rem; } .connector { display:none; } .story dd { font-size:.85rem; } .copy h3 { font-size:clamp(1.8rem,6.8vw,2.25rem); } }
