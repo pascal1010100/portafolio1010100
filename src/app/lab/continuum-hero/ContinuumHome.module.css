@@ -205,3 +205,11 @@
 .heroServiceLink { color:#d6e6ee; text-decoration:underline; text-decoration-color:color-mix(in srgb,var(--service-link-accent) 45%,transparent); text-underline-offset:.25em; text-decoration-thickness:1px; }
 .heroServiceLink:hover,.heroServiceLink:focus-visible { color:var(--service-link-accent); text-decoration-color:currentColor; }
 .heroServiceLink:focus-visible { outline:2px solid var(--service-link-accent); outline-offset:3px; border-radius:2px; }
+
+.portfolio .navigationLink[aria-current="page"]{color:#f0f9fc;background:#263e49;border-color:rgba(160,219,232,.5);}
+.submenuToggle{display:none;place-items:center;width:44px;height:44px;flex-shrink:0;border:1px solid #33444c;border-radius:50%;color:#edf4f7;}
+.submenu{position:absolute;top:72px;left:0;right:0;display:grid;padding:.65rem 6% 1rem;background:#0b151e;border-bottom:1px solid #33444c;box-shadow:0 12px 24px #0006;}
+.submenu a{display:flex;align-items:center;min-height:44px;color:#c7d6de;padding:0 .8rem;}
+.submenu a[aria-current="page"]{text-decoration:underline;text-underline-offset:.3em;color:#edf4f7;}
+@media(max-width:767px){.submenuToggle{display:grid;}.navigationInner:has(.submenuToggle){width:96%;gap:.2rem;}.navigationInner:has(.submenuToggle) .navigationLinks{gap:0;}.navigationInner:has(.submenuToggle) .navigationLink{padding-inline:.24rem;min-width:0;}.navigationInner:has(.submenuToggle) .brand{font-size:.88rem;letter-spacing:.03em;}}
+@media(max-width:360px){.navigationInner:has(.submenuToggle) .navigationLinks{font-size:.68rem;}.navigationInner:has(.submenuToggle) .submenuToggle{width:40px;}}

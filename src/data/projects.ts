@@ -32,7 +32,7 @@ export const projects = [
             "Designed a simple hierarchy around the text, word limit, and processing status.",
             "Integrated public access, registration, and pricing flows into a coherent SaaS experience."
         ],
-        results: "The public website includes an interactive editor, text analysis and a rewriting flow. Visitors can explore the product themselves.",
+        results: "The original review documented an editor, text analysis and rewriting. A December check could not extract the current interface; current functionality remains unverified.",
         technologies: ["Next.js", "TypeScript", "OpenAI API", "Stripe", "Supabase"],
         evidence: [
             { label: "Operational public product", source: "Public product", supports: "The product is publicly available.", url: "https://opennarrative.co/" },
@@ -41,7 +41,7 @@ export const projects = [
         ] satisfies ProjectEvidence[],
         verifiedAt: "2026-06-30",
         role: "Application design and development",
-        status: "Public product in operation",
+        status: "Previously verified product · review pending",
         image: "/images/opennarrative.png",
         imageAlt: "Open Narrative homepage with its AI writing editor and primary call to action",
         github: "",
@@ -99,7 +99,7 @@ export const projects = [
             "Connected each property to its Cloudbeds booking engine and implemented a read-only server-side client with a dashboard, room mapping, and operational tools.",
             "Combined Vercel Analytics and PostHog to measure visits and conversion intent through booking_intent and whatsapp_intent events, without autocapture, personal profiles, or session recordings; Playwright protects critical public journeys."
         ],
-        results: "The website is live on its own domain. Guests can explore both properties and go directly to their booking flows. The site measures booking and contact intent, not confirmed sales.",
+        results: "The public homepage reviewed in December introduces both properties, offers a guided choice and links to their Cloudbeds booking flows. The documented analytics track intent rather than confirmed sales; no reservation or staff operation was tested during this review.",
         technologies: ["Next.js 16", "TypeScript", "Cloudbeds API", "PostHog", "Vercel Analytics", "Playwright"],
         evidence: [
             { label: "Production domain", source: "Public product", supports: "The hospitality website is live on its own domain.", url: "https://www.mandalashostels.com/" },
@@ -136,7 +136,7 @@ export const projects = [
             "Designed a readable ticket that summarizes the request and prepares the WhatsApp message.",
             "Added unit and end-to-end test foundations to protect the core journey."
         ],
-        results: "The deployed application lets customers prepare a laundry request and continue coordination through WhatsApp, without paying upfront.",
+        results: "The original reviewed MVP guided customers through a pickup request and prepared WhatsApp coordination without upfront payment. A current deployment exists, but the public flow has not been reverified.",
         technologies: ["Next.js", "TypeScript", "Supabase", "Zod", "Playwright"],
         evidence: [
             { label: "Operational public demo", source: "Public product", supports: "The laundry request MVP is publicly accessible.", url: "https://not-your-money-laundry.vercel.app/" },
@@ -145,7 +145,7 @@ export const projects = [
         ] satisfies ProjectEvidence[],
         verifiedAt: "2026-06-30",
         role: "Application design and development",
-        status: "Deployed MVP",
+        status: "Deployed MVP · current flow review pending",
         image: "/images/not-your-money-laundry.png",
         imageAlt: "Not Your Money Laundry interface for configuring a pickup request",
         github: "",
@@ -189,24 +189,25 @@ export const projects = [
     {
         title: "GuateRaw Travel",
         slug: "guateraw-travel",
-        description: "A website for international travelers to discover and book diving experiences, stays and transportation around Lake Atitlán.",
+        description: "An English-language travel website presenting diving, cultural experiences and private transfers around Lake Atitlán.",
         longDescription: "GuateRaw Travel needed a clearer online presence for international visitors interested in diving and other experiences around Lake Atitlán.",
         challenges: [
             "Explain experiences, packages and pricing clearly.",
             "Help international travelers find the website through relevant searches.",
             "Connect visitors to existing booking options without building a new reservation system."
         ],
-        solutionSummary: "I built an English-language website that presents travel experiences and connects visitors to Recurrente bookings or WhatsApp. I also prepared the site for relevant search queries.",
+        solutionSummary: "I built an English-language travel website with dedicated experience pages, booking guidance and inquiry paths.",
         solutions: [
-            "Built a static English-language landing page with Astro, its own domain, and a hierarchy focused on search and conversion.",
-            "Synchronized three commercial options with Recurrente and made the transition to its booking flow explicit.",
+            "Built an English-language Astro website with dedicated experience and transfer pages.",
+            "Distinguished direct Recurrente checkout for learn-to-dive from services that require an inquiry, and retreat concepts that are still in development.",
             "Implemented social metadata, sitemap, canonicals, FAQs, and TravelAgency, Service, Offer, and FAQPage structured data, together with Vercel Analytics for traffic observation."
         ],
-        results: "The website is live on its own domain with three verified commercial options and links to Recurrente or WhatsApp. Search performance is still being observed.",
+        results: "The public pages reviewed in December present diving, Santiago cultural experiences, private transfers, and two retreat concepts in development. The booking information distinguishes the learn-to-dive checkout from inquiry-only services. No payment, availability, or search outcome was tested.",
         technologies: ["Astro 7", "TypeScript", "Schema.org", "Vercel Analytics", "Recurrente", "Google Search Console"],
         evidence: [
             { label: "Production domain", source: "Public product", supports: "The commercial travel site is live on its own domain.", url: "https://guaterawtravel.com/" },
-            { label: "Catalogue and booking paths", source: "Public product", supports: "The public experience presents the catalogue and routes visitors toward booking.", url: "https://guaterawtravel.com/#experiencias" },
+            { label: "Catalogue and booking paths", source: "Public product", supports: "The public experience presents the catalogue and routes visitors toward booking.", url: "https://guaterawtravel.com/experiences/" },
+            { label: "Current booking guidance", source: "Public product", supports: "The site distinguishes direct checkout, enquiries and retreats in development.", url: "https://guaterawtravel.com/booking-information/" },
             { label: "SEO and structured data", source: PRIVATE_PROJECT_EVIDENCE_SOURCE, supports: "Private implementation evidence supports the documented technical SEO work." },
             { label: "Vercel Analytics and metadata", source: PRIVATE_PROJECT_EVIDENCE_SOURCE, supports: "Private implementation evidence supports the documented analytics and metadata setup." }
         ] satisfies ProjectEvidence[],

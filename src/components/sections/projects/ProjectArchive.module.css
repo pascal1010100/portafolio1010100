@@ -57,3 +57,5 @@
 .archive :is(a,button):focus-visible{outline:2px solid #a0dbe8;outline-offset:3px;}
 @media(hover:hover){.tab:not([aria-selected=true]):hover{background:#ffffff07;color:white;}.stepper button:not(:disabled):hover{border-color:var(--archive-accent);}.resource:hover{color:white;}}
 @media(max-width:767px){.intro{grid-template-columns:1fr;gap:.65rem;}.lead{justify-self:start;}.controls{margin-top:1rem;padding-bottom:.9rem;}.search{width:100%;}.filters button{font-size:.72rem;padding:.45rem .65rem;}.explorer{grid-template-columns:1fr;gap:1rem;margin-top:1rem;}.tabs{grid-template-columns:repeat(2,minmax(0,1fr));gap:3px;}.tab{min-height:55px;padding:.6rem .45rem;gap:.4rem;}.tabText{font-size:.81rem;}.tabText small{display:none;}.tabArrow{display:none;}.number{font-size:.6rem;}.indexHeader{padding-bottom:.6rem;}.screenTop{padding-bottom:.55rem;}.copy{padding-top:.85rem;}.contact .caseLink{width:100%;}.description{font-size:.9rem;}}
+
+.copy h2 a{display:block;}

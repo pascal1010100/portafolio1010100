@@ -16,3 +16,7 @@ Production deployment records checked in Vercel (READY is not a browser or funct
 | Open Narrative | No matching connected Vercel project | Recheck independent public website |
 
 Taylor and Taller Caos use original source images (social preview / conceptual hero), byte-identical Git blobs, rather than fabricated screenshots. Public browser access could not be established in this session. No new verified metrics or client outcomes asserted.
+
+## December public-content reconciliation
+
+Mandalas: public homepage snapshot crawled December 13 confirms two properties, a guided inquiry and Cloudbeds links. GuateRaw: public homepage and booking-information pages crawled within the last week confirm current offers, inquiry-only services and a learn-to-dive checkout. Updated copy and obsolete experiences URL. No end-to-end transactions performed. Open Narrative returned no readable content; Laundry and Nativa were not accessible to the web reader. Their earlier reviews are retained as historical evidence rather than renewed certifications.
