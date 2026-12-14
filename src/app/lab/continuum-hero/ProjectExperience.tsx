@@ -16,7 +16,7 @@ import styles from "./ProjectExperience.module.css"
 const selection = [
   {slug:"mandalas-hostal",image:mandalas,short:"Mandalas",inquiry:"Websites",tone:"#a0dbe8",need:"Help travelers choose between two hostels.",build:"One website with direct booking links for each property.",outcome:"Guests can explore both stays and reach their booking pages.",status:"Live website",steps:["Discover","Choose a stay","Book directly"]},
   {slug:"nativa-market",image:nativa,short:"Nativa",inquiry:"Websites",tone:"#a5dcc6",need:"Make natural products easier to browse and order.",build:"A responsive catalogue, cart and guided checkout.",outcome:"The demo lets customers browse and prepare an order.",status:"Public demo",steps:["Browse products","Add to cart","Review order"]},
-  {slug:"open-narrative",image:narrative,short:"Narrative",inquiry:"AI Integration",tone:"#b2c8ff",need:"Make reviewing and refining text easier.",build:"One editor with AI-powered analysis and rewriting.",outcome:"People can explore the editor and its writing tools.",status:"Public product",steps:["Write","Analyze","Refine"]},
+  {slug:"open-narrative",image:narrative,short:"Narrative",inquiry:"AI Integration",tone:"#b2c8ff",need:"Make reviewing and refining text easier.",build:"One editor with AI-powered analysis and rewriting.",outcome:"The original product demonstrated an AI-assisted editor; its public domain is currently unavailable.",status:"Historical case study",steps:["Write","Analyze","Refine"]},
 ].flatMap(item=>{
   const project=projects.find(p=>p.slug===item.slug)
   return project?[{...item,project}]:[]
@@ -72,7 +72,7 @@ export default function ProjectExperience(){
               </dl>
               <div className={styles.actions}>
                 <Link href={"/projects/"+project.slug} data-continuum-action="secondary" className={styles.action}>View project <ArrowUpRight size={17} aria-hidden="true" data-continuum-icon/></Link>
-                <Link href={project.demo} target="_blank" rel="noopener noreferrer" data-continuum-action="quiet" className={styles.liveLink}>{status==="Public demo"?"Explore demo":"Visit website"} <ArrowUpRight size={15} aria-hidden="true"/></Link>
+                {project.demo&&<Link href={project.demo} target="_blank" rel="noopener noreferrer" data-continuum-action="quiet" className={styles.liveLink}>{status==="Public demo"?"Explore demo":"Visit website"} <ArrowUpRight size={15} aria-hidden="true"/></Link>}
               </div>
             </motion.div>
           </div>

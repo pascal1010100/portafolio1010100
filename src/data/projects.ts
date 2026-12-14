@@ -32,20 +32,20 @@ export const projects = [
             "Designed a simple hierarchy around the text, word limit, and processing status.",
             "Integrated public access, registration, and pricing flows into a coherent SaaS experience."
         ],
-        results: "The original review documented an editor, text analysis and rewriting. A December check could not extract the current interface; current functionality remains unverified.",
+        results: "The original review documented an editor, text analysis and rewriting. On December 14, 2026, both desktop and mobile browser checks failed to resolve the historical domain. The case study records the earlier implementation; no current service availability is claimed.",
         technologies: ["Next.js", "TypeScript", "OpenAI API", "Stripe", "Supabase"],
         evidence: [
-            { label: "Operational public product", source: "Public product", supports: "The product is publicly available.", url: "https://opennarrative.co/" },
-            { label: "Interactive editor available", source: "Public product", supports: "The public experience includes a text editor.", url: "https://opennarrative.co/" },
-            { label: "Access and pricing flows", source: "Public product", supports: "The product publishes access and pricing options.", url: "https://opennarrative.co/pricing" }
+            { label: "Historical product review", source: PRIVATE_PROJECT_EVIDENCE_SOURCE, supports: "The earlier review documented the public product before its domain stopped resolving." },
+            { label: "Historical editor review", source: PRIVATE_PROJECT_EVIDENCE_SOURCE, supports: "The earlier implementation included a text editor; present availability is not verified." },
+            { label: "Historical access and pricing review", source: PRIVATE_PROJECT_EVIDENCE_SOURCE, supports: "The original interface presented access and pricing options." }
         ] satisfies ProjectEvidence[],
         verifiedAt: "2026-06-30",
         role: "Application design and development",
-        status: "Previously verified product · review pending",
+        status: "Historical case study · live domain unavailable",
         image: "/images/opennarrative.png",
         imageAlt: "Open Narrative homepage with its AI writing editor and primary call to action",
         github: "",
-        demo: "https://opennarrative.co/",
+        demo: "",
         featured: true,
         category: "AI writing application"
     },
@@ -136,7 +136,7 @@ export const projects = [
             "Designed a readable ticket that summarizes the request and prepares the WhatsApp message.",
             "Added unit and end-to-end test foundations to protect the core journey."
         ],
-        results: "The original reviewed MVP guided customers through a pickup request and prepared WhatsApp coordination without upfront payment. A current deployment exists, but the public flow has not been reverified.",
+        results: "The original reviewed MVP guided customers through a pickup request and prepared WhatsApp coordination without upfront payment. The current public homepage loaded on December 14 and describes local pickup, bag tracking and a final weight-based total. The request submission and delivery flow were not tested.",
         technologies: ["Next.js", "TypeScript", "Supabase", "Zod", "Playwright"],
         evidence: [
             { label: "Operational public demo", source: "Public product", supports: "The laundry request MVP is publicly accessible.", url: "https://not-your-money-laundry.vercel.app/" },
@@ -145,7 +145,7 @@ export const projects = [
         ] satisfies ProjectEvidence[],
         verifiedAt: "2026-06-30",
         role: "Application design and development",
-        status: "Deployed MVP · current flow review pending",
+        status: "Public website · request flow review pending",
         image: "/images/not-your-money-laundry.png",
         imageAlt: "Not Your Money Laundry interface for configuring a pickup request",
         github: "",
@@ -238,7 +238,7 @@ export const projects = [
         "Implemented a responsive presentation using the project's own visual identity.",
         "Connected the contact section to the documented email and Upwork destinations."
     ],
-    results: "Vercel records a ready production deployment from November 6, 2026, with the business domain configured. The implementation and original social cover were reviewed in the repository on December 14. A fresh browser review and client outcome measurements are not part of this check.",
+    results: "Vercel records a ready production deployment from November 6, 2026, with the business domain configured. The implementation and original social cover were reviewed in the repository on December 14. Both desktop and mobile homepages loaded on December 14. The automated browser encountered a YouTube verification screen in the embedded video; the original social cover is retained. No client outcome measurements were performed.",
     technologies: [
         "Next.js",
         "React",
@@ -263,7 +263,7 @@ export const projects = [
     ] satisfies ProjectEvidence[],
     verifiedAt: "2026-12-14",
     role: "Website design and development",
-    status: "Deployed website · browser review pending",
+    status: "Public website · video check pending",
     image: "/images/taylor-warner-digital-cover.jpg",
     imageAlt: "Taylor Warner Digital original social-sharing cover",
     github: "",
@@ -287,7 +287,7 @@ export const projects = [
         "Presented clearly identified conceptual visual studies.",
         "Implemented a client-side brief flow without an application database or authentication."
     ],
-    results: "A ready production-target deployment is listed in Vercel. The current repository documents the concept and local brief flow. Public browser access and client approval of the final website were not verified in this review.",
+    results: "A ready production-target deployment is listed in Vercel. The current repository documents the concept and local brief flow. Both public homepages loaded on December 14. The work is presented as a design concept; client approval of the final website was not verified.",
     technologies: [
         "Next.js",
         "React",

@@ -20,3 +20,7 @@ Taylor and Taller Caos use original source images (social preview / conceptual h
 ## December public-content reconciliation
 
 Mandalas: public homepage snapshot crawled December 13 confirms two properties, a guided inquiry and Cloudbeds links. GuateRaw: public homepage and booking-information pages crawled within the last week confirm current offers, inquiry-only services and a learn-to-dive checkout. Updated copy and obsolete experiences URL. No end-to-end transactions performed. Open Narrative returned no readable content; Laundry and Nativa were not accessible to the web reader. Their earlier reviews are retained as historical evidence rather than renewed certifications.
+
+## Browser captures — December 14, 2026
+
+Run 49311981198, artifact 16763523632: 14 screenshots, HTTP 200 on desktop and mobile for Mandalas, Nómada Fantasma, GuateRaw, Taylor Warner Digital, Taller Caos, Laundry and Nativa. Open Narrative failed DNS resolution on both. Taylor's embedded YouTube player requests verification in automated Chromium; retain the original sharing cover rather than displaying that screenshot in the portfolio. Laundry homepage now presents pickup, tagged bags and weight-based pricing. Nativa is still the natural-products storefront, not the proposed artisan redesign. No orders or messages were submitted. The six reviewed desktop captures are selected for import; do not update earlier case-study verification dates solely on the basis of homepage access.

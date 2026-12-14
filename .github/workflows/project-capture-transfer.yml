@@ -1,0 +1,37 @@
+name: Reviewed project capture transfer
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - '.github/workflows/project-capture-transfer.yml'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  reviewed-captures:
+    if: github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'improve/customer-first-copy'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: project-captures
+          run-id: 49311981198
+          github-token: ${{ github.token }}
+          path: reviewed
+      - name: Export exact reviewed public screenshots
+        shell: bash
+        run: |
+          cd reviewed
+          sha256sum -c <<'CHECKSUMS'
+          017db143b6047cd2bd4a60b82faa7d091d2dc629b72bfcfe1e47f488809df6e0  guateraw-travel-1440.jpg
+          0b340065edf616e1fab1409c167db43f403475cccd792c2696099aab054982a6  mandalas-hostal-1440.jpg
+          6749d3aea72798c54b1d4187d00909126e3ece1f78ec2f5aadaa64056df700d6  nativa-market-1440.jpg
+          f3b369fdfddfec88c3aa88023217f84292723597a062105caf2db3d1bdb8119a  nomada-fantasma-1440.jpg
+          d002e323b21a133ef0a47596f8c43e1592f47364bad1cda03d1a805f7aca6a9f  not-your-money-laundry-1440.jpg
+          f502e87f823884b489de0b45d3dbb1574d33128875c00fbd77554975ecb6ab55  taller-caos-1440.jpg
+          CHECKSUMS
+          for slug in guateraw-travel mandalas-hostal nativa-market nomada-fantasma not-your-money-laundry taller-caos; do
+            base64 -w 4096 "$slug-1440.jpg" | sed "s/^/CAPTURE $slug /"
+            printf '\n'
+          done

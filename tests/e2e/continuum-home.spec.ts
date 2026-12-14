@@ -162,7 +162,8 @@ test("featured projects share a stable stage with keyboard and direct case links
       await expect(panel.getByRole("link",{name:"View project"})).toHaveAttribute("href","/projects/"+slug)
       await expect(panel.locator("[data-project-story] dt")).toHaveText(["The need","What I built","What it enables"])
       await expect(panel.locator("[data-project-journey] li")).toHaveCount(3)
-      await expect(panel.getByRole("link",{name:slug==="nativa-market"?"Explore demo":"Visit website"})).toHaveAttribute("href",/^https:\/\//)
+      if(slug==="open-narrative")await expect(panel.getByRole("link",{name:"Visit website"})).toHaveCount(0)
+      else await expect(panel.getByRole("link",{name:slug==="nativa-market"?"Explore demo":"Visit website"})).toHaveAttribute("href",/^https:\/\//)
       expect(Math.abs((await stage.boundingBox())!.height-height)).toBeLessThanOrEqual(1)
     }
     await work.getByRole("tab",{name:"Mandalas Hostal"}).press("ArrowRight")
