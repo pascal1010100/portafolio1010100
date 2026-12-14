@@ -320,4 +320,55 @@ export const projects = [
     featured: false,
     category: "Interactive artisan website concept"
 }
+,
+{
+    title: "Simbiosis",
+    slug: "simbiosis",
+    description: "A digital experience that brings business consulting and technology together.",
+    longDescription: "An independent collaborative initiative exploring how practical business guidance and digital solutions can support businesses at different stages.",
+    challenges: [
+        "Explain two complementary disciplines as one coherent offer.",
+        "Create an immersive experience without obscuring the business message.",
+        "Make the interactive experience usable on smaller screens."
+    ],
+    solutionSummary: "I developed a visual commercial experience with a generative hero, interactive solution exploration and a clear explanation of the working approach.",
+    solutions: [
+        "Built a procedural visual field with a static visual fallback.",
+        "Structured the consulting and technology offers around business needs.",
+        "Implemented an interactive experience using Astro, TypeScript and CSS."
+    ],
+    results: "A ready production deployment is recorded in Vercel and the main source contains the Simbiosis commercial experience. The image is the project's original generative hero artwork, not a browser screenshot. This is an independent initiative, not a claim of client results.",
+    technologies: [
+        "Astro",
+        "TypeScript",
+        "Canvas 2D",
+        "CSS"
+    ],
+    evidence: [
+        {
+            label: "Production deployment",
+            source: "Private evidence",
+            supports: "Vercel lists a ready production deployment at revision e5387b02."
+        },
+        {
+            label: "Commercial experience",
+            source: "Private evidence",
+            supports: "Main source documents consulting, technology, and the interactive solution explorer."
+        },
+        {
+            label: "Original generative artwork",
+            source: "Private evidence",
+            supports: "The displayed hero image is byte-identical to the source project's own visual asset."
+        }
+    ] satisfies ProjectEvidence[],
+    verifiedAt: "2026-12-14",
+    role: "Interactive experience design and web development",
+    status: "Independent initiative · deployed",
+    image: "/images/simbiosis-hero.webp",
+    imageAlt: "Simbiosis original generative hero artwork",
+    github: "",
+    demo: "https://carolina-jose.vercel.app/",
+    featured: false,
+    category: "Consulting and technology website"
+}
 ]

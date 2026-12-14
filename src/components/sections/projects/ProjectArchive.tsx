@@ -1,6 +1,6 @@
 "use client"
 
-import { useId, useRef, useState } from "react"
+import { useEffect, useId, useRef, useState } from "react"
 import type { CSSProperties, KeyboardEvent, PointerEvent } from "react"
 import Image from "next/image"
 import Link from "next/link"
@@ -21,8 +21,9 @@ const classification:Record<string,readonly Filter[]>={
   "guateraw-travel":["Websites"],
   "taylor-warner-digital":["Websites"],
   "taller-caos":["Websites","Applications"],
+  "simbiosis":["Websites"],
 }
-const order=["mandalas-hostal","taylor-warner-digital","taller-caos","nomada-fantasma","guateraw-travel","open-narrative","not-your-money-laundry","nativa-market"]
+const order=["mandalas-hostal","taylor-warner-digital","taller-caos","simbiosis","nomada-fantasma","guateraw-travel","open-narrative","not-your-money-laundry","nativa-market"]
 const catalogue=[...projects].sort((a,b)=>(order.indexOf(a.slug)<0?99:order.indexOf(a.slug))-(order.indexOf(b.slug)<0?99:order.indexOf(b.slug)))
 const pad=(n:number)=>String(n).padStart(2,"0")
 
@@ -33,10 +34,12 @@ export function ProjectArchive(){
   const reduced=useReducedMotion()??false
   const id=useId()
   const tabs=useRef<Record<string,HTMLButtonElement|null>>({})
+  const rail=useRef<HTMLDivElement>(null)
   const query=searchQuery.trim().toLowerCase()
   const filtered=catalogue.filter(project=>(filter==="All"||classification[project.slug]?.includes(filter))&&(!query||[project.title,project.description,project.category,...project.technologies].some(value=>value.toLowerCase().includes(query))))
   const current=filtered.find(project=>project.slug===selected)??filtered[0]
   const index=current?filtered.findIndex(project=>project.slug===current.slug):0
+  useEffect(()=>{const tab=current&&tabs.current[current.slug];const strip=rail.current;if(!tab||!strip)return;const offset=tab.offsetLeft-strip.offsetLeft-(strip.clientWidth-tab.clientWidth)/2;strip.scrollTo({left:Math.max(0,offset),behavior:reduced?"instant":"smooth"})},[current?.slug,reduced])
   const accent=serviceThemes.find(theme=>theme.tab===classification[current?.slug??""]?.[0])?.color??"#a0dbe8"
   const px=useMotionValue(0),py=useMotionValue(0)
   const sx=useSpring(px,{stiffness:120,damping:24,mass:.85}),sy=useSpring(py,{stiffness:120,damping:24,mass:.85})
@@ -85,21 +88,21 @@ export function ProjectArchive(){
       </div>
       {current?<div className={styles.explorer} data-archive-explorer>
         <aside className={styles.index}>
-          <div className={styles.indexHeader}><span>PROJECT INDEX</span><span role="status">{filtered.length} of {projects.length} projects</span></div>
-          <div role="tablist" aria-label="Project index" className={styles.tabs}>
+          <div className={styles.indexHeader}><span>ALL WORK</span><span role="status">{filtered.length} of {projects.length} projects</span></div>
+          <div ref={rail} role="tablist" aria-label="Project index" className={styles.tabs}>
             {filtered.map((project,i)=><button key={project.slug} ref={node=>{tabs.current[project.slug]=node}} role="tab" type="button" id={id+"-"+project.slug} aria-controls={id+"-panel"} aria-selected={current.slug===project.slug} tabIndex={current.slug===project.slug?0:-1} onClick={()=>setSelected(project.slug)} onKeyDown={event=>key(event,i)} className={styles.tab} aria-label={project.title}>
               {current.slug===project.slug&&<motion.span aria-hidden="true" className={styles.indicator} layoutId={id+"-selection"} transition={reduced?{duration:0}:{type:"spring",stiffness:155,damping:25,mass:.9}}/>}
-              <span className={styles.number}>{pad(catalogue.indexOf(project)+1)}</span>
-              <span className={styles.tabText}>{project.title}<small>{project.category}</small></span>
-              <ArrowUpRight size={16} aria-hidden="true" className={styles.tabArrow}/>
+              <span className={styles.thumbnail} aria-hidden="true"><Image src={project.image} alt="" fill sizes="160px" className={styles.thumbImage}/><span className={styles.number}>{pad(catalogue.indexOf(project)+1)}</span></span>
+              <span className={styles.tabText}>{project.title}</span>
             </button>)}
           </div>
         </aside>
         <article role="tabpanel" id={id+"-panel"} aria-labelledby={id+"-"+current.slug} className={styles.stage+" group"} data-archive-stage data-project={current.slug}>
-          <div className={styles.screenTop}><span><i/> PROJECT VIEW</span><span>{pad(index+1)} / {pad(filtered.length)}</span></div>
+          <div className={styles.screenTop}><span><i/> {current.category}</span><span>{pad(index+1)} / {pad(filtered.length)}</span></div>
           <div className={styles.visual} onPointerMove={point} onPointerLeave={()=>{px.set(0);py.set(0)}}>
-            <motion.div className={styles.screen} style={reduced?{}:{transformPerspective:1100,rotateX,rotateY}}>
-              <motion.div key={current.slug} className={styles.frame} initial={reduced?false:{opacity:.4,scale:1.025}} animate={{opacity:1,scale:1}} transition={reduced?{duration:0}:{duration:.45,ease:[.22,1,.36,1]}}>
+            <motion.div key={current.slug+"-atmosphere"} aria-hidden="true" className={styles.projectAtmosphere} initial={reduced?false:{opacity:0}} animate={{opacity:.48}} transition={{duration:reduced?0:.65}}><Image src={current.image} alt="" fill sizes="100vw" className={styles.atmosphereImage}/></motion.div>
+            <motion.div className={styles.screen} style={reduced?{}:{transformPerspective:1400,rotateX,rotateY}}>
+              <motion.div key={current.slug} className={styles.frame} initial={reduced?false:{opacity:0,scale:1.035}} animate={{opacity:1,scale:1}} transition={reduced?{duration:0}:{duration:.45,ease:[.22,1,.36,1]}}>
                 <Link href={"/projects/"+current.slug} aria-label={"Explore "+current.title} className={styles.imageLink}>
                   <Image src={current.image} alt={current.imageAlt} fill sizes="(min-width:1024px) 64vw, 88vw" className={styles.image} priority={current.slug==="mandalas-hostal"}/>
                 </Link>
@@ -107,14 +110,14 @@ export function ProjectArchive(){
             </motion.div>
           </div>
           <div className={styles.screenBottom}>
-            <span>{current.status}</span>
+            <span>Explore the project</span>
             <div className={styles.stepper}>
               <button type="button" aria-label="Previous project" disabled={filtered.length<2} onClick={()=>move(index-1)}><ArrowLeft size={18}/></button>
               <button type="button" aria-label="Next project" disabled={filtered.length<2} onClick={()=>move(index+1)}><ArrowRight size={18}/></button>
             </div>
           </div>
           <motion.div key={current.slug+"-copy"} className={styles.copy} initial={reduced?false:{opacity:.6,y:5}} animate={{opacity:1,y:0}} transition={reduced?{duration:0}:{duration:.35}}>
-            <p className={styles.category}>{current.category}</p>
+            <p className={styles.category}>{current.status}</p>
             <h2><Link href={"/projects/"+current.slug}>{current.title}</Link></h2>
             <p className={styles.description}>{current.description}</p>
             <div className={styles.actions}>

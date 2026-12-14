@@ -108,7 +108,7 @@ test("activa el panel técnico lateral y sticky solo en escritorio", async ({ pa
 
 
 test("explains each project in plain language and keeps technical details available", async ({ page }) => {
-  for (const slug of ["mandalas-hostal", "nativa-market", "open-narrative", "not-your-money-laundry", "nomada-fantasma", "guateraw-travel", "taylor-warner-digital", "taller-caos"]) {
+  for (const slug of ["mandalas-hostal", "nativa-market", "open-narrative", "not-your-money-laundry", "nomada-fantasma", "guateraw-travel", "taylor-warner-digital", "taller-caos", "simbiosis"]) {
     await page.goto("/projects/" + slug)
     await expect(page.getByRole("heading", { name: /Context: the business need/ })).toBeVisible()
     await expect(page.getByRole("heading", { name: /What I built/ })).toBeVisible()
@@ -134,7 +134,7 @@ test("archive navigation and service filters work from the mobile homepage",asyn
   await expect(page.getByRole("heading",{name:"Open Narrative",exact:true})).toBeVisible()
   await expect(page.getByRole("heading",{name:"Mandalas Hostal",exact:true})).toHaveCount(0)
   await page.getByRole("button",{name:"All",exact:true}).click()
-  await expect(page.getByRole("tablist",{name:"Project index"}).getByRole("tab")).toHaveCount(8)
+  await expect(page.getByRole("tablist",{name:"Project index"}).getByRole("tab")).toHaveCount(9)
   await expect(page.locator("[data-archive-stage]")).toHaveCount(1)
   await expect(page.getByRole("navigation",{name:"Primary navigation"}).getByRole("link",{name:"Services"})).toHaveAttribute("href","/#expertise")
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth)).toBe(true)
@@ -147,7 +147,7 @@ test("archive uses one interactive project stage and supports keyboard navigatio
     await page.setViewportSize({width,height:900})
     await page.goto("/projects")
     const index=page.getByRole("tablist",{name:"Project index"})
-    await expect(index.getByRole("tab")).toHaveCount(8)
+    await expect(index.getByRole("tab")).toHaveCount(9)
     await index.getByRole("tab",{name:"Mandalas Hostal"}).press("ArrowRight")
     await expect(index.getByRole("tab",{name:"Taylor Warner Digital"})).toBeFocused()
     await expect(page.locator("[data-archive-stage]")).toHaveAttribute("data-project","taylor-warner-digital")
