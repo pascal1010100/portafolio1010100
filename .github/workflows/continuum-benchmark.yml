@@ -31,7 +31,9 @@ jobs:
           pnpm build
       - run: pnpm exec playwright install --with-deps chromium
       - name: Compare both versions
+        shell: bash
         run: |
+          set -o pipefail
           (cd "$RUNNER_TEMP/continuum-baseline" && pnpm exec next start -p 3111) > "$RUNNER_TEMP/baseline.log" 2>&1 &
           pnpm exec next start -p 3112 > "$RUNNER_TEMP/optimized.log" 2>&1 &
           for port in 3111 3112; do
@@ -44,5 +46,6 @@ jobs:
           name: continuum-benchmark
           path: |
             continuum-benchmark.json
+            continuum-captures/
             ${{ runner.temp }}/baseline.log
             ${{ runner.temp }}/optimized.log

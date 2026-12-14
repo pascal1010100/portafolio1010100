@@ -1,10 +1,13 @@
 import { chromium } from "@playwright/test";
+import { mkdir } from "node:fs/promises";
 
 const urls = process.argv.slice(2);
 if (urls.length !== 2) throw new Error("Usage: node scripts/benchmark-continuum.mjs <baseline-url> <optimized-url>");
 const browser = await chromium.launch();
 try {
   const results = [];
+  const interactions = [];
+  await mkdir("continuum-captures", {recursive:true});
   for (const viewport of [{width:1440,height:900},{width:390,height:844}]) {
     for (let run=0;run<3;run++) {
       for (const index of (run%2===0?[0,1]:[1,0])) {
@@ -31,7 +34,8 @@ try {
           });
           const response=await page.goto(urls[index],{waitUntil:"load"});
           if(!response?.ok())throw new Error("HTTP "+response?.status());
-          await page.locator("h1").filter({hasText:"Digital experiences with intention"}).waitFor();
+          await page.getByRole("heading", {level:1}).waitFor({state:"visible",timeout:15000});
+          await page.locator("canvas").first().waitFor({state:"visible",timeout:15000});
           await page.waitForTimeout(2000);
           const start=await page.evaluate(()=>({draws:window.__bench.draws,time:performance.now()}));
           await page.waitForTimeout(4000);
@@ -46,9 +50,49 @@ try {
           await page.waitForTimeout(2000);
           const offEnd=await page.evaluate(()=>window.__bench.draws);
           results.push({version:index===0?"baseline":"optimized",viewport,run:run+1,lcpMs:visible.lcp,clsApprox:visible.cls,longTaskMs:visible.longTaskMs,jsTransferBytes:visible.jsBytes,drawCallsPerSecond:(visible.draws-start.draws)*1000/(visible.time-start.time),offscreenDrawCalls:offEnd-offStart,canvas:visible.canvas});
+          if(index===1){
+            const tabs=page.getByRole("tablist",{name:"Explore services"});
+            await tabs.waitFor({state:"visible",timeout:15000});
+            await tabs.scrollIntoViewIfNeeded();
+            const geometry=page.locator("[data-service-geometry]");
+            await geometry.waitFor({state:"visible"});
+            // Capture only the first repetition, without modifying the timing of samples.
+            for(const name of ["Applications","Automation","Websites"]){
+              const button=tabs.getByRole("tab",{name,exact:true});
+              await page.evaluate(()=>{
+                const path=document.querySelector("[data-service-geometry] path:nth-of-type(6)");
+                if(!path)throw new Error("Missing persistent contour");
+                let clicked=null,first=null,previous=null,lastChange=null;
+                const gaps=[];
+                const observer=new MutationObserver(()=>{if(clicked!==null){if(first===null)first=performance.now();lastChange=performance.now();}});
+                observer.observe(path,{attributes:true,attributeFilter:["d"]});
+                const listen=()=>{clicked=performance.now();};
+                document.addEventListener("click",listen,{capture:true,once:true});
+                window.__interactionSample=new Promise(resolve=>{
+                  const tick=now=>{
+                    if(clicked===null){requestAnimationFrame(tick);return;}
+                    if(previous!==null)gaps.push(now-previous);
+                    previous=now;
+                    if(now-clicked<1100){requestAnimationFrame(tick);return;}
+                    observer.disconnect();
+                    document.removeEventListener("click",listen,true);
+                    const sorted=[...gaps].sort((a,b)=>a-b);
+                    resolve({firstGeometryUpdateMs:first===null?null:first-clicked,lastGeometryChangeMs:lastChange===null?null:lastChange-clicked,frameGapP95Ms:sorted[Math.min(sorted.length-1,Math.floor(sorted.length*.95))]??null,frames:gaps.length});
+                  };
+                  requestAnimationFrame(tick);
+                });
+              });
+              await button.click();
+              if(await button.getAttribute("aria-selected")!=="true")throw new Error("Service state did not change: "+name);
+              const metrics=await page.evaluate(()=>window.__interactionSample);
+              if(metrics.firstGeometryUpdateMs===null)throw new Error("No contour update: "+name);
+              interactions.push({viewport,run:run+1,service:name,...metrics});
+              if(run===0)await page.locator("#services").screenshot({path:"continuum-captures/"+viewport.width+"-"+name.toLowerCase()+".png",animations:"allow"});
+            }
+          }
         }finally{await context.close();}
       }
     }
   }
-  console.log(JSON.stringify({note:"Synthetic Chromium measurements; draw calls are not presented FPS; viewport emulation is not physical mobile hardware. LCP and CLS are observed during the initial sampling window.",results},null,2));
+  console.log(JSON.stringify({note:"Synthetic Chromium measurements; draw calls are not presented FPS; viewport emulation is not physical mobile hardware. LCP and CLS are observed during the initial sampling window. Interaction timing uses click-to-SVG-mutation and requestAnimationFrame intervals, not display latency.",results,interactions},null,2));
 }finally{await browser.close();}
