@@ -234,3 +234,28 @@ test("case navigation follows the gallery sequence and returns to the selected p
  await expect(stage).toHaveAttribute("data-project","simbiosis")
  await expect(page.getByRole("tab",{name:"Simbiosis",exact:true})).toHaveAttribute("aria-selected","true")
 })
+
+
+test("project cover navigation progressively enhances the native transition and respects reduced motion",async({page})=>{
+ await page.setViewportSize({width:1440,height:900})
+ await page.emulateMedia({reducedMotion:"no-preference"})
+ await page.addInitScript(()=>{
+   const root=document as Document & {startViewTransition?: (callback:()=>Promise<void>)=>ViewTransition}
+   const native=root.startViewTransition?.bind(root)
+   if(native)root.startViewTransition=(callback)=>{document.documentElement.dataset.nativeTransitionUsed="true";return native(callback)}
+ })
+ await page.goto("/projects#project-simbiosis")
+ const stage=page.locator("[data-archive-stage]")
+ await expect(stage).toHaveAttribute("data-project","simbiosis")
+ const supported=await page.evaluate(()=>typeof document.startViewTransition==="function")
+ await stage.getByRole("link",{name:"View project",exact:true}).click()
+ await expect(page).toHaveURL(/\/projects\/simbiosis$/)
+ await expect(page.locator("[data-case-cover]")).toHaveAttribute("data-project-cover","simbiosis")
+ if(supported)await expect(page.locator("html")).toHaveAttribute("data-native-transition-used","true")
+ await expect(page.locator("html")).not.toHaveAttribute("data-project-transition","true",{timeout:3500})
+ await page.emulateMedia({reducedMotion:"reduce"})
+ await page.evaluate(()=>delete document.documentElement.dataset.nativeTransitionUsed)
+ await page.getByRole("link",{name:"Back to projects"}).click()
+ await expect(stage).toHaveAttribute("data-project","simbiosis")
+ await expect(page.locator("html")).not.toHaveAttribute("data-native-transition-used","true")
+})

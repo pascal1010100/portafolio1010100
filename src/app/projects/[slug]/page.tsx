@@ -6,6 +6,7 @@ import { ArrowLeft, ArrowUpRight, Github, ExternalLink, Layers, ShieldCheck, Loc
 import type { CSSProperties } from "react"
 import { projectLight } from "@/components/sections/projects/projectLight"
 import { catalogue, archiveLink } from "@/components/sections/projects/projectOrder"
+import { ProjectTransitionLink } from "@/components/sections/projects/ProjectTransitionLink"
 import styles from "./CaseStudy.module.css"
 import { ProjectShell } from "@/components/layout/ProjectShell"
 import { PRIVATE_PROJECT_EVIDENCE_SOURCE, projects, type ProjectEvidence } from "@/data/projects"
@@ -165,7 +166,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
         <main id="main-content" tabIndex={-1} className={styles.caseStudy} style={{"--case-accent":projectLight[project.slug]??"#a0dbe8"} as CSSProperties}>
             <div className={styles.ambient} aria-hidden="true"><Image src={project.image} alt="" fill sizes="320px" className={styles.ambientImage}/></div>
             <div className={styles.inner}>
-                <Link href={archiveLink(project.slug)} className={styles.back}><ArrowLeft size={17} aria-hidden="true"/> Back to projects</Link>
+                <ProjectTransitionLink href={archiveLink(project.slug)} slug={project.slug} className={styles.back}><ArrowLeft size={17} aria-hidden="true"/> Back to projects</ProjectTransitionLink>
                 <header className={styles.hero}>
                     <div className={styles.heroCopy}>
                         <p className={styles.kicker}>{project.category}</p>
@@ -179,7 +180,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
                         </div>
                     </div>
                     <figure className={styles.visual}>
-                        <div className={styles.cover} data-case-cover><Image src={project.image} alt={project.imageAlt} fill sizes="(min-width:1024px) 60vw, 88vw" priority className={styles.image}/></div>
+                        <div className={styles.cover} data-case-cover data-project-cover={project.slug}><Image src={project.image} alt={project.imageAlt} fill sizes="(min-width:1024px) 60vw, 88vw" priority className={styles.image}/></div>
                         <figcaption><span>{project.slug==="open-narrative"?"Historical project image":"Project image"}</span><span>{String(currentIndex+1).padStart(2,"0")} / {String(projects.length).padStart(2,"0")}</span></figcaption>
                     </figure>
                 </header>
@@ -230,10 +231,10 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
                 </section>
                 <section className={styles.next}>
                     <div className={styles.nextTop}><span>Next project</span><Link href="/projects" data-continuum-action="quiet">Browse all work</Link></div>
-                    <Link href={"/projects/"+nextProject.slug} className={styles.nextLink}>
-                        <div className={styles.nextImage}><Image src={nextProject.image} alt="" fill sizes="(min-width:768px) 40vw, 88vw" className={styles.image}/></div>
+                    <ProjectTransitionLink href={"/projects/"+nextProject.slug} slug={nextProject.slug} className={styles.nextLink}>
+                        <div className={styles.nextImage} data-project-cover={nextProject.slug}><Image src={nextProject.image} alt="" fill sizes="(min-width:768px) 40vw, 88vw" className={styles.image}/></div>
                         <div><p>{nextProject.category}</p><h2>{nextProject.title}</h2><span className={styles.nextArrow}><ArrowUpRight size={24} aria-hidden="true"/></span></div>
-                    </Link>
+                    </ProjectTransitionLink>
                 </section>
             </div>
         </main>

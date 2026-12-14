@@ -11,6 +11,7 @@ import { serviceThemes } from "@/app/lab/continuum-hero/serviceThemes"
 import styles from "./ProjectArchive.module.css"
 import { projectLight } from "./projectLight"
 import { catalogue, projectFromHash } from "./projectOrder"
+import { ProjectTransitionLink } from "./ProjectTransitionLink"
 
 const filters=["All","Websites","Applications","Automation","AI Integration"] as const
 type Filter=typeof filters[number]
@@ -150,10 +151,10 @@ export function ProjectArchive(){
             <div aria-hidden="true" className={styles.projectAtmosphere}>
               <AnimatePresence initial={false}>{<motion.div key={current.slug} className={styles.ambientLayer} initial={reduced?false:{opacity:0}} animate={{opacity:.48}} exit={{opacity:0}} transition={{duration:reduced?0:.6}}><Image src={current.image} alt="" fill sizes="320px" className={styles.atmosphereImage}/></motion.div>}</AnimatePresence>
             </div>
-            <motion.div className={styles.screen} data-archive-camera style={reduced?{}:{transformPerspective:1400,rotateX,rotateY}}>
-              <Link href={"/projects/"+current.slug} aria-label={"Explore "+current.title} className={styles.imageLink}>
+            <motion.div className={styles.screen} data-archive-camera data-project-cover={current.slug} style={reduced?{}:{transformPerspective:1400,rotateX,rotateY}}>
+              <ProjectTransitionLink href={"/projects/"+current.slug} slug={current.slug} aria-label={"Explore "+current.title} className={styles.imageLink}>
                 {reduced?<Image src={current.image} alt={current.imageAlt} fill sizes={coverSizes} className={styles.image} draggable={false} data-cover-active="true"/>:<AnimatePresence initial={false}><Cover key={current.slug} project={current} reduced={reduced}/></AnimatePresence>}
-              </Link>
+              </ProjectTransitionLink>
               <motion.div aria-hidden="true" className={styles.glare} style={reduced?{opacity:0}:{background:glare}}/>
             </motion.div>
           </div>
@@ -166,10 +167,10 @@ export function ProjectArchive(){
           </div>
           <motion.div key={current.slug+"-copy"} className={styles.copy} initial={reduced?false:{opacity:.6,y:5}} animate={{opacity:1,y:0}} transition={reduced?{duration:0}:{duration:.35}}>
             <p className={styles.category}>{current.status}</p>
-            <h2><Link href={"/projects/"+current.slug}>{current.title}</Link></h2>
+            <h2><ProjectTransitionLink href={"/projects/"+current.slug} slug={current.slug}>{current.title}</ProjectTransitionLink></h2>
             <p className={styles.description}>{current.description}</p>
             <div className={styles.actions}>
-              <Link href={"/projects/"+current.slug} data-continuum-action="primary" className={styles.caseLink}>View project <ArrowUpRight size={16} aria-hidden="true"/></Link>
+              <ProjectTransitionLink href={"/projects/"+current.slug} slug={current.slug} data-continuum-action="primary" className={styles.caseLink}>View project <ArrowUpRight size={16} aria-hidden="true"/></ProjectTransitionLink>
               {current.demo&&<a aria-label={"Open "+current.title+" demo"} href={current.demo} target="_blank" rel="noopener noreferrer" data-continuum-action="secondary" className={styles.caseLink}>{current.status.includes("demo")?"Explore demo":"Visit website"} <ArrowUpRight size={15} aria-hidden="true"/></a>}
               {current.github&&<a aria-label={"Open "+current.title+" repository"} href={current.github} target="_blank" rel="noopener noreferrer" className={styles.resource}><Github size={15} aria-hidden="true"/> Source</a>}
             </div>

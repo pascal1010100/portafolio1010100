@@ -376,3 +376,9 @@
     animation: none !important;
   }
 }
+
+/* Progressive enhancement: preserve the actual project image across route changes. */
+html[data-project-transition]::view-transition-group(continuum-project-cover){animation-duration:.46s;animation-timing-function:cubic-bezier(.22,1,.36,1);}
+html[data-project-transition]::view-transition-old(root),html[data-project-transition]::view-transition-new(root){animation-duration:.24s;}
+html[data-project-transition]::view-transition-image-pair(continuum-project-cover){isolation:isolate;}
+@media(prefers-reduced-motion:reduce){html[data-project-transition]::view-transition-group(*),html[data-project-transition]::view-transition-old(*),html[data-project-transition]::view-transition-new(*){animation-duration:0s!important;}}
