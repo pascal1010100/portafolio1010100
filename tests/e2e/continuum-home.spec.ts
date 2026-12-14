@@ -46,3 +46,21 @@ test("presents needs before examples and a clear path to contact", async ({ page
   await expect(page.getByRole("link", { name: /Scroll to explore/i })).toHaveAttribute("href", "#expertise")
   await expect(page.locator("#philosophy li h3")).toHaveText(["Talk", "Build", "Launch"])
 })
+
+
+test("keeps the connected visual journey readable and honors reduced motion", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" })
+  for (const width of [320, 390, 1440]) {
+    await page.setViewportSize({ width, height: 844 })
+    await page.goto("/")
+    const stages = page.locator("#services article svg")
+    await expect(stages).toHaveCount(3)
+    await expect(stages.first()).toBeVisible()
+    const visual = page.locator("#selected-work article").first().locator("img")
+    await expect(visual).toBeVisible()
+    await expect(visual.locator("../..")).toHaveCSS("animation-name", "none")
+    await expect(page.locator("#contact form")).toBeVisible()
+    const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)
+    expect(overflow).toBeLessThanOrEqual(1)
+  }
+})
