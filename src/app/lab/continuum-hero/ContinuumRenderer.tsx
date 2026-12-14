@@ -218,9 +218,9 @@ export default function ContinuumRenderer(){
  <canvas ref={canvas} width={960} height={600} aria-hidden="true" className="pointer-events-none absolute inset-0 -z-20 h-full w-full object-cover object-[65%_center] sm:object-center" style={{visibility:error||!ready?"hidden":"visible"}}/>
  <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 bg-[linear-gradient(90deg,rgba(3,6,9,.97),rgba(3,6,9,.76)_32%,rgba(3,6,9,.08)_100%)]"/>
  <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-t from-[#030609] via-transparent to-transparent"/>
- <header className="mx-auto flex w-[88%] max-w-[1440px] items-center justify-between gap-4 border-b border-white/10 py-7">
+ <header className="mx-auto flex w-[88%] max-w-[1440px] items-center justify-between gap-2 border-b border-white/10 py-7 sm:gap-4">
  <Link href="#top" aria-label="pascal.dev" className="inline-flex min-h-11 shrink-0 items-center text-lg font-semibold tracking-[.12em] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4">pascal<span className="text-[#8ecedc]">.</span>dev</Link>
- <nav aria-label="Main navigation" className="flex items-center gap-3 text-xs text-[#bacbd4] sm:gap-8 sm:text-sm"><Link href="#selected-work" className="inline-flex min-h-11 items-center py-3 transition-colors hover:text-white focus-visible:outline focus-visible:outline-2">Work</Link><Link href="#expertise" className="hidden min-h-11 items-center transition-colors hover:text-white focus-visible:outline focus-visible:outline-2 sm:inline-flex">Services</Link><Link href="#contact" className="inline-flex min-h-11 items-center gap-2 border-b border-[#8ecedc]/50 py-2 text-[#edf4f7] hover:border-[#8ecedc] focus-visible:outline focus-visible:outline-2">Contact <span aria-hidden="true">↗</span></Link></nav>
+ <nav aria-label="Main navigation" className="flex items-center gap-2 text-xs text-[#bacbd4] sm:gap-8 sm:text-sm"><Link href="#expertise" className="inline-flex min-h-11 min-w-11 items-center justify-center transition-colors hover:text-white focus-visible:outline focus-visible:outline-2">Services</Link><Link href="#selected-work" className="inline-flex min-h-11 min-w-11 items-center justify-center py-3 transition-colors hover:text-white focus-visible:outline focus-visible:outline-2">Work</Link><Link href="#contact" className="inline-flex min-h-11 min-w-11 items-center gap-1 border-b border-[#8ecedc]/50 py-2 text-[#edf4f7] hover:border-[#8ecedc] focus-visible:outline focus-visible:outline-2">Contact <span aria-hidden="true" className="hidden sm:inline">↗</span></Link></nav>
  </header>
  <section id="main-content" tabIndex={-1} className="mx-auto flex w-[88%] max-w-[1440px] flex-1 flex-col items-start justify-center py-20 sm:py-28">
  <p className="mb-6 text-[10px] tracking-[.24em] text-[#8ecedc]">INDEPENDENT DIGITAL STUDIO</p>
@@ -232,7 +232,7 @@ export default function ContinuumRenderer(){
  </div>
  </section>
  <footer className="mx-auto flex w-[88%] max-w-[1440px] flex-wrap items-center justify-between gap-4 border-t border-white/15 py-5 text-[9px] tracking-[.15em] text-[#a0b5bf]">
- <Link href="#selected-work" className="inline-flex min-h-11 items-center gap-3 hover:text-white focus-visible:outline focus-visible:outline-2">SCROLL TO EXPLORE <span aria-hidden="true">↓</span></Link><span>GUATEMALA / WORLDWIDE</span>
+ <Link href="#expertise" className="inline-flex min-h-11 items-center gap-3 hover:text-white focus-visible:outline focus-visible:outline-2">SCROLL TO EXPLORE <span aria-hidden="true">↓</span></Link><span>GUATEMALA / WORLDWIDE</span>
  <button type="button" disabled={!ready||!!error} aria-hidden={!ready||!!error} className="min-h-11 w-[112px] shrink-0 px-2 text-[#c5dce4] focus-visible:outline focus-visible:outline-2" style={{visibility:ready&&!error?"visible":"hidden"}} onClick={()=>setMotion(motion===0?22:0)}>{motion===0?"Play motion":"Pause motion"}</button>
  </footer>
  </div>

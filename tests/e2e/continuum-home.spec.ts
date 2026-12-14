@@ -36,3 +36,13 @@ test("makes the services and next step clear to business visitors", async ({ pag
     await expect(page.getByRole("heading", { name, exact: true })).toBeVisible()
   }
 })
+
+
+test("presents needs before examples and a clear path to contact", async ({ page }) => {
+  await page.goto("/")
+  const sections = await page.locator("main#top > div > section[id]").evaluateAll(nodes => nodes.map(node => node.id))
+  const sequence = ["expertise", "selected-work", "philosophy", "contact"]
+  expect(sections.filter(id => sequence.includes(id))).toEqual(sequence)
+  await expect(page.getByRole("link", { name: /Scroll to explore/i })).toHaveAttribute("href", "#expertise")
+  await expect(page.locator("#philosophy li h3")).toHaveText(["Talk", "Build", "Launch"])
+})

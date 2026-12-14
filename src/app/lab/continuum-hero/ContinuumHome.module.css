@@ -1,0 +1,14 @@
+/* Motion follows the visitor's scroll and never hides content. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .projectVisual {
+      animation: project-arrival linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 100%;
+    }
+    @keyframes project-arrival {
+      from { transform: translateY(12px) scale(.98); }
+      to { transform: translateY(0) scale(1); }
+    }
+  }
+}
