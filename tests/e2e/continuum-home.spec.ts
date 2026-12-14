@@ -333,3 +333,16 @@ test("a featured project can inspire a contextual inquiry without sending a mess
   await expect(link).toHaveCount(0)
   await expect(page.locator("#contact-message")).toHaveValue("I would like a similar tool for my business.")
 })
+
+
+test("mobile chapters keep a compact rhythm and a visible process path",async({page})=>{
+  await page.setViewportSize({width:390,height:844})
+  await page.emulateMedia({reducedMotion:"reduce"})
+  await page.goto("/")
+  const process=page.locator("#philosophy ol")
+  await expect(process).toHaveCSS("border-left-width","1px")
+  await expect(process.locator("li")).toHaveCount(3)
+  const section=page.locator("#selected-work")
+  await expect(section).toHaveCSS("padding-top","48px")
+  await expect(page.locator("#contact")).toHaveCSS("padding-top","56px")
+})

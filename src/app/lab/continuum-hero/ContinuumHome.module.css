@@ -185,3 +185,17 @@
 @media (prefers-reduced-motion:no-preference) {
   .navigation { transition:background-color .28s,border-color .28s; }
 }
+
+/* Optical contrast and tighter chapter rhythm, based on full-page captures. */
+.heroReadability { background:linear-gradient(90deg,rgba(3,6,9,.97),rgba(3,6,9,.76) 32%,rgba(3,6,9,.08) 100%); }
+.processNode { position:absolute; top:-4px; left:0; width:7px; height:7px; border-radius:50%; background:#8ecedc; box-shadow:0 0 12px #8ecedc; }
+@media(max-width:767px) {
+  .heroReadability { background:linear-gradient(90deg,rgba(3,6,9,.82),rgba(3,6,9,.44) 64%,rgba(3,6,9,.23)),linear-gradient(180deg,transparent 5%,rgba(3,6,9,.28) 32%,rgba(3,6,9,.22) 66%,transparent 90%); }
+  .process { gap:0; border-left:1px solid #8ecedc45; margin-left:3px; }
+  .processStep { border-top:0; padding:0 0 1.45rem 1.25rem; }
+  .processStep:last-child { padding-bottom:0; }
+  .processNode { top:.3rem; left:-4px; }
+  .processStep > p:first-of-type { margin-bottom:.35rem; }
+  .processStep h3 { font-size:1.3rem; }
+  .processStep > p:last-child { margin-top:.4rem; }
+}

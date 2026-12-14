@@ -16,28 +16,28 @@ export default function ContinuumHome(){
  <div className={styles.journey}>
  <div aria-hidden="true" className={styles.atmosphere}/>
  <div aria-hidden="true" className={styles.spine}><div data-journey-progress className={styles.spineLight}/></div>
- <section id="expertise" aria-labelledby="expertise-title" className={`${styles.chapter} mx-auto w-[88%] max-w-[1440px] scroll-mt-8 pb-20 pt-12 sm:pb-28 sm:pt-16`}>
+ <section id="expertise" aria-labelledby="expertise-title" className={`${styles.chapter} mx-auto w-[88%] max-w-[1440px] scroll-mt-8 pb-12 pt-10 sm:pb-20 sm:pt-16`}>
  <div className={styles.serviceIntro}>
  <p className="mb-5 text-[11px] font-medium tracking-[.19em] text-[#8ecedc]">02 — SERVICES</p>
  <h2 id="expertise-title" className="max-w-[28ch] text-balance text-[clamp(1.8rem,3.8vw,3.5rem)] font-medium leading-[1.04] tracking-[-.055em]">What can we do for your business<span className="text-[#8ecedc]">?</span></h2>
  </div>
  <ServiceExperience />
  </section>
- <section id="selected-work" aria-labelledby="work-title" className={`${styles.chapter} mx-auto w-[88%] max-w-[1440px] scroll-mt-8 border-t border-white/10 pb-20 pt-20 sm:pb-28 sm:pt-28`}>
+ <section id="selected-work" aria-labelledby="work-title" className={`${styles.chapter} mx-auto w-[88%] max-w-[1440px] scroll-mt-8 border-t border-white/10 pb-12 pt-12 sm:pb-20 sm:pt-20`}>
  <div className={`${styles.serviceIntro} grid items-end gap-4 lg:grid-cols-[1.6fr_1fr]`}>
  <div><p className="mb-6 text-[11px] font-medium tracking-[.19em] text-[#8ecedc]">03 — SELECTED WORK</p><h2 id="work-title" className="max-w-[22ch] text-balance text-[clamp(1.8rem,3.8vw,3.5rem)] font-medium leading-[1.02] tracking-[-.055em]">See what we build<span className="text-[#8ecedc]">.</span></h2></div>
  <p className="max-w-[34ch] text-[15px] leading-[1.75] text-[#b1c1ca] sm:text-base lg:justify-self-end">Explore real projects and see how they solve different needs.</p>
  </div>
  <ProjectExperience />
  </section>
- <section id="philosophy" aria-labelledby="philosophy-title" className={`${styles.processChapter} relative isolate border-t border-white/10 py-20 sm:py-28`}>
+ <section id="philosophy" aria-labelledby="philosophy-title" className={`${styles.processChapter} relative isolate border-t border-white/10 py-12 sm:py-20`}>
  <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_80%_100%,#172631_0%,transparent_60%)] opacity-60"/>
  <div className={`${styles.chapter} mx-auto w-[88%] max-w-[1440px]`}>
  <p className="mb-5 text-[11px] font-medium tracking-[.19em] text-[#8ecedc]">04 — HOW I WORK</p>
- <h2 id="philosophy-title" className="max-w-[19ch] text-balance text-[clamp(2.5rem,5vw,5.5rem)] font-medium leading-[1.04] tracking-[-.055em]">From your idea to launch<span className="text-[#8ecedc]">.</span></h2>
- <ol className={`${styles.process} mt-10 grid gap-6 sm:mt-14 lg:grid-cols-3 lg:gap-10`}>
+ <h2 id="philosophy-title" className="max-w-[24ch] text-balance text-[clamp(2rem,4vw,4.2rem)] font-medium leading-[1.04] tracking-[-.055em]">From your idea to launch<span className="text-[#8ecedc]">.</span></h2>
+ <ol className={`${styles.process} mt-7 grid gap-5 sm:mt-10 lg:grid-cols-3 lg:gap-10`}>
  {[["Talk","We discuss your business and what you want to improve."],["Build","I design and develop the solution, keeping you involved."],["Launch","We review the result and get it ready for people to use."]].map(([title,description],index)=><li key={title} className={`${styles.processStep} relative border-t border-white/20 pt-5`}>
- <span aria-hidden="true" className="absolute -top-[4px] left-0 h-[7px] w-[7px] rounded-full bg-[#8ecedc] shadow-[0_0_12px_#8ecedc]"/>
+ <span aria-hidden="true" className={styles.processNode}/>
  <p className="mb-3 text-[11px] tracking-[.15em] text-[#8ecedc]">{String(index+1).padStart(2,"0")}</p>
  <h3 className="text-2xl font-medium tracking-tight">{title}</h3>
  <p className="mt-3 max-w-[31ch] text-[15px] leading-relaxed text-[#b1c1ca]">{description}</p>
@@ -45,7 +45,7 @@ export default function ContinuumHome(){
  </ol>
  </div>
  </section>
- <section id="contact" aria-labelledby="contact-title" className={`${styles.chapter} ${styles.contactChapter} mx-auto w-[88%] max-w-[1440px] scroll-mt-8 border-t border-white/15 py-24 sm:py-32`}>
+ <section id="contact" aria-labelledby="contact-title" className={`${styles.chapter} ${styles.contactChapter} mx-auto w-[88%] max-w-[1440px] scroll-mt-8 border-t border-white/15 py-14 sm:py-24`}>
  <div className="grid items-start gap-10 lg:grid-cols-[1fr_1fr] lg:gap-16">
  <div><p className="mb-8 text-[11px] font-medium tracking-[.19em] text-[#8ecedc]">05 — CONTACT</p>
  <h2 id="contact-title" className="max-w-[14ch] text-balance text-[clamp(2.8rem,6vw,6rem)] font-medium leading-[1.05] tracking-[-.055em]">Let&apos;s talk about your idea<span className="text-[#8ecedc]">.</span></h2>
