@@ -1,0 +1,18 @@
+# Portfolio content review — 2026-12-14
+
+Production deployment records checked in Vercel (READY is not a browser or functionality certification). Existing project verification dates remain unchanged because no new end-to-end review was completed.
+
+| Project | Production revision | Action |
+| --- | --- | --- |
+| Mandalas | 1b50710b (December 6) | Capture current homepage and booking paths; keep historical evidence dates |
+| Nómada Fantasma | bf37ce0a (December 6) | Capture updated bilingual site |
+| GuateRaw | befa5f44 (November 12) | Recheck catalogue and booking links |
+| Nativa | 6d7201df (October 11) | Mark archived version; do not claim later artisan redesign was deployed |
+| Laundry | 25db4b17 | Recheck current public flow |
+| Taylor Warner Digital | 27b7e687 (November 6) | Include documented website with original cover; refresh screenshot |
+| Taller Caos | READY; no Git revision provided in deployment record | Include as concept, not confirmed commercial outcome |
+| Spiral Spirit Tattoo | b36d3f81 | Studio approval and artwork permission remain unresolved in README; keep out of public catalogue |
+| Simbiosis | e5387b02 | Own initiative; review final naming, contact and permission to present jointly before inclusion |
+| Open Narrative | No matching connected Vercel project | Recheck independent public website |
+
+Taylor and Taller Caos use original source images (social preview / conceptual hero), byte-identical Git blobs, rather than fabricated screenshots. Public browser access could not be established in this session. No new verified metrics or client outcomes asserted.

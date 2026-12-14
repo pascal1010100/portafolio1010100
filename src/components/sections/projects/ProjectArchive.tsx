@@ -19,8 +19,10 @@ const classification:Record<string,readonly Filter[]>={
   "not-your-money-laundry":["Automation","Applications"],
   "nomada-fantasma":["Websites","Applications"],
   "guateraw-travel":["Websites"],
+  "taylor-warner-digital":["Websites"],
+  "taller-caos":["Websites","Applications"],
 }
-const order=["mandalas-hostal","nativa-market","open-narrative","not-your-money-laundry","nomada-fantasma","guateraw-travel"]
+const order=["mandalas-hostal","taylor-warner-digital","taller-caos","nomada-fantasma","guateraw-travel","open-narrative","not-your-money-laundry","nativa-market"]
 const catalogue=[...projects].sort((a,b)=>(order.indexOf(a.slug)<0?99:order.indexOf(a.slug))-(order.indexOf(b.slug)<0?99:order.indexOf(b.slug)))
 const pad=(n:number)=>String(n).padStart(2,"0")
 

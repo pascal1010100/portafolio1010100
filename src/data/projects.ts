@@ -52,7 +52,7 @@ export const projects = [
     {
         title: "Nativa Market",
         slug: "nativa-market",
-        description: "An online store demo for browsing natural products, adding them to a cart and exploring checkout.",
+        description: "An archived version of the online store, demonstrating product browsing, cart and checkout.",
         longDescription: "Nativa Market needed a simple way to show natural products online and let customers prepare an order.",
         challenges: [
             "Make products easy to find and compare.",
@@ -66,7 +66,7 @@ export const projects = [
             "Redesigned the store with a boutique visual direction, touch carousels, complete image framing, and responsive catalogue, cart, checkout, and confirmation flows.",
             "Implemented canonicals, a dynamic sitemap, category routes, and OnlineStore, Product, Offer, and BreadcrumbList structured data, with noindex rules for private flows."
         ],
-        results: "The public demo lets visitors browse products, add them to a cart and review checkout totals. This was checked on October 11, 2026. No order or payment was submitted; the current operation of the order database and administration was not verified. The original client engagement has ended.",
+        results: "The public demo lets visitors browse products, add them to a cart and review checkout totals. This was checked on October 11, 2026. No order or payment was submitted; the current operation of the order database and administration was not verified. The original client engagement has ended; this case describes the October 2026 store version, not a current artisan-store redesign.",
         technologies: ["Next.js 16", "React 19", "TypeScript", "PostgreSQL", "Supabase", "Drizzle ORM", "Motion"],
         evidence: [
             { label: "Public Vercel demonstration", source: "Public product", supports: "The storefront and catalogue load on the Vercel URL.", url: "https://nativa-gamma.vercel.app/" },
@@ -75,7 +75,7 @@ export const projects = [
         ] satisfies ProjectEvidence[],
         verifiedAt: "2026-10-11",
         role: "Store design and development",
-        status: "Public demo · original engagement closed",
+        status: "Archived store demo · original engagement closed",
         image: "/images/nativa-market.png",
         imageAlt: "Nativa Market ecommerce storefront showing its natural-products catalogue",
         github: "",
@@ -220,4 +220,103 @@ export const projects = [
         featured: false,
         category: "Travel and bookings"
     }
+,
+{
+    title: "Taylor Warner Digital",
+    slug: "taylor-warner-digital",
+    description: "An English-language service website for a fractional project and client leadership practice.",
+    longDescription: "The practice needed a clear online introduction to its services and a direct route for potential clients to start a conversation.",
+    challenges: [
+        "Explain the offer in accessible language.",
+        "Keep the visual identity personal and professional.",
+        "Make contact straightforward."
+    ],
+    solutionSummary: "I developed a responsive commercial website with service information, a personal introduction and direct contact paths.",
+    solutions: [
+        "Structured the public site around the business offer and service navigation.",
+        "Implemented a responsive presentation using the project's own visual identity.",
+        "Connected the contact section to the documented email and Upwork destinations."
+    ],
+    results: "Vercel records a ready production deployment from November 6, 2026, with the business domain configured. The implementation and original social cover were reviewed in the repository on December 14. A fresh browser review and client outcome measurements are not part of this check.",
+    technologies: [
+        "Next.js",
+        "React",
+        "TypeScript"
+    ],
+    evidence: [
+        {
+            label: "Production deployment record",
+            source: "Private evidence",
+            supports: "Vercel lists a ready production deployment from the main branch at commit 27b7e687."
+        },
+        {
+            label: "Website implementation",
+            source: "Private evidence",
+            supports: "The repository contains the homepage and typed service and contact configuration."
+        },
+        {
+            label: "Original social cover",
+            source: "Private evidence",
+            supports: "The displayed cover is the project's existing social-sharing asset, not a current screenshot."
+        }
+    ] satisfies ProjectEvidence[],
+    verifiedAt: "2026-12-14",
+    role: "Website design and development",
+    status: "Deployed website · browser review pending",
+    image: "/images/taylor-warner-digital-cover.jpg",
+    imageAlt: "Taylor Warner Digital original social-sharing cover",
+    github: "",
+    demo: "https://taylorwarnerdigital.com/",
+    featured: false,
+    category: "Professional services website"
+},
+{
+    title: "Taller Caos",
+    slug: "taller-caos",
+    description: "An interactive concept website for an independent artisan workshop, presenting its creative process and a way to prepare a project brief.",
+    longDescription: "The design explores how to communicate the intention, material and transformation behind individual handmade pieces.",
+    challenges: [
+        "Communicate the workshop's creative process.",
+        "Present concept studies without misrepresenting them as actual finished commissions.",
+        "Make it possible to prepare an inquiry without storing personal data."
+    ],
+    solutionSummary: "I developed a visual web experience that connects the artisan process to a browser-based brief configurator.",
+    solutions: [
+        "Created a narrative around intention, material, transformation and the individual piece.",
+        "Presented clearly identified conceptual visual studies.",
+        "Implemented a client-side brief flow without an application database or authentication."
+    ],
+    results: "A ready production-target deployment is listed in Vercel. The current repository documents the concept and local brief flow. Public browser access and client approval of the final website were not verified in this review.",
+    technologies: [
+        "Next.js",
+        "React",
+        "TypeScript"
+    ],
+    evidence: [
+        {
+            label: "Deployment record",
+            source: "Private evidence",
+            supports: "Vercel lists a ready production-target deployment for Taller Caos."
+        },
+        {
+            label: "Implementation and scope",
+            source: "Private evidence",
+            supports: "The repository documents a client-side brief configurator without personal-data storage."
+        },
+        {
+            label: "Original concept image",
+            source: "Private evidence",
+            supports: "The cover is an existing visual asset from the project's own repository, not a screenshot or evidence of a finished commission."
+        }
+    ] satisfies ProjectEvidence[],
+    verifiedAt: "2026-12-14",
+    role: "Interactive website design and development",
+    status: "Design concept · deployment recorded",
+    image: "/images/taller-caos-concept.jpg",
+    imageAlt: "Original conceptual workshop image from the Taller Caos design",
+    github: "",
+    demo: "https://taller-caos.vercel.app/",
+    featured: false,
+    category: "Interactive artisan website concept"
+}
 ]
