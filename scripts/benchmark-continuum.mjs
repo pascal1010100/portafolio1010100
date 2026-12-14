@@ -113,6 +113,12 @@ try {
                 await page.goto(new URL("/projects/"+slug,urls[index]).href,{waitUntil:"load"});
                 await page.locator("[data-case-cover] img").evaluate(image=>image.decode());
                 await page.screenshot({path:"continuum-captures/"+viewport.width+"-case-"+slug+".png",fullPage:true,animations:"disabled"});
+                const journey=page.locator("[data-case-journey]");
+                if(await journey.count()){
+                  await journey.getByRole("button").nth(2).click();
+                  await journey.locator("[data-scene-step=\"2\"]").waitFor({state:"visible"});
+                  await journey.screenshot({path:"continuum-captures/"+viewport.width+"-journey-"+slug+".png",animations:"disabled"});
+                }
               }
             }
           }

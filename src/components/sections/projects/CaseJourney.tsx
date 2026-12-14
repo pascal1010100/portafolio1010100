@@ -14,16 +14,17 @@ export function CaseJourney({steps,slug,historic=false}:{steps:readonly JourneyS
  return <section className={styles.journey} aria-labelledby="case-journey-title" data-case-journey>
    <div className={styles.header}><h2 id="case-journey-title">{historic?"The original experience":"How it works"}</h2><p>Choose a step to explore</p></div>
    <ol className={styles.steps}>
-     {steps.map(([icon,title,description],i)=>{
+     {steps.map(([icon,title],i)=>{
        const Symbol=symbols[icon as keyof typeof symbols]??Compass
        return <li key={title} className={styles.step} data-journey-step>
          <button type="button" aria-pressed={active===i} onClick={()=>setActive(i)} className={styles.stepButton}>
            <motion.span className={styles.symbol} aria-hidden="true" animate={{scale:active===i?1:0.92}} transition={{duration:reduced?0:.25}}><Symbol size={25} strokeWidth={1.5}/></motion.span>
-           <div><p className={styles.index}>0{i+1}</p><h3>{title}</h3><p>{description}</p></div>
+           <span className={styles.stepTitle}><span className={styles.index}>0{i+1}</span>{title}</span>
          </button>
        </li>
      })}
    </ol>
    <CaseScene slug={slug} active={active} reduced={reduced}/>
+   <p className={styles.selectedDescription} aria-live="polite">{steps[active][2]}</p>
  </section>
 }

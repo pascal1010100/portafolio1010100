@@ -242,7 +242,7 @@ test("project cover navigation progressively enhances the native transition and 
 
 test("each interactive case journey changes its illustrative scene without navigating",async({page})=>{
  await page.emulateMedia({reducedMotion:"reduce"})
- for(const [slug,type] of [["simbiosis","network"],["mandalas-hostal","stay"],["taller-caos","matter"],["open-narrative","editor"]]){
+ for(const [slug,type] of [["simbiosis","network"],["mandalas-hostal","stay"],["taller-caos","matter"],["open-narrative","editor"],["nativa-market","store"],["not-your-money-laundry","request"],["taylor-warner-digital","services"]]){
   await page.goto("/projects/"+slug,{waitUntil:"domcontentloaded"})
   const journey=page.locator("[data-case-journey]"),scene=journey.locator("[data-case-scene]")
   await expect(scene).toHaveAttribute("data-case-scene",type)
