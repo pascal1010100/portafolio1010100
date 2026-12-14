@@ -227,8 +227,8 @@ export default function ContinuumRenderer(){
  <h1 className="max-w-[13ch] text-[clamp(2.75rem,6.5vw,6.5rem)] font-medium leading-[1.04] tracking-[-.055em]">Technology that works for your business<span className="text-[#8ecedc]">.</span></h1>
  <p className="mb-8 mt-6 max-w-[36ch] text-sm leading-relaxed text-[#b1c1ca] sm:text-base">I design and build websites, applications and digital tools to help businesses grow and simplify their daily work.</p>
  <div className="flex flex-wrap items-center gap-3 sm:gap-5">
- <Link href="#selected-work" className="inline-flex min-h-12 items-center gap-5 rounded-sm border border-white/40 px-6 py-3 text-sm transition-colors hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4">Explore projects <span aria-hidden="true">↗</span></Link>
- <Link href="#contact" className="inline-flex min-h-12 items-center gap-3 px-3 py-3 text-sm text-[#edf4f7] hover:text-[#8ecedc] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4">Let&apos;s talk <span aria-hidden="true">↗</span></Link>
+ <Link href="#selected-work" data-continuum-action className="inline-flex min-h-12 items-center gap-5 rounded-sm border border-white/40 px-6 py-3 text-sm transition-colors hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4">Explore projects <span aria-hidden="true">↗</span></Link>
+ <Link href="#contact" data-continuum-action className="inline-flex min-h-12 items-center gap-3 px-3 py-3 text-sm text-[#edf4f7] hover:text-[#8ecedc] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4">Let&apos;s talk <span aria-hidden="true">↗</span></Link>
  </div>
  </section>
  <footer className="mx-auto flex w-[88%] max-w-[1440px] flex-wrap items-center justify-between gap-4 border-t border-white/15 py-5 text-[9px] tracking-[.15em] text-[#a0b5bf]">

@@ -48,6 +48,8 @@ test("conecta cada servicio con casos relevantes y evidencia concreta", async ({
   const services = page.locator("#services")
 
   for (const expected of expectedEvidence) {
+    const tab = expected.service === "Websites and online stores" ? "Websites" : expected.service === "Custom web applications" ? "Applications" : "Automation"
+    await services.getByRole("tab", { name: tab }).click()
     const service = services.locator("article").filter({
       has: page.getByRole("heading", { name: expected.service, exact: true }),
     })
@@ -70,16 +72,15 @@ test("mantiene la evidencia usable y sin overflow en móvil", async ({ page }) =
   await page.setViewportSize({ width: 320, height: 568 })
   await page.goto("/#services")
 
-  const evidenceLinks = page.locator("#services").getByRole("link", {
-    name: /Direct online bookings|booking options|Pickup requests|Connected reservation|Online store demo|AI writing tool/,
-  })
-
-  await expect(evidenceLinks).toHaveCount(6)
-
-  for (const link of await evidenceLinks.all()) {
-    const box = await link.boundingBox()
-    expect(box).not.toBeNull()
-    expect(box!.height).toBeGreaterThanOrEqual(44)
+  for (const tab of ["Websites","Applications","Automation"]) {
+    await page.getByRole("tab",{name:tab}).click()
+    const links = page.getByRole("tabpanel").getByRole("link")
+    await expect(links).toHaveCount(2)
+    for (const link of await links.all()) {
+      const box = await link.boundingBox()
+      expect(box).not.toBeNull()
+      expect(box!.height).toBeGreaterThanOrEqual(44)
+    }
   }
 
   const dimensions = await page.evaluate(() => ({

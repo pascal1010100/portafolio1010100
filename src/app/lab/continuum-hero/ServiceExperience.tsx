@@ -1,0 +1,123 @@
+"use client"
+
+import { useId, useRef, useState } from "react"
+import type { KeyboardEvent, PointerEvent } from "react"
+import Link from "next/link"
+import { ArrowUpRight } from "lucide-react"
+import { motion, MotionConfig, useMotionValue, useSpring, useTransform, useReducedMotion } from "framer-motion"
+import type { MotionValue } from "framer-motion"
+import styles from "./ServiceExperience.module.css"
+
+const services = [
+  { tab: "Websites", title: "Reach more customers", service: "Websites and online stores", description: "Help people find you, book a service or buy online.", color: "#a0dbe8", wash: "#274653", cases: [["Mandalas Hostal: Direct online bookings", "mandalas-hostal"], ["GuateRaw Travel: Website with booking options", "guateraw-travel"]] },
+  { tab: "Applications", title: "Bring your idea to life", service: "Custom web applications", description: "Turn your idea into an application people can use.", color: "#c7b9ee", wash: "#413451", cases: [["Nativa Market: Online store demo", "nativa-market"], ["Open Narrative: AI writing tool", "open-narrative"]] },
+  { tab: "Automation", title: "Simplify your business", service: "Business tools and automation", description: "Connect your information and reduce repetitive work.", color: "#a5dcc6", wash: "#294a43", cases: [["Not Your Money Laundry: Pickup requests via WhatsApp", "not-your-money-laundry"], ["Mandalas Hostal: Connected reservation and room information", "mandalas-hostal"]] },
+] as const
+
+// A continuous family of projected 3D contours; all states share the same topology.
+// This is a lightweight SVG projection, not a second WebGL renderer.
+const spring = { stiffness: 155, damping: 25, mass: .9 }
+const rings = Array.from({length: 21}, (_, i) => i)
+function contour(ring: number, scene: number, px: number, py: number) {
+  const s = Math.max(0, Math.min(2, scene))
+  const latitude = (ring / (rings.length - 1) - .5) * Math.PI * .94
+  const c = Math.cos(latitude)
+  const bend = .55 * Math.min(s, 1)
+  const twist = Math.max(0, s - 1)
+  const ax = .38 + .22 * s + py * .22
+  const ay = -.46 + px * .30 + .24 * s
+  const points: string[] = []
+  for (let j = 0; j <= 80; j++) {
+    const t = j / 80 * Math.PI * 2
+    const wave = 1 + .10 * Math.cos(3*t + latitude*2 + s) + bend*.27*Math.cos(4*t + latitude) + twist*.18*Math.sin(2*t + latitude*3)
+    const rad = 110 * c * wave
+    const x = rad * Math.cos(t + twist*latitude*1.7) + 18*twist*Math.sin(latitude*2)
+    const y = 110 * Math.sin(latitude) * (1 - .18*bend) + 13*bend*Math.sin(t*2)
+    const z = rad * Math.sin(t + twist*latitude*1.7) * (.92 + .15*s)
+    const rx = x*Math.cos(ay) + z*Math.sin(ay)
+    const rz = -x*Math.sin(ay) + z*Math.cos(ay)
+    const ry = y*Math.cos(ax) - rz*Math.sin(ax)
+    const depth = y*Math.sin(ax) + rz*Math.cos(ax)
+    const scale = 360/(360-depth)
+    points.push((j ? "L" : "M") + (180+rx*scale).toFixed(2) + " " + (180+ry*scale).toFixed(2))
+  }
+  return points.join(" ") + " Z"
+}
+function Ring({ index, scene, x, y, color }: { index: number; scene: MotionValue<number>; x: MotionValue<number>; y: MotionValue<number>; color: MotionValue<string> }) {
+  const d = useTransform([scene,x,y], values => contour(index, values[0] as number, values[1] as number, values[2] as number))
+  return <motion.path d={d} style={{stroke:color}} fill="none" strokeWidth={index%5===0?1.2:.62} opacity={.24 + index/40} />
+}
+
+export default function ServiceExperience() {
+  const id=useId()
+  const [active, setActive] = useState(0)
+  const tabs = useRef<Array<HTMLButtonElement | null>>([])
+  const reduced = useReducedMotion()
+  const target = useMotionValue(0)
+  const targetX = useMotionValue(0)
+  const targetY = useMotionValue(0)
+  const scene = useSpring(target, spring)
+  const x = useSpring(targetX, {stiffness:120,damping:24,mass:.85})
+  const y = useSpring(targetY, {stiffness:120,damping:24,mass:.85})
+  const color = useTransform(scene,[0,1,2],services.map(s=>s.color),{clamp:true})
+  const wash = useTransform(scene,[0,1,2],services.map(s=>s.wash),{clamp:true})
+  const current = services[active]
+  function select(index:number) {
+    setActive(index)
+    target.set(index)
+    if(reduced) scene.jump(index)
+  }
+  function resetPointer(){targetX.set(0);targetY.set(0);if(reduced){x.jump(0);y.jump(0)}}
+  function point(event:PointerEvent<HTMLDivElement>) {
+    if(reduced || (event.pointerType!=="mouse" && event.buttons===0))return
+    const rect=event.currentTarget.getBoundingClientRect()
+    if(!rect.width||!rect.height)return
+    targetX.set(Math.max(-1,Math.min(1,2*(event.clientX-rect.left)/rect.width-1)))
+    targetY.set(Math.max(-1,Math.min(1,2*(event.clientY-rect.top)/rect.height-1)))
+  }
+  function keys(event:KeyboardEvent<HTMLButtonElement>, index:number) {
+    let next=index
+    if(event.key==="ArrowRight")next=(index+1)%services.length
+    else if(event.key==="ArrowLeft")next=(index+services.length-1)%services.length
+    else if(event.key==="Home")next=0
+    else if(event.key==="End")next=services.length-1
+    else return
+    event.preventDefault()
+    select(next)
+    tabs.current[next]?.focus()
+  }
+  return <MotionConfig reducedMotion="user">
+    <div id="services" className={styles.root} data-active-service={current.tab.toLowerCase()}>
+      <div role="tablist" aria-label="Explore services" className={styles.tabs}>
+        {services.map((service,index)=><motion.button key={service.tab} ref={node=>{tabs.current[index]=node}} id={id+"-tab-"+index} type="button" role="tab" aria-selected={active===index} aria-controls={id+"-panel-"+index} tabIndex={active===index?0:-1} className={styles.tab} onKeyDown={event=>keys(event,index)} onClick={()=>select(index)} whileTap={reduced?undefined:{scale:.97}}>
+          {active===index&&<motion.span aria-hidden="true" className={styles.indicator} layoutId={id+"-indicator"} transition={reduced?{duration:0}:spring}/>}
+          <span aria-hidden="true" className={styles.number}>0{index+1}</span><span>{service.tab}</span>
+        </motion.button>)}
+      </div>
+      <div className={styles.stage}>
+        <motion.div className={styles.light} style={{backgroundColor:wash}} aria-hidden="true"/>
+        <div className={styles.copy}>
+          {services.map((service,index)=><article key={service.tab} id={id+"-panel-"+index} role="tabpanel" aria-labelledby={id+"-tab-"+index} hidden={active!==index} className={styles.panel}>
+            <motion.div key={active===index?service.tab+"-active":service.tab} initial={reduced?false:{opacity:.65,y:6}} animate={{opacity:1,y:0}} transition={reduced?{duration:0}:{duration:.36,ease:[.22,1,.36,1]}}>
+              <h3>{service.title}<span aria-hidden="true">.</span></h3>
+              <h4>{service.service}</h4>
+              <p>{service.description}</p>
+              <ul aria-label={service.service+" relevant case studies"} className={styles.cases}>
+                {service.cases.map(([label,slug])=><li key={slug}><Link data-continuum-action href={"/projects/"+slug}><span>{label}</span><ArrowUpRight size={16} aria-hidden="true"/></Link></li>)}
+              </ul>
+            </motion.div>
+          </article>)}
+        </div>
+        <div className={styles.visual} data-service-visual onPointerMove={point} onPointerDown={point} onPointerLeave={resetPointer} onPointerUp={resetPointer} onPointerCancel={resetPointer} aria-hidden="true">
+          <svg viewBox="0 0 360 360" className={styles.geometry} data-service-geometry>
+            <defs><radialGradient id={id+"-halo"}><stop stopColor="#d2edf2" stopOpacity=".12"/><stop offset="1" stopColor="#0b1018" stopOpacity="0"/></radialGradient></defs>
+            <circle cx="180" cy="180" r="158" fill={"url(#"+id+"-halo)"}/>
+            <circle cx="180" cy="180" r="150" stroke="currentColor" opacity=".10" fill="none" strokeDasharray="1 7"/>
+            {rings.map(index=><Ring key={index} index={index} scene={scene} x={x} y={y} color={color}/>)}
+          </svg>
+          <motion.span style={{color}} className={styles.visualIndex}>0{active+1} / 03</motion.span>
+        </div>
+      </div>
+    </div>
+  </MotionConfig>
+}

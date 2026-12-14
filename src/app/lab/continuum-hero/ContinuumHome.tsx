@@ -8,6 +8,7 @@ const selection = [{slug:"mandalas-hostal",image:mandalas},{slug:"nativa-market"
 import ContinuumRenderer from "./ContinuumRenderer";
 import ContinuumContactForm from "./ContinuumContactForm";
 import styles from "./ContinuumHome.module.css";
+import ServiceExperience from "./ServiceExperience";
 
 export default function ContinuumHome(){
  return (
@@ -22,25 +23,7 @@ export default function ContinuumHome(){
  <p className="mb-5 text-[11px] font-medium tracking-[.19em] text-[#8ecedc]">02 — SERVICES</p>
  <h2 id="expertise-title" className="max-w-[19ch] text-balance text-[clamp(2.5rem,5vw,5.5rem)] font-medium leading-[1.04] tracking-[-.055em]">What can we do for your business<span className="text-[#8ecedc]">?</span></h2>
  </div>
- <div id="services" className={`${styles.serviceField} grid scroll-mt-8 border-y border-white/15 lg:grid-cols-3 lg:divide-x lg:divide-white/15`}>
- {[
- {title:"Reach more customers",service:"Websites and online stores",cases:[["Mandalas Hostal: Direct online bookings","mandalas-hostal"],["GuateRaw Travel: Website with booking options","guateraw-travel"]],description:"Help people find you, book a service or buy online.",symbol:"reach"},
- {title:"Bring your idea to life",service:"Custom web applications",cases:[["Nativa Market: Online store demo","nativa-market"],["Open Narrative: AI writing tool","open-narrative"]],description:"Turn your idea into an application people can use.",symbol:"build"},
- {title:"Simplify your business",service:"Business tools and automation",cases:[["Not Your Money Laundry: Pickup requests via WhatsApp","not-your-money-laundry"],["Mandalas Hostal: Connected reservation and room information","mandalas-hostal"]],description:"Connect your information and reduce repetitive work.",symbol:"connect"}
- ].map((capability,index)=><article key={capability.title} className={`${styles.service} group relative flex min-w-0 flex-col border-b border-white/15 py-7 last:border-b-0 sm:py-10 lg:border-b-0 lg:px-8 lg:first:pl-0 lg:last:pr-0`}>
- <div className={styles.serviceStage} aria-hidden="true">
- <span className={styles.serviceIndex}>{String(index+1).padStart(2,"0")}</span>
- <div className={styles.orbit}/>
- <svg aria-hidden="true" viewBox="0 0 64 36" className={styles.serviceSymbol} fill="none" stroke="currentColor" strokeWidth="1.1">
- {capability.symbol==="reach"?<><circle cx="32" cy="18" r="6"/><circle cx="32" cy="18" r="13" opacity=".65"/><path d="M32 0v5M32 31v5M12 18H3M52 18h9M19 5l4 4M45 31l-4-4M19 31l4-4M45 5l-4 4"/></>:capability.symbol==="build"?<><path d="m32 3 19 10v14L32 35 13 27V13Z M13 13l19 10 19-10M32 23v12"/><path d="m22 8 19 10" opacity=".55"/></>:<><path d="M9 18h17m12 0h17M32 7v5m0 12v5"/><rect x="26" y="12" width="12" height="12" rx="2"/><circle cx="7" cy="18" r="2"/><circle cx="57" cy="18" r="2"/><circle cx="32" cy="5" r="2"/><circle cx="32" cy="31" r="2"/></>}
- </svg>
- </div>
- <h3 className="max-w-[18ch] text-[clamp(1.65rem,2.6vw,2.5rem)] font-medium leading-[1.12] tracking-[-.035em]">{capability.title}</h3>
- <h4 className="mt-3 text-sm font-medium text-[#c5dce4]">{capability.service}</h4>
- <p className="mb-5 mt-2 max-w-[36ch] text-[15px] leading-relaxed text-[#b1c1ca]">{capability.description}</p>
- <ul aria-label={`${capability.service} relevant case studies`} className="mt-auto divide-y divide-white/10 border-t border-white/10">{capability.cases.map(([label,slug])=><li key={slug}><Link href={`/projects/${slug}`} className="flex min-h-11 items-center justify-between gap-3 py-2 text-sm leading-relaxed text-[#b1c1ca] hover:text-white focus-visible:outline focus-visible:outline-2"><span>{label}</span><span aria-hidden="true" className="shrink-0 text-[#8ecedc]">↗</span></Link></li>)}</ul>
- </article>)}
- </div>
+ <ServiceExperience />
  </section>
  <section id="selected-work" aria-labelledby="work-title" className={`${styles.chapter} mx-auto w-[88%] max-w-[1440px] scroll-mt-8 border-t border-white/10 pb-20 pt-20 sm:pb-28 sm:pt-28`}>
  <div className="mb-12 grid items-end gap-6 sm:mb-16 lg:grid-cols-[1.6fr_1fr]">
@@ -87,7 +70,7 @@ export default function ContinuumHome(){
  <div><p className="mb-8 text-[11px] font-medium tracking-[.19em] text-[#8ecedc]">05 — CONTACT</p>
  <h2 id="contact-title" className="max-w-[14ch] text-balance text-[clamp(2.8rem,6vw,6rem)] font-medium leading-[1.05] tracking-[-.055em]">Let&apos;s talk about your idea<span className="text-[#8ecedc]">.</span></h2>
  <p className="mb-7 mt-6 max-w-[38ch] text-base leading-relaxed text-[#b1c1ca]">No technical plan needed. Tell me what you want to do.</p>
- <a href="https://wa.me/50242900009" target="_blank" rel="noopener noreferrer" className="inline-flex min-h-12 items-center gap-8 border-b border-[#8ecedc] py-3 text-lg hover:text-[#8ecedc] focus-visible:outline focus-visible:outline-2">Chat on WhatsApp <span aria-hidden="true">↗</span></a>
+ <a href="https://wa.me/50242900009" target="_blank" rel="noopener noreferrer" data-continuum-action className="inline-flex min-h-12 items-center gap-8 border-b border-[#8ecedc] py-3 text-lg hover:text-[#8ecedc] focus-visible:outline focus-visible:outline-2">Chat on WhatsApp <span aria-hidden="true">↗</span></a>
  <p className="mt-4 text-xs text-[#a0b5bf]">WhatsApp: <a href="https://wa.me/50242900009" className="underline underline-offset-4">+502 4290 0009</a>.</p></div>
  <div className={styles.contactPanel}><ContinuumContactForm /></div>
  </div>

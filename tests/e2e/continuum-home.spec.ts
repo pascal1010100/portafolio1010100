@@ -32,7 +32,8 @@ test("prepares an inquiry without sending it automatically", async ({ page }) =>
 test("makes the services and next step clear to business visitors", async ({ page }) => {
   await page.goto("/")
   await expect(page.getByRole("link", { name: "Let's talk" })).toHaveAttribute("href", "#contact")
-  for (const name of ["Reach more customers", "Bring your idea to life", "Simplify your business"]) {
+  for (const [tab,name] of [["Websites","Reach more customers"],["Applications","Bring your idea to life"],["Automation","Simplify your business"]]) {
+    await page.getByRole("tab", {name:tab}).click()
     await expect(page.getByRole("heading", { name, exact: true })).toBeVisible()
   }
 })
@@ -53,8 +54,8 @@ test("keeps the connected visual journey readable and honors reduced motion", as
   for (const width of [320, 390, 1440]) {
     await page.setViewportSize({ width, height: 844 })
     await page.goto("/")
-    const stages = page.locator("#services article svg")
-    await expect(stages).toHaveCount(3)
+    const stages = page.locator("[data-service-geometry]")
+    await expect(stages).toHaveCount(1)
     await expect(stages.first()).toBeVisible()
     const visual = page.locator("#selected-work article").first().locator("img")
     await expect(visual).toBeVisible()
@@ -64,4 +65,22 @@ test("keeps the connected visual journey readable and honors reduced motion", as
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)
     expect(overflow).toBeLessThanOrEqual(1)
   }
+})
+
+
+test("transforms the same geometry across service states and supports keyboard", async ({page})=>{
+  await page.goto("/#services")
+  const geometry=page.locator("[data-service-geometry]")
+  await expect(geometry).toBeVisible()
+  const path=geometry.locator("path").nth(5)
+  const initial=await path.getAttribute("d")
+  await page.getByRole("tab",{name:"Applications"}).click()
+  await expect(page.getByRole("tab",{name:"Applications"})).toHaveAttribute("aria-selected","true")
+  await expect.poll(()=>path.getAttribute("d")).not.toBe(initial)
+  await expect(geometry).toHaveCount(1)
+  await page.getByRole("tab",{name:"Applications"}).press("ArrowRight")
+  await expect(page.getByRole("tab",{name:"Automation"})).toBeFocused()
+  await expect(page.getByRole("heading",{name:"Simplify your business",exact:true})).toBeVisible()
+  await page.getByRole("tab",{name:"Automation"}).press("Home")
+  await expect(page.getByRole("tab",{name:"Websites"})).toHaveAttribute("aria-selected","true")
 })
