@@ -60,7 +60,7 @@ try {
             for(const name of ["Applications","Automation","Websites"]){
               const button=tabs.getByRole("tab",{name,exact:true});
               await page.evaluate(()=>{
-                const path=document.querySelector("[data-service-geometry] path:nth-of-type(6)");
+                const path=document.querySelectorAll("[data-service-contour]")[5];
                 if(!path)throw new Error("Missing persistent contour");
                 let clicked=null,first=null,previous=null,lastChange=null;
                 const gaps=[];

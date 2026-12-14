@@ -72,7 +72,7 @@ test("transforms the same geometry across service states and supports keyboard",
   await page.goto("/#services")
   const geometry=page.locator("[data-service-geometry]")
   await expect(geometry).toBeVisible()
-  const path=geometry.locator("path").nth(5)
+  const path=geometry.locator("[data-service-contour]").nth(5)
   const initial=await path.getAttribute("d")
   await page.getByRole("tab",{name:"Applications"}).click()
   await expect(page.getByRole("tab",{name:"Applications"})).toHaveAttribute("aria-selected","true")
@@ -91,7 +91,7 @@ test("responds to pointer movement without changing the selected service", async
   await page.goto("/#services")
   const visual=page.locator("[data-service-visual]")
   await visual.scrollIntoViewIfNeeded()
-  const path=visual.locator("path").nth(8)
+  const path=visual.locator("[data-service-contour]").nth(8)
   const before=await path.getAttribute("d")
   const box=await visual.boundingBox()
   expect(box).not.toBeNull()
@@ -190,4 +190,15 @@ test("keeps a single chapter navigation in reach throughout the journey",async({
   await page.getByRole("link",{name:"pascal.dev"}).click()
   await expect(page).toHaveURL(/#top$/)
   await expect(nav.locator("[aria-current]")).toHaveCount(0)
+})
+
+
+test("keeps illuminated and rear contours in one persistent object",async({page})=>{
+  await page.goto("/#services")
+  const geometry=page.locator("[data-service-geometry]")
+  await expect(geometry.locator("[data-service-contour]")).toHaveCount(17)
+  await expect(geometry.locator("[data-service-front]")).toHaveCount(17)
+  await page.getByRole("tab",{name:"Automation"}).click()
+  await expect(geometry).toHaveCount(1)
+  await expect(geometry.locator("[data-service-front]").nth(8)).toHaveAttribute("d",/M/)
 })

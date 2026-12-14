@@ -41,3 +41,8 @@
   .stage { margin-top:0; }
   .light { mask-image:radial-gradient(ellipse at 50% 28%,#000,transparent 75%); }
 }
+
+/* Soft optical volume, instead of a uniform wireframe on a hard halo. */
+.geometry { width:min(100%,34rem); }
+.light { opacity:.48; }
+@media(max-width:767px) { .visual { aspect-ratio:1.4; } .geometry { width:min(90%,21rem); } }

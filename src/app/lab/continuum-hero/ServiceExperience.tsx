@@ -41,6 +41,9 @@ function contour(ring: number, scene: number, px: number, py: number) {
   const turn=twist*l.latitude*1.7
   const sinTurn=Math.sin(turn),cosTurn=Math.cos(turn)
   const points: string[] = []
+  const front: string[] = []
+  let previous: {x:number;y:number;depth:number}|undefined
+  const pair=(x:number,y:number)=>x.toFixed(1)+" "+y.toFixed(1)
   for (const p of samples) {
     const wave = 1 + .10*(p.cos3*cosPhase-p.sin3*sinPhase) + bend*.27*(p.cos4*l.cos-p.sin4*l.sin) + twist*.18*(p.sin2*l.cos3+p.cos2*l.sin3)
     const rad = 110*l.cos*wave
@@ -52,13 +55,33 @@ function contour(ring: number, scene: number, px: number, py: number) {
     const ry = y*cosX-rz*sinX
     const depth = y*sinX+rz*cosX
     const scale = 360/(360-depth)
-    points.push((points.length ? "L" : "M") + (180+rx*scale).toFixed(1) + " " + (180+ry*scale).toFixed(1))
+    const sx=180+rx*scale,sy=180+ry*scale
+    points.push((points.length ? "L" : "M")+pair(sx,sy))
+    // Approximate front-facing contours by camera-space depth, interpolating
+    // the crossing to avoid a bright segment suddenly appearing.
+    if(previous){
+      if(previous.depth>=0 && depth>=0){
+        front.push("L"+pair(sx,sy))
+      }else if(previous.depth<0 && depth>=0){
+        const u=previous.depth/(previous.depth-depth)
+        front.push("M"+pair(previous.x+(sx-previous.x)*u,previous.y+(sy-previous.y)*u),"L"+pair(sx,sy))
+      }else if(previous.depth>=0 && depth<0){
+        const u=previous.depth/(previous.depth-depth)
+        front.push("L"+pair(previous.x+(sx-previous.x)*u,previous.y+(sy-previous.y)*u))
+      }
+    }else if(depth>=0){front.push("M"+pair(sx,sy))}
+    previous={x:sx,y:sy,depth}
   }
-  return points.join(" ") + " Z"
+  return {full:points.join(" ")+" Z",front:front.join(" ")}
 }
 function Ring({ index, scene, x, y, material }: { index: number; scene: MotionValue<number>; x: MotionValue<number>; y: MotionValue<number>; material: string }) {
-  const d = useTransform([scene,x,y], values => contour(index, values[0] as number, values[1] as number, values[2] as number))
-  return <motion.path d={d} stroke={material} fill="none" strokeWidth={index%5===0?1.25:.72} opacity={.48 + index/40} />
+  const paths = useTransform([scene,x,y], values => contour(index, values[0] as number, values[1] as number, values[2] as number))
+  const d=useTransform(paths,value=>value.full)
+  const face=useTransform(paths,value=>value.front)
+  return <>
+    <motion.path data-service-contour d={d} stroke="currentColor" strokeOpacity={.24} fill={material} fillOpacity={.027} strokeWidth={.65}/>
+    <motion.path data-service-front d={face} stroke={material} fill="none" strokeLinecap="round" strokeLinejoin="round" strokeWidth={index%4===0?1.8:1.1} opacity={.78}/>
+  </>
 }
 
 export default function ServiceExperience() {
@@ -126,16 +149,17 @@ export default function ServiceExperience() {
         <div className={styles.visual} data-service-visual onPointerMove={point} onPointerDown={point} onPointerLeave={resetPointer} onPointerUp={resetPointer} onPointerCancel={resetPointer} aria-hidden="true">
           <motion.svg viewBox="0 0 360 360" className={styles.geometry} style={{color}} data-service-geometry>
             <defs>
-              <radialGradient id={id+"-halo"} cx="40%" cy="38%" r="62%"><stop stopColor="currentColor" stopOpacity=".19"/><stop offset=".6" stopColor="currentColor" stopOpacity=".055"/><stop offset="1" stopColor="#0b1018" stopOpacity="0"/></radialGradient>
+              <radialGradient id={id+"-halo"} cx="50%" cy="50%" r="50%"><stop stopColor="currentColor" stopOpacity=".13"/><stop offset=".6" stopColor="currentColor" stopOpacity=".045"/><stop offset="1" stopColor="currentColor" stopOpacity="0"/></radialGradient>
+              <radialGradient id={id+"-reflection"}><stop stopColor="currentColor" stopOpacity=".22"/><stop offset="1" stopColor="currentColor" stopOpacity="0"/></radialGradient>
               <linearGradient id={id+"-material"} gradientUnits="userSpaceOnUse" x1="76" y1="46" x2="266" y2="310">
                 <stop stopColor="#f0f9fc" stopOpacity=".95"/>
-                <stop offset=".28" stopColor="currentColor" stopOpacity=".95"/>
-                <stop offset=".62" stopColor="currentColor" stopOpacity=".52"/>
-                <stop offset="1" stopColor="currentColor" stopOpacity=".16"/>
+                <stop offset=".28" stopColor="currentColor" stopOpacity="1"/>
+                <stop offset=".62" stopColor="currentColor" stopOpacity=".8"/>
+                <stop offset="1" stopColor="currentColor" stopOpacity=".32"/>
               </linearGradient>
             </defs>
             <circle cx="180" cy="180" r="158" fill={"url(#"+id+"-halo)"}/>
-            <circle cx="180" cy="180" r="150" stroke="currentColor" opacity=".10" fill="none" strokeDasharray="1 7"/>
+            <ellipse cx="180" cy="319" rx="94" ry="13" fill={"url(#"+id+"-reflection)"}/>
             {rings.map(index=><Ring key={index} index={index} scene={scene} x={x} y={y} material={"url(#"+id+"-material)"}/>)}
           </motion.svg>
           <motion.span style={{color}} className={styles.visualIndex}>0{active+1} / 03</motion.span>
