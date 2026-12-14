@@ -30,3 +30,6 @@ Six desktop captures imported byte-for-byte from reviewed artifact 16763523632 u
 
 ## Gallery revision
 Simbiosis added as an independent initiative with its original hero artwork (source blob 996323f5013f98d2fb6bd7281b41a837d6b1e6e7), not a screenshot. Source and deployment record checked; public visual review remains pending. Spiral Spirit Tattoo stays outside public catalogue pending studio approval and artwork permissions. Archive now uses a stage-first layout and horizontal project image rail instead of a vertical text index.
+
+## Curated covers
+The curated review artifact 16768242063 contains fourteen desktop/mobile screenshots. The actual Simbiosis and Taller Caos heroes and Taylor services section were selected after inspecting all fourteen. All three imported JPEGs match the artifact Git blob hashes exactly. Taylor's about-section capture is misaligned and was not selected; its video hero remains unsuitable for automated capture. No changes to the source websites were made.

@@ -92,3 +92,7 @@
 .screenBottom{border-bottom:0;}
 @media(max-width:767px){.stage{display:flex;flex-direction:column;align-items:stretch;gap:0;}.screenTop{order:0;}.visual{order:1;}.screenBottom{order:2;}.copy{order:3;padding-top:.5rem;}.copy h2{font-size:clamp(1.9rem,8vw,2.85rem);margin:.4rem 0 .7rem;}.actions{margin-top:.85rem;}.tabs{gap:.5rem;}.tab{flex-basis:135px;}.projectAtmosphere{inset:-3%;filter:blur(25px);}.explorer{gap:1rem;}.intro{gap:.35rem;}.intro h1{font-size:2.4rem;}.lead{font-size:.82rem;}.archive{padding-top:.75rem;}}
 @media(prefers-reduced-motion:reduce){.tabs{scroll-behavior:auto;}}
+
+/* Keep the actual screenshot intact, including the composition edges. */
+.image{object-fit:contain;object-position:center;}
+.thumbImage{object-fit:contain;background:#09131c;}

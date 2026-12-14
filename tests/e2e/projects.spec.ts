@@ -151,7 +151,7 @@ test("archive uses one interactive project stage and supports keyboard navigatio
     await index.getByRole("tab",{name:"Mandalas Hostal"}).press("ArrowRight")
     await expect(index.getByRole("tab",{name:"Taylor Warner Digital"})).toBeFocused()
     await expect(page.locator("[data-archive-stage]")).toHaveAttribute("data-project","taylor-warner-digital")
-    await expect(page.getByRole("img",{name:/Taylor Warner Digital original/})).toBeVisible()
+    await expect(page.getByRole("img",{name:/Taylor Warner Digital current services/})).toBeVisible()
     await page.getByRole("button",{name:"Next project"}).click()
     await expect(page.locator("[data-archive-stage]")).toHaveAttribute("data-project","taller-caos")
     await expect(page.locator("[data-archive-stage]")).toHaveCount(1)

@@ -238,7 +238,7 @@ export const projects = [
         "Implemented a responsive presentation using the project's own visual identity.",
         "Connected the contact section to the documented email and Upwork destinations."
     ],
-    results: "Vercel records a ready production deployment from November 6, 2026, with the business domain configured. The implementation and original social cover were reviewed in the repository on December 14. Both desktop and mobile homepages loaded on December 14. The automated browser encountered a YouTube verification screen in the embedded video; the original social cover is retained. No client outcome measurements were performed.",
+    results: "Vercel records a ready production deployment from November 6, 2026, with the business domain configured. The implementation and original social cover were reviewed in the repository on December 14. Both desktop and mobile homepages loaded on December 14. The automated browser encountered a YouTube verification screen in the embedded video; the current services section is used as the cover instead of the blocked video. No client outcome measurements were performed.",
     technologies: [
         "Next.js",
         "React",
@@ -256,16 +256,16 @@ export const projects = [
             supports: "The repository contains the homepage and typed service and contact configuration."
         },
         {
-            label: "Original social cover",
+            label: "Current services capture",
             source: "Private evidence",
-            supports: "The displayed cover is the project's existing social-sharing asset, not a current screenshot."
+            supports: "The displayed cover is a browser screenshot of the live services section on December 14."
         }
     ] satisfies ProjectEvidence[],
     verifiedAt: "2026-12-14",
     role: "Website design and development",
     status: "Public website · video check pending",
-    image: "/images/taylor-warner-digital-cover.jpg",
-    imageAlt: "Taylor Warner Digital original social-sharing cover",
+    image: "/images/review-2026-12-14/taylor-services.jpg",
+    imageAlt: "Taylor Warner Digital current services page with its cream and green visual identity",
     github: "",
     demo: "https://taylorwarnerdigital.com/",
     featured: false,
@@ -313,8 +313,8 @@ export const projects = [
     verifiedAt: "2026-12-14",
     role: "Interactive website design and development",
     status: "Design concept · deployment recorded",
-    image: "/images/review-2026-12-14/taller-caos.jpg",
-    imageAlt: "Taller Caos public concept website presenting its artisan manifesto",
+    image: "/images/review-2026-12-14/taller-caos-hero.jpg",
+    imageAlt: "Taller Caos concept website hero, La materia se rebela, with its workshop atmosphere",
     github: "",
     demo: "https://taller-caos.vercel.app/",
     featured: false,
@@ -337,7 +337,7 @@ export const projects = [
         "Structured the consulting and technology offers around business needs.",
         "Implemented an interactive experience using Astro, TypeScript and CSS."
     ],
-    results: "A ready production deployment is recorded in Vercel and the main source contains the Simbiosis commercial experience. The image is the project's original generative hero artwork, not a browser screenshot. This is an independent initiative, not a claim of client results.",
+    results: "A ready production deployment is recorded in Vercel and the main source contains the Simbiosis commercial experience. The public homepage loaded in desktop and mobile Chromium on December 14; the cover now shows the actual website hero. This is an independent initiative, not a claim of client results.",
     technologies: [
         "Astro",
         "TypeScript",
@@ -356,16 +356,16 @@ export const projects = [
             supports: "Main source documents consulting, technology, and the interactive solution explorer."
         },
         {
-            label: "Original generative artwork",
+            label: "Current website capture",
             source: "Private evidence",
-            supports: "The displayed hero image is byte-identical to the source project's own visual asset."
+            supports: "The displayed image is an unchanged desktop browser screenshot of the published website."
         }
     ] satisfies ProjectEvidence[],
     verifiedAt: "2026-12-14",
     role: "Interactive experience design and web development",
     status: "Independent initiative · deployed",
-    image: "/images/simbiosis-hero.webp",
-    imageAlt: "Simbiosis original generative hero artwork",
+    image: "/images/review-2026-12-14/simbiosis-hero.jpg",
+    imageAlt: "Simbiosis website hero with its generative network and commercial introduction",
     github: "",
     demo: "https://carolina-jose.vercel.app/",
     featured: false,
