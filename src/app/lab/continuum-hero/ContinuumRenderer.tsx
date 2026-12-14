@@ -3,6 +3,8 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { useContinuumExperience } from "./ContinuumExperience";
 import styles from "./ContinuumHome.module.css";
+import { serviceThemes } from "./serviceThemes";
+import type { CSSProperties } from "react";
 
 const fragment = `precision highp float;
 uniform vec2 res;
@@ -82,7 +84,9 @@ gl_FragColor=vec4(pow(col,vec3(.4545)),1.);
 export default function ContinuumRenderer(){
  const canvas=useRef<HTMLCanvasElement>(null);
  const params=useRef({motion:22,depth:55,color:72});
- const {playing,reduced,toggle}=useContinuumExperience();
+ const {playing,reduced,toggle,activeService,setActiveService}=useContinuumExperience();
+ const [previewService,setPreviewService]=useState<number|null>(null);
+ const accent=serviceThemes[previewService??activeService].color;
  const motion=playing?22:0;
  const gesture=useRef({x:0,y:0});
  const [error,setError]=useState("");
@@ -221,17 +225,18 @@ export default function ContinuumRenderer(){
  };
  },[]);
  return (
- <div data-continuum-hero className={`${styles.heroScene} relative isolate flex min-h-[calc(100svh-72px)] flex-col overflow-hidden text-[#edf4f7]`}
+ <div data-continuum-hero style={{"--hero-service-accent":accent} as CSSProperties} className={`${styles.heroScene} relative isolate flex min-h-[calc(100svh-72px)] flex-col overflow-hidden text-[#edf4f7]`}
  onPointerMove={event=>{if(!playing||event.pointerType!=="mouse")return;const rect=event.currentTarget.getBoundingClientRect();gesture.current={x:Math.max(-1,Math.min(1,2*(event.clientX-rect.left)/rect.width-1)),y:Math.max(-1,Math.min(1,2*(event.clientY-rect.top)/rect.height-1))};}}
  onPointerLeave={()=>{gesture.current={x:0,y:0};}}>
  <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-30 bg-[#030609]" style={{backgroundImage:"radial-gradient(ellipse at 85% 62%, #263d50 0%, transparent 48%), radial-gradient(ellipse at 72% 30%, #36334b 0%, transparent 42%), linear-gradient(125deg, #030609 35%, #13232e 68%, #080e18 100%)"}}/>
  <canvas ref={canvas} width={960} height={600} aria-hidden="true" className="pointer-events-none absolute inset-0 -z-20 h-full w-full object-cover object-[65%_center] sm:object-center" style={{visibility:error||!ready?"hidden":"visible"}}/>
+ <div aria-hidden="true" className={styles.heroServiceLight}/>
  <div aria-hidden="true" className={`${styles.heroReadability} pointer-events-none absolute inset-0 -z-10`}/>
  <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-t from-[#0a141d] via-transparent to-transparent"/>
  <section id="main-content" tabIndex={-1} className="mx-auto flex w-[88%] max-w-[1440px] flex-1 flex-col items-start justify-center py-20 sm:py-28">
  <p className="mb-6 text-[10px] tracking-[.24em] text-[#8ecedc]">INDEPENDENT DIGITAL STUDIO</p>
  <h1 className="max-w-[13ch] text-[clamp(2.75rem,6.5vw,6.5rem)] font-medium leading-[1.04] tracking-[-.055em]">Technology that works for your business<span className="text-[#8ecedc]">.</span></h1>
- <p className="mb-8 mt-6 max-w-[36ch] text-sm leading-relaxed text-[#b1c1ca] sm:text-base">Websites, custom applications, automation and AI integration. Built to help your business grow and make everyday work easier.</p>
+ <p className="mb-8 mt-6 max-w-[38ch] text-sm leading-relaxed text-[#b1c1ca] sm:text-base">{serviceThemes.map((service,index)=><span key={service.tab}><Link href="#services" data-hero-service={service.tab} className={styles.heroServiceLink} style={{"--service-link-accent":service.color} as CSSProperties} onPointerEnter={event=>{if(event.pointerType==="mouse")setPreviewService(index)}} onPointerLeave={()=>setPreviewService(null)} onFocus={()=>setPreviewService(index)} onBlur={()=>setPreviewService(null)} onClick={event=>{if(!event.metaKey&&!event.ctrlKey&&!event.shiftKey&&!event.altKey){setActiveService(index);setPreviewService(null)}}}>{service.hero}</Link>{index===0||index===1?", ":index===2?" and ":". "}</span>)}Built to help your business grow and make everyday work easier.</p>
  <div className="flex flex-wrap items-center gap-3 sm:gap-5">
  <Link href="#selected-work" data-continuum-action="primary" className="inline-flex min-h-12 items-center gap-5 px-6 py-3 text-sm">Explore projects <span aria-hidden="true" data-continuum-icon>↗</span></Link>
  <Link href="#contact" data-continuum-action="secondary" className="inline-flex min-h-12 items-center gap-3 px-5 py-3 text-sm">Let&apos;s talk <span aria-hidden="true" data-continuum-icon>↗</span></Link>

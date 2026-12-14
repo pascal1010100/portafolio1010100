@@ -1,6 +1,6 @@
 "use client"
 
-import { useEffect, useId, useRef, useState } from "react"
+import { useEffect, useId, useRef } from "react"
 import type { KeyboardEvent, PointerEvent } from "react"
 import Link from "next/link"
 import { ArrowUpRight } from "lucide-react"
@@ -8,12 +8,13 @@ import { motion, MotionConfig, useMotionValue, useSpring, useTransform } from "f
 import SemanticServiceScene from "./SemanticServiceScene"
 import styles from "./ServiceExperience.module.css"
 import { useContinuumExperience } from "./ContinuumExperience"
+import { serviceThemes } from "./serviceThemes"
 
 const services = [
-  { tab: "Websites", title: "Reach more customers", service: "Websites and online stores", description: "Help people find you, book a service or buy online.", color: "#a0dbe8", wash: "#274653", cases: [["Mandalas Hostal: Direct online bookings", "mandalas-hostal"], ["GuateRaw Travel: Website with booking options", "guateraw-travel"]] },
-  { tab: "Applications", title: "Bring your idea to life", service: "Custom web applications", description: "Create a tool that fits the way your business and customers work.", color: "#c7b9ee", wash: "#413451", cases: [["Nativa Market: Online store demo", "nativa-market"], ["Open Narrative: AI writing tool", "open-narrative"]] },
-  { tab: "Automation", title: "Simplify your business", service: "Business tools and automation", description: "Connect your information and reduce repetitive work.", color: "#a5dcc6", wash: "#294a43", cases: [["Not Your Money Laundry: Pickup requests via WhatsApp", "not-your-money-laundry"], ["Mandalas Hostal: Connected reservation and room information", "mandalas-hostal"]] },
-  { tab: "AI Integration", title: "Bring intelligence to your business", service: "AI assistants and integrations", description: "Integrate AI with your business information to answer customer questions and help your team work.", color: "#b2c8ff", wash: "#303e60", cases: [["Open Narrative: AI-powered writing assistant", "open-narrative"]] },
+  { ...serviceThemes[0], title: "Reach more customers", service: "Websites and online stores", description: "Help people find you, book a service or buy online.", cases: [["Mandalas Hostal: Direct online bookings", "mandalas-hostal"], ["GuateRaw Travel: Website with booking options", "guateraw-travel"]] },
+  { ...serviceThemes[1], title: "Bring your idea to life", service: "Custom web applications", description: "Create a tool that fits the way your business and customers work.", cases: [["Nativa Market: Online store demo", "nativa-market"], ["Open Narrative: AI writing tool", "open-narrative"]] },
+  { ...serviceThemes[2], title: "Simplify your business", service: "Business tools and automation", description: "Connect your information and reduce repetitive work.", cases: [["Not Your Money Laundry: Pickup requests via WhatsApp", "not-your-money-laundry"], ["Mandalas Hostal: Connected reservation and room information", "mandalas-hostal"]] },
+  { ...serviceThemes[3], title: "Bring intelligence to your business", service: "AI assistants and integrations", description: "Integrate AI with your business information to answer customer questions and help your team work.", cases: [["Open Narrative: AI-powered writing assistant", "open-narrative"]] },
 ] as const
 
 const spring = { type:"spring", stiffness:155,damping:25,mass:.9 } as const
@@ -21,11 +22,10 @@ const sceneSpring = { stiffness:205,damping:29,mass:.85,restDelta:.002,restSpeed
 
 export default function ServiceExperience() {
   const id=useId()
-  const [active, setActive] = useState(0)
   const tabs = useRef<Array<HTMLButtonElement | null>>([])
-  const {playing,chooseInquiry} = useContinuumExperience()
+  const {playing,chooseInquiry,activeService:active,setActiveService} = useContinuumExperience()
   const reduced = !playing
-  const target = useMotionValue(0)
+  const target = useMotionValue(active)
   const targetX = useMotionValue(0)
   const targetY = useMotionValue(0)
   const scene = useSpring(target, sceneSpring)
@@ -35,10 +35,11 @@ export default function ServiceExperience() {
   const rotateY=useTransform(x,[-1,1],[-9,9])
   const color = useTransform(scene,services.map((_,index)=>index),services.map<string>(s=>s.color),{clamp:true})
   const wash = useTransform(scene,services.map((_,index)=>index),services.map<string>(s=>s.wash),{clamp:true})
+  useEffect(()=>{target.set(active);if(reduced)scene.jump(active)},[active,target,scene,reduced])
   useEffect(()=>{if(reduced){scene.jump(active);targetX.set(0);targetY.set(0);x.jump(0);y.jump(0)}},[reduced,active,scene,targetX,targetY,x,y])
   const current = services[active]
   function select(index:number) {
-    setActive(index)
+    setActiveService(index)
     target.set(index)
     if(reduced) scene.jump(index)
   }

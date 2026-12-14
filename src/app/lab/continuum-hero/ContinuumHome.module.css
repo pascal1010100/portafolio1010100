@@ -199,3 +199,9 @@
   .processStep h3 { font-size:1.3rem; }
   .processStep > p:last-child { margin-top:.4rem; }
 }
+
+/* The reflective hero shares the same service light as the chapter below. */
+.heroServiceLight { position:absolute; inset:0; z-index:-19; pointer-events:none; background:radial-gradient(ellipse at 78% 58%,color-mix(in srgb,var(--hero-service-accent) 19%,transparent),transparent 59%); mix-blend-mode:screen; transition:background-color .3s; }
+.heroServiceLink { color:#d6e6ee; text-decoration:underline; text-decoration-color:color-mix(in srgb,var(--service-link-accent) 45%,transparent); text-underline-offset:.25em; text-decoration-thickness:1px; }
+.heroServiceLink:hover,.heroServiceLink:focus-visible { color:var(--service-link-accent); text-decoration-color:currentColor; }
+.heroServiceLink:focus-visible { outline:2px solid var(--service-link-accent); outline-offset:3px; border-radius:2px; }

@@ -346,3 +346,19 @@ test("mobile chapters keep a compact rhythm and a visible process path",async({p
   await expect(section).toHaveCSS("padding-top","48px")
   await expect(page.locator("#contact")).toHaveCSS("padding-top","56px")
 })
+
+
+test("hero service links open the corresponding scene without starting an inquiry",async({page})=>{
+  await page.emulateMedia({reducedMotion:"reduce"})
+  await page.setViewportSize({width:390,height:844})
+  await page.goto("/")
+  const hero=page.locator("#main-content")
+  const services=page.locator("#services")
+  for(const name of ["AI Integration","Automation","Applications","Websites"]){
+    await hero.locator("[data-hero-service]").filter({hasText:new RegExp(name==="Applications"?"custom applications":name,"i")}).click()
+    await expect(page).toHaveURL(/#services$/)
+    await expect(services.getByRole("tab",{name,exact:true})).toHaveAttribute("aria-selected","true")
+    await expect(page.locator("#contact-project")).toHaveValue("")
+    await page.getByRole("link",{name:"pascal.dev",exact:true}).click()
+  }
+})
