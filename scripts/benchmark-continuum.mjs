@@ -109,6 +109,11 @@ try {
               await page.getByRole("tablist",{name:"Project index"}).getByRole("tab",{name:"Open Narrative",exact:true}).click();
               await page.locator("[data-archive-stage] [data-cover-active=true] img, [data-archive-stage] img[data-cover-active=true]").evaluate(image=>image.decode());
               await page.screenshot({path:"continuum-captures/"+viewport.width+"-archive-ai.png",fullPage:true,animations:"disabled"});
+              for(const slug of ["simbiosis","taller-caos","taylor-warner-digital"]){
+                await page.goto(new URL("/projects/"+slug,urls[index]).href,{waitUntil:"load"});
+                await page.locator("[data-case-cover] img").evaluate(image=>image.decode());
+                await page.screenshot({path:"continuum-captures/"+viewport.width+"-case-"+slug+".png",fullPage:true,animations:"disabled"});
+              }
             }
           }
         }finally{await context.close();}

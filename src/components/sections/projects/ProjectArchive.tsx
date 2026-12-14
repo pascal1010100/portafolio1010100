@@ -9,6 +9,7 @@ import { AnimatePresence, motion, useIsPresent, useMotionValue, useSpring, useTr
 import { projects } from "@/data/projects"
 import { serviceThemes } from "@/app/lab/continuum-hero/serviceThemes"
 import styles from "./ProjectArchive.module.css"
+import { projectLight } from "./projectLight"
 
 const filters=["All","Websites","Applications","Automation","AI Integration"] as const
 type Filter=typeof filters[number]
@@ -28,11 +29,7 @@ const catalogue=[...projects].sort((a,b)=>(order.indexOf(a.slug)<0?99:order.inde
 const pad=(n:number)=>String(n).padStart(2,"0")
 const coverSizes="(min-width:1024px) 64vw, 88vw"
 // Optical accents selected from the individual project palettes, not service categories.
-const projectLight:Record<string,string>={
- "mandalas-hostal":"#a2c9df","taylor-warner-digital":"#c3b1a0","taller-caos":"#c5a37e",
- "simbiosis":"#b5d8c5","nomada-fantasma":"#91b5f0","guateraw-travel":"#e2c6a0",
- "open-narrative":"#b2c8ff","not-your-money-laundry":"#c2d6ec","nativa-market":"#a5dcc6",
-}
+
 function Cover({project,reduced}:{project:typeof projects[number];reduced:boolean}){
  const present=useIsPresent()
  return <motion.div className={styles.coverLayer} data-cover-active={present?"true":"false"} aria-hidden={!present}

@@ -208,3 +208,15 @@ test("touch gestures navigate projects without opening a case or consuming verti
   await expect(stage).toHaveAttribute("data-project","mandalas-hostal")
  }finally{await context.close()}
 })
+
+
+test("case studies share the gallery visual language and preserve the full project image",async({page})=>{
+ for(const width of [390,1440]){
+  await page.setViewportSize({width,height:900})
+  await page.goto("/projects/simbiosis")
+  const cover=page.locator("[data-case-cover]")
+  await expect(cover.getByRole("img",{name:/Simbiosis website hero/})).toHaveCSS("object-fit","contain")
+  await expect(page.getByRole("heading",{level:1,name:"Simbiosis"})).toBeVisible()
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth)).toBe(true)
+ }
+})
