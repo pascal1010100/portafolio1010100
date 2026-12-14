@@ -1,0 +1,215 @@
+
+.journey {
+  position: relative;
+  isolation: isolate;
+  --continuum-light: #8ecedc;
+  --continuum-violet: #9e97ca;
+}
+.atmosphere {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 56% 15% at 88% 2%, rgba(65,100,125,.24), transparent 75%),
+    radial-gradient(ellipse 65% 18% at 5% 34%, rgba(58,91,117,.15), transparent 75%),
+    radial-gradient(ellipse 65% 16% at 95% 66%, rgba(76,64,110,.17), transparent 75%),
+    radial-gradient(ellipse 80% 15% at 22% 98%, rgba(64,119,136,.15), transparent 80%);
+}
+.spine {
+  position: absolute;
+  z-index: -1;
+  top: 0;
+  bottom: 0;
+  left: max(2.8%, calc((100% - 1500px) / 2));
+  width: 1px;
+  pointer-events: none;
+  background: linear-gradient(transparent, rgba(142,206,220,.18) 4%, rgba(158,151,202,.17) 80%, transparent);
+}
+.spineLight {
+  position: absolute;
+  inset: 0;
+  transform-origin: top;
+  background: linear-gradient(to bottom, rgba(142,206,220,.44), rgba(158,151,202,.23), rgba(142,206,220,.48));
+}
+.chapter { position: relative; }
+.chapter::before {
+  content: "";
+  position: absolute;
+  top: 5.35rem;
+  left: calc(-3.45% - 3px);
+  width: 7px;
+  height: 7px;
+  border: 1px solid rgba(142,206,220,.65);
+  border-radius: 50%;
+  background: #101d25;
+  box-shadow: 0 0 16px rgba(142,206,220,.45);
+  pointer-events: none;
+}
+.processChapter { background: linear-gradient(90deg, transparent, rgba(84,105,151,.06), transparent); }
+.process { position: relative; }
+.processStep { isolation: isolate; }
+.contactChapter { isolation: isolate; }
+.contactPanel {
+  position: relative;
+  min-width: 0;
+  padding: clamp(1rem, 3vw, 2rem);
+  border: 1px solid rgba(142,206,220,.19);
+  border-radius: .4rem;
+  background: linear-gradient(140deg, rgba(142,206,220,.065), rgba(3,6,9,.72) 55%, rgba(158,151,202,.035));
+}
+.contactPanel::before {
+  content: "";
+  position: absolute;
+  top: -1px;
+  left: 8%;
+  right: 8%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(142,206,220,.7), transparent);
+  pointer-events: none;
+}
+@media (max-width: 639px) {
+  .spine { left: 2.8%; }
+  .chapter::before { top: 5.2rem; left: calc(-3.6% - 2px); width: 5px; height: 5px; }
+  .contactPanel { padding: 1rem; }
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .spineLight {
+      animation: spine-progress linear both;
+      animation-timeline: scroll(root block);
+    }
+    @keyframes spine-progress { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+  }
+}
+
+
+/* One interaction language, adapted to each control's function. */
+.portfolio {
+  --control-ink: #e5f4f8;
+  --control-accent: #a0dbe8;
+  --control-ease: cubic-bezier(.22,1,.36,1);
+}
+.portfolio :global([data-continuum-action]) {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+.portfolio :global([data-continuum-action="primary"]),
+.portfolio :global([data-continuum-action="secondary"]) {
+  position: relative;
+  isolation: isolate;
+  border-radius: 999px;
+  min-height: 48px;
+  border: 1px solid rgba(160,219,232,.42);
+  color: var(--control-ink);
+  background: linear-gradient(135deg,rgba(91,145,165,.24),rgba(12,24,33,.9));
+}
+.portfolio :global([data-continuum-action="primary"]) {
+  box-shadow: inset 0 1px 0 rgba(220,250,255,.16);
+}
+.portfolio :global([data-continuum-action="secondary"]) {
+  border-color: rgba(160,219,232,.16);
+  background: rgba(14,25,33,.35);
+}
+.portfolio :global([data-continuum-action="nav"]) {
+  border: 1px solid transparent;
+  border-radius: 999px;
+  padding-inline: .38rem;
+}
+.portfolio :global([data-continuum-action]:focus-visible) {
+  outline: 2px solid var(--control-accent);
+  outline-offset: 4px;
+}
+@media (hover: hover) {
+  .portfolio :global([data-continuum-action="primary"]:hover),
+  .portfolio :global([data-continuum-action="secondary"]:hover) {
+    color: #f5fcff;
+    border-color: var(--control-accent);
+    background-color: #263e49;
+  }
+  .portfolio :global([data-continuum-action="nav"]:hover),
+  .portfolio :global([data-continuum-action="nav"]:focus-visible) {
+    color: #edf4f7;
+    border-color: rgba(160,219,232,.25);
+    background-color: rgba(160,219,232,.07);
+  }
+  .portfolio :global([data-continuum-action="quiet"]:hover) { color: var(--control-accent); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .portfolio :global([data-continuum-action]:not([data-continuum-action="tab"]):not([data-continuum-action="project"])) {
+    transition: transform .38s var(--control-ease), background-color .25s, border-color .25s, color .25s;
+  }
+  .portfolio :global([data-continuum-action]:not([data-continuum-action="tab"]):not([data-continuum-action="project"]):not(:disabled):active) {
+    transform: scale(.965);
+    transition-duration: .11s;
+  }
+  .portfolio :global([data-continuum-icon]) { transition: transform .38s var(--control-ease); }
+  .portfolio :global([data-continuum-action]:focus-visible [data-continuum-icon]) { transform: translate(2px,-2px); }
+  @media (hover: hover) {
+    .portfolio :global([data-continuum-action]:hover [data-continuum-icon]) { transform: translate(2px,-2px); }
+  }
+}
+
+/* Both chapters share an optical field. WebGL stays scoped to the hero and
+   suspends offscreen rather than competing with the interactive service object. */
+.portfolio { background: #030609; }
+.heroScene { background: #030609; }
+.atmosphere {
+  background:
+    linear-gradient(180deg,#0a141d 0,rgba(10,20,29,.78) 8rem,transparent 39rem),
+    radial-gradient(ellipse 64% 22% at 75% 5%,rgba(65,100,125,.25),transparent 75%),
+    radial-gradient(ellipse 65% 16% at 95% 66%,rgba(76,64,110,.14),transparent 75%);
+}
+.serviceIntro { margin-bottom: clamp(1.5rem,3vw,2.8rem); }
+.portfolio[data-experience-motion="still"] *,
+.portfolio[data-experience-motion="still"] *::before,
+.portfolio[data-experience-motion="still"] *::after {
+  animation: none !important;
+  transition: none !important;
+}
+
+/* Keep navigation in reach across the entire experience without duplicating links. */
+.navigationSpace { height:72px; }
+.navigation { position:fixed; top:0; left:0; right:0; z-index:30; height:72px; background:#080f17; border-bottom:1px solid rgba(160,219,232,.10); }
+.navigation[data-scrolled="true"] { background:#0b151e; border-bottom-color:rgba(160,219,232,.22); }
+.navigationInner { display:flex; align-items:center; justify-content:space-between; gap:.5rem; width:88%; max-width:1440px; height:100%; margin-inline:auto; }
+.brand { display:inline-flex; align-items:center; min-height:44px; flex-shrink:0; font-size:clamp(.95rem,2vw,1.15rem); font-weight:600; letter-spacing:.08em; color:#edf4f7; }
+.brand span { color:#a0dbe8; }
+.navigationLinks { display:flex; align-items:center; gap:clamp(.15rem,1vw,1rem); font-size:clamp(.75rem,1.5vw,.9rem); }
+.navigationLink { display:inline-flex; justify-content:center; align-items:center; min-height:44px; min-width:44px; color:#bacbd4; white-space:nowrap; }
+.portfolio .navigationLink[aria-current="location"] { color:#f0f9fc; background:#263e49; border-color:rgba(160,219,232,.5); }
+.portfolio :global(section[id]), .portfolio :global(#services) { scroll-margin-top:90px; }
+.portfolio :global([id^="contact-"]) { scroll-margin-top:90px; }
+.portfolio :global([data-continuum-action="tab"]) { scroll-margin-top:90px; }
+@media (max-width:400px) { .navigationInner { width:92%; } .navigationLinks { gap:0; } }
+@media (prefers-reduced-motion:no-preference) {
+  .navigation { transition:background-color .28s,border-color .28s; }
+}
+
+/* Optical contrast and tighter chapter rhythm, based on full-page captures. */
+.heroReadability { background:linear-gradient(90deg,rgba(3,6,9,.97),rgba(3,6,9,.76) 32%,rgba(3,6,9,.08) 100%); }
+.processNode { position:absolute; top:-4px; left:0; width:7px; height:7px; border-radius:50%; background:#8ecedc; box-shadow:0 0 12px #8ecedc; }
+@media(max-width:767px) {
+  .heroReadability { background:linear-gradient(90deg,rgba(3,6,9,.82),rgba(3,6,9,.44) 64%,rgba(3,6,9,.23)),linear-gradient(180deg,transparent 5%,rgba(3,6,9,.28) 32%,rgba(3,6,9,.22) 66%,transparent 90%); }
+  .process { gap:0; border-left:1px solid #8ecedc45; margin-left:3px; }
+  .processStep { border-top:0; padding:0 0 1.45rem 1.25rem; }
+  .processStep:last-child { padding-bottom:0; }
+  .processNode { top:.3rem; left:-4px; }
+  .processStep > p:first-of-type { margin-bottom:.35rem; }
+  .processStep h3 { font-size:1.3rem; }
+  .processStep > p:last-child { margin-top:.4rem; }
+}
+
+/* The reflective hero shares the same service light as the chapter below. */
+.heroServiceLight { position:absolute; inset:0; z-index:-19; pointer-events:none; background:radial-gradient(ellipse at 78% 58%,color-mix(in srgb,var(--hero-service-accent) 19%,transparent),transparent 59%); mix-blend-mode:screen; transition:background-color .3s; }
+.heroServiceLink { color:#d6e6ee; text-decoration:underline; text-decoration-color:color-mix(in srgb,var(--service-link-accent) 45%,transparent); text-underline-offset:.25em; text-decoration-thickness:1px; }
+.heroServiceLink:hover,.heroServiceLink:focus-visible { color:var(--service-link-accent); text-decoration-color:currentColor; }
+.heroServiceLink:focus-visible { outline:2px solid var(--service-link-accent); outline-offset:3px; border-radius:2px; }
+
+.portfolio .navigationLink[aria-current="page"]{color:#f0f9fc;background:#263e49;border-color:rgba(160,219,232,.5);}
+.submenuToggle{display:none;place-items:center;width:44px;height:44px;flex-shrink:0;border:1px solid #33444c;border-radius:50%;color:#edf4f7;}
+.submenu{position:absolute;top:72px;left:0;right:0;display:grid;padding:.65rem 6% 1rem;background:#0b151e;border-bottom:1px solid #33444c;box-shadow:0 12px 24px #0006;}
+.submenu a{display:flex;align-items:center;min-height:44px;color:#c7d6de;padding:0 .8rem;}
+.submenu a[aria-current="page"]{text-decoration:underline;text-underline-offset:.3em;color:#edf4f7;}
+@media(max-width:767px){.submenuToggle{display:grid;}.navigationInner:has(.submenuToggle){width:96%;gap:.2rem;}.navigationInner:has(.submenuToggle) .navigationLinks{gap:0;}.navigationInner:has(.submenuToggle) .navigationLink{padding-inline:.24rem;min-width:0;}.navigationInner:has(.submenuToggle) .brand{font-size:.88rem;letter-spacing:.03em;}}
+@media(max-width:360px){.navigationInner:has(.submenuToggle) .navigationLinks{font-size:.68rem;}.navigationInner:has(.submenuToggle) .submenuToggle{width:40px;}}

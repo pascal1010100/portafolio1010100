@@ -4,6 +4,8 @@ test("distinguishes public evidence from private records and names the supported
   await page.goto("/projects/nativa-market")
 
   const evidence = page.getByRole("complementary", { name: "Project details" })
+  await expect(evidence.locator("details")).not.toHaveAttribute("open","")
+  await evidence.locator("summary").click()
   await expect(evidence.getByRole("heading", { name: "Evidence links and records" })).toBeVisible()
   await expect(evidence.getByText(/Public items open their source/)).toBeVisible()
 

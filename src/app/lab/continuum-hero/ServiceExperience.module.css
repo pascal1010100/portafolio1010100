@@ -1,0 +1,73 @@
+.root { position: relative; min-width:0; scroll-margin-top:2rem; isolation:isolate; }
+.tabs { position:relative; z-index:2; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); width:min(100%,42rem); padding:4px; gap:4px; margin:0 auto; border:1px solid #33444c; border-radius:999px; background:#0c141b; }
+.tab { position:relative; isolation:isolate; min-width:0; min-height:48px; display:flex; align-items:center; justify-content:center; gap:.5rem; border-radius:999px; color:#b0bec8; font-size:clamp(.7rem,1.4vw,.95rem); font-weight:500; padding:.35rem .25rem; touch-action:manipulation; }
+.tab[aria-selected=true] { color:#f0f8fa; }
+.tab:focus-visible { outline:2px solid #a0dbe8; outline-offset:3px; }
+.indicator { position:absolute; inset:0; z-index:-1; border-radius:inherit; border:1px solid #52717d; background:linear-gradient(130deg,#263e49,#18252f); }
+.number { color:#a0dbe8; font-size:.65rem; font-variant-numeric:tabular-nums; }
+.stage { position:relative; isolation:isolate; min-height:28rem; display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.1fr); align-items:center; margin-top:1.5rem; border-block:1px solid rgba(164,201,218,.15); overflow:hidden; }
+.light { position:absolute; z-index:-1; inset:0; opacity:.78; mask-image:radial-gradient(ellipse at 70% 50%,#000,transparent 72%); pointer-events:none; }
+.copy { min-width:0; padding:clamp(1rem,4vw,4rem) 0; }
+.panel h3 { max-width:14ch; font-size:clamp(2rem,4.6vw,4.5rem); line-height:1.04; letter-spacing:-.055em; font-weight:500; text-wrap:balance; }
+.panel h3 span { color:#a0dbe8; }
+.panel h4 { margin-top:1.2rem; color:#d1e3e8; font-size:1rem; font-weight:500; }
+.panel p { margin-top:.5rem; max-width:34ch; color:#b1c1ca; font-size:.95rem; line-height:1.65; }
+.cases { margin-top:1.4rem; max-width:28rem; border-top:1px solid #ffffff20; }
+.cases li { border-bottom:1px solid #ffffff15; }
+.cases a { display:flex; align-items:center; justify-content:space-between; gap:.75rem; min-height:48px; padding:.55rem 0; color:#c3d5dc; font-size:.83rem; line-height:1.45; }
+.cases a:hover { color:#fff; }
+.cases a:focus-visible { outline:2px solid #a0dbe8; outline-offset:2px; }
+.cases svg { flex-shrink:0; color:#a0dbe8; }
+.visual { position:relative; min-width:0; display:grid; place-items:center; touch-action:pan-y; aspect-ratio:1.1; color:#a0dbe8; }
+.geometry { display:block; width:min(100%,32rem); height:auto; pointer-events:none; }
+@media(max-width:767px) { .stage { grid-template-columns:minmax(0,1fr); min-height:0; margin-top:.8rem; } .visual { grid-row:1; aspect-ratio:1.6; } .geometry { width:min(80%,19rem); } .light { mask-image:radial-gradient(ellipse at 50% 28%,#000,transparent 75%); } .copy { padding:0 0 1.6rem; } .panel h3 { max-width:18ch; } .number { display:none; } }
+@media(prefers-reduced-motion:no-preference) { .tab { transition:color .25s; } .tab:hover { color:#fff; } }
+
+/* Overlay the panels in normal grid sizing so every state reserves the same space. */
+.copy { display:grid; grid-template-columns:minmax(0,1fr); align-items:start; }
+.panel { grid-area:1 / 1; min-width:0; }
+.panel[hidden] { display:block; visibility:hidden; pointer-events:none; }
+.tab { -webkit-tap-highlight-color:transparent; }
+.tab[aria-selected=true] .number { color:#d8f5ff; }
+@media (prefers-reduced-motion:no-preference) { .tab { transition:color .2s, background-color .2s; } .tab:not([aria-selected=true]):hover { background-color:#ffffff09; } }
+
+.indicator { background: linear-gradient(150deg,rgba(235,250,255,.09),transparent 55%); box-shadow: inset 0 1px 0 rgba(235,250,255,.14); }
+.geometry { overflow:visible; }
+
+.stage { border-block:0; margin-top:0; overflow:clip; }
+.light { opacity:.64; mask-image:radial-gradient(ellipse at 74% 48%,#000,transparent 68%); }
+@media(max-width:767px) {
+  .stage { margin-top:0; }
+  .light { mask-image:radial-gradient(ellipse at 50% 28%,#000,transparent 75%); }
+}
+
+/* Soft optical volume, instead of a uniform wireframe on a hard halo. */
+.geometry { width:min(100%,34rem); }
+.light { opacity:.48; }
+@media(max-width:767px) { .visual { aspect-ratio:1.4; } .geometry { width:min(90%,21rem); } }
+
+/* A single semantic stage: readable silhouettes, material and connected motion. */
+.geometry { width:min(100%,36rem); overflow:visible; }
+.sceneLabel { font: 500 14px system-ui,sans-serif; text-anchor:middle; fill:#d4e6ed; letter-spacing:.02em; }
+@media(max-width:767px) { .visual { aspect-ratio:1.3; } .geometry { width:min(100%,25rem); } }
+
+.sceneEyebrow { font: 500 10px system-ui,sans-serif; text-anchor:middle; letter-spacing:.12em; fill:#a9c5cf; }
+
+/* Four service states, with legible labels even at narrow widths. */
+.tabs { grid-template-columns:repeat(4,minmax(0,1fr)); width:min(100%,52rem); }
+.serviceContact { display:inline-flex; align-items:center; gap:.65rem; padding:.65rem 1rem; margin-top:1rem; font-size:.85rem; }
+@media(max-width:480px) { .tabs { grid-template-columns:repeat(2,minmax(0,1fr)); border-radius:1.25rem; } .tab { font-size:.85rem; } }
+
+/* Let the illustration carry the meaning without overlapping index labels. */
+@media(max-width:767px) {
+  .visual { aspect-ratio:1.3; margin-block:.65rem .8rem; }
+  .sceneLabel { font-size:15px; }
+  .sceneEyebrow { font-size:11px; letter-spacing:.08em; }
+  .copy { padding-bottom:1rem; }
+  .panel h3 { font-size:clamp(1.8rem,6.8vw,2.25rem); }
+  .serviceContact { max-width:100%; }
+}
+
+/* One perspective camera for every semantic scene; pointer stays on the stable parent. */
+.spatialStage { display:grid; width:100%; min-width:0; place-items:center; transform-origin:center; }
+@media(prefers-reduced-motion:reduce) { .spatialStage { transform:none !important; } }

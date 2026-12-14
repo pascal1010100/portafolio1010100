@@ -25,7 +25,7 @@ test("permite navegar por la portada en móvil", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 })
   await page.goto("/")
   const navigation = page.getByRole("navigation", { name: "Main navigation" })
-  for (const [name, id] of [["Work", "selected-work"], ["Contact", "contact"]]) {
+  for (const [name, id] of [["Services", "expertise"], ["Work", "selected-work"], ["Contact", "contact"]]) {
     await navigation.getByRole("link", { name, exact: true }).click()
     await expect(page).toHaveURL(new RegExp("#" + id + "$"))
     await expect(page.locator("#" + id)).toBeVisible()
@@ -50,7 +50,7 @@ test("muestra un foco consistente en los campos del formulario de contacto", asy
   const fields = [
     page.getByRole("textbox", { name: /Name.*required/ }),
     page.getByRole("textbox", { name: "What do you need help with?" }),
-    page.getByRole("textbox", { name: /Tell me about the problem.*required/ }),
+    page.getByRole("textbox", { name: /Tell me about your idea.*required/ }),
   ]
 
   for (const field of fields) {

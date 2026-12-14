@@ -1,10 +1,15 @@
 "use client";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
+import { useContinuumExperience } from "./ContinuumExperience";
+import styles from "./ContinuumHome.module.css";
+import { serviceThemes } from "./serviceThemes";
+import type { CSSProperties } from "react";
 
 const fragment = `precision highp float;
 uniform vec2 res;
 uniform float t,amp,iri;
+uniform vec2 gesture;
 float water(vec2 p){
 vec2 q=p;
 q.x+=.65*sin(p.y*.64+t*.28);
@@ -37,8 +42,8 @@ return c;
 }
 void main(){
 vec2 p=(gl_FragCoord.xy/res-.5)*vec2(res.x/res.y,1.);
-vec3 ro=vec3(.5,2.7,-5.8);
-vec3 rd=normalize(vec3(p.x*.92,-.49+p.y*.72,1.));
+vec3 ro=vec3(.5+gesture.x*.35,2.7+gesture.y*.12,-5.8);
+vec3 rd=normalize(vec3(p.x*.92+gesture.x*.045,-.49+p.y*.72+gesture.y*.025,1.));
 float lo=max(0.,(ro.y-amp-.001)/(-rd.y));
 float end=(ro.y+amp+.001)/(-rd.y);
 float start=lo,hi=lo;
@@ -79,7 +84,11 @@ gl_FragColor=vec4(pow(col,vec3(.4545)),1.);
 export default function ContinuumRenderer(){
  const canvas=useRef<HTMLCanvasElement>(null);
  const params=useRef({motion:22,depth:55,color:72});
- const [motion,setMotion]=useState(22);
+ const {playing,reduced,toggle,activeService,setActiveService}=useContinuumExperience();
+ const [previewService,setPreviewService]=useState<number|null>(null);
+ const accent=serviceThemes[previewService??activeService].color;
+ const motion=playing?22:0;
+ const gesture=useRef({x:0,y:0});
  const [error,setError]=useState("");
  const [ready,setReady]=useState(false);
  const wake=useRef<()=>void>(()=>{});
@@ -106,7 +115,7 @@ export default function ContinuumRenderer(){
  const observer=new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;sync();});
  observer.observe(c);
  const preference=window.matchMedia("(prefers-reduced-motion: reduce)");
- const onPreference=(event:MediaQueryListEvent)=>{if(event.matches){params.current.motion=0;setMotion(0);sync();}};
+ const onPreference=(event:MediaQueryListEvent)=>{if(event.matches){params.current.motion=0;sync();}};
  preference.addEventListener("change",onPreference);
  const onVisibility=()=>sync();
  document.addEventListener("visibilitychange",onVisibility);
@@ -148,9 +157,10 @@ export default function ContinuumRenderer(){
  gl.bindBuffer(gl.ARRAY_BUFFER,buffer);
  gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);
  const p=gl.getAttribLocation(pr,"p");gl.enableVertexAttribArray(p);gl.vertexAttribPointer(p,2,gl.FLOAT,false,0,0);
- const u={res:gl.getUniformLocation(pr,"res"),t:gl.getUniformLocation(pr,"t"),amp:gl.getUniformLocation(pr,"amp"),iri:gl.getUniformLocation(pr,"iri")};
+ const u={res:gl.getUniformLocation(pr,"res"),t:gl.getUniformLocation(pr,"t"),amp:gl.getUniformLocation(pr,"amp"),iri:gl.getUniformLocation(pr,"iri"),gesture:gl.getUniformLocation(pr,"gesture")};
  gl.viewport(0,0,c.width,c.height);gl.uniform2f(u.res,c.width,c.height);
  let t=0,last=0,lastDraw=0;
+ let gx=0,gy=0;
  let hasPresented=false;
  let previousDepth=-1,previousColor=-1;
  const frameInterval=1000/30;
@@ -172,7 +182,7 @@ export default function ContinuumRenderer(){
  gl!.uniform2f(u.res,width,height);
  }
 
- if(window.matchMedia("(prefers-reduced-motion: reduce)").matches){params.current.motion=0;setMotion(0);}
+ if(window.matchMedia("(prefers-reduced-motion: reduce)").matches){params.current.motion=0;}
  function frame(now:number){
  raf=0;
  if(disposed||!visible||document.hidden)return;
@@ -180,12 +190,14 @@ export default function ContinuumRenderer(){
  const dt=last?Math.min(.08,(now-last)/1000):0;
  last=now;
  t+=dt*v.motion/100*2;
+ const response=1-Math.exp(-9*dt);
+ if(v.motion>0){gx+=(gesture.current.x-gx)*response;gy+=(gesture.current.y-gy)*response;}
  const changed=v.depth!==previousDepth||v.color!==previousColor;
  if(!lastDraw||changed||(v.motion>0&&now-lastDraw>=frameInterval-1)){
  if(v.motion>0)adapt(now);
  lastDraw=now;
  previousDepth=v.depth;previousColor=v.color;
- gl!.uniform1f(u.t,t);gl!.uniform1f(u.amp,v.depth/100);gl!.uniform1f(u.iri,v.color/100);
+ gl!.uniform1f(u.t,t);gl!.uniform1f(u.amp,v.depth/100);gl!.uniform1f(u.iri,v.color/100);gl!.uniform2f(u.gesture,gx,gy);
  gl!.drawArrays(gl!.TRIANGLE_STRIP,0,4);
  if(!hasPresented){hasPresented=true;setReady(true);}
  }
@@ -213,24 +225,26 @@ export default function ContinuumRenderer(){
  };
  },[]);
  return (
- <div className="relative isolate flex min-h-[100svh] flex-col overflow-hidden bg-[#030609] text-[#edf4f7]">
+ <div data-continuum-hero style={{"--hero-service-accent":accent} as CSSProperties} className={`${styles.heroScene} relative isolate flex min-h-[calc(100svh-72px)] flex-col overflow-hidden text-[#edf4f7]`}
+ onPointerMove={event=>{if(!playing||event.pointerType!=="mouse")return;const rect=event.currentTarget.getBoundingClientRect();gesture.current={x:Math.max(-1,Math.min(1,2*(event.clientX-rect.left)/rect.width-1)),y:Math.max(-1,Math.min(1,2*(event.clientY-rect.top)/rect.height-1))};}}
+ onPointerLeave={()=>{gesture.current={x:0,y:0};}}>
  <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-30 bg-[#030609]" style={{backgroundImage:"radial-gradient(ellipse at 85% 62%, #263d50 0%, transparent 48%), radial-gradient(ellipse at 72% 30%, #36334b 0%, transparent 42%), linear-gradient(125deg, #030609 35%, #13232e 68%, #080e18 100%)"}}/>
  <canvas ref={canvas} width={960} height={600} aria-hidden="true" className="pointer-events-none absolute inset-0 -z-20 h-full w-full object-cover object-[65%_center] sm:object-center" style={{visibility:error||!ready?"hidden":"visible"}}/>
- <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 bg-[linear-gradient(90deg,rgba(3,6,9,.97),rgba(3,6,9,.76)_32%,rgba(3,6,9,.08)_100%)]"/>
- <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-t from-[#030609] via-transparent to-transparent"/>
- <header className="mx-auto flex w-[88%] max-w-[1440px] items-center justify-between gap-4 border-b border-white/10 py-7">
- <Link href="#top" aria-label="pascal.dev" className="inline-flex min-h-11 shrink-0 items-center text-lg font-semibold tracking-[.12em] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4">pascal<span className="text-[#8ecedc]">.</span>dev</Link>
- <nav aria-label="Main navigation" className="flex items-center gap-3 text-xs text-[#bacbd4] sm:gap-8 sm:text-sm"><Link href="#selected-work" className="inline-flex min-h-11 items-center py-3 transition-colors hover:text-white focus-visible:outline focus-visible:outline-2">Work</Link><Link href="#expertise" className="hidden min-h-11 items-center transition-colors hover:text-white focus-visible:outline focus-visible:outline-2 sm:inline-flex">Expertise</Link><Link href="#contact" className="inline-flex min-h-11 items-center gap-2 border-b border-[#8ecedc]/50 py-2 text-[#edf4f7] hover:border-[#8ecedc] focus-visible:outline focus-visible:outline-2">Contact <span aria-hidden="true">↗</span></Link></nav>
- </header>
+ <div aria-hidden="true" className={styles.heroServiceLight}/>
+ <div aria-hidden="true" className={`${styles.heroReadability} pointer-events-none absolute inset-0 -z-10`}/>
+ <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-t from-[#0a141d] via-transparent to-transparent"/>
  <section id="main-content" tabIndex={-1} className="mx-auto flex w-[88%] max-w-[1440px] flex-1 flex-col items-start justify-center py-20 sm:py-28">
  <p className="mb-6 text-[10px] tracking-[.24em] text-[#8ecedc]">INDEPENDENT DIGITAL STUDIO</p>
- <h1 className="max-w-[13ch] text-[clamp(2.75rem,6.5vw,6.5rem)] font-medium leading-[1.04] tracking-[-.055em]">Digital experiences with intention<span className="text-[#8ecedc]">.</span></h1>
- <p className="mb-8 mt-6 max-w-[36ch] text-sm leading-relaxed text-[#b1c1ca] sm:text-base">Thoughtful design. Precise engineering. Digital products built to make a difference.</p>
- <Link href="#selected-work" className="inline-flex min-h-12 items-center gap-5 rounded-sm border border-white/40 px-6 py-3 text-sm transition-colors hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4">Explore selected work <span aria-hidden="true">↗</span></Link>
+ <h1 className="max-w-[13ch] text-[clamp(2.75rem,6.5vw,6.5rem)] font-medium leading-[1.04] tracking-[-.055em]">Technology that works for your business<span className="text-[#8ecedc]">.</span></h1>
+ <p className="mb-8 mt-6 max-w-[38ch] text-sm leading-relaxed text-[#b1c1ca] sm:text-base">{serviceThemes.map((service,index)=><span key={service.tab}><Link href="#services" data-hero-service={service.tab} className={styles.heroServiceLink} style={{"--service-link-accent":service.color} as CSSProperties} onPointerEnter={event=>{if(event.pointerType==="mouse")setPreviewService(index)}} onPointerLeave={()=>setPreviewService(null)} onFocus={()=>setPreviewService(index)} onBlur={()=>setPreviewService(null)} onClick={event=>{if(!event.metaKey&&!event.ctrlKey&&!event.shiftKey&&!event.altKey){setActiveService(index);setPreviewService(null)}}}>{service.hero}</Link>{index===0||index===1?", ":index===2?" and ":". "}</span>)}Built to help your business grow and make everyday work easier.</p>
+ <div className="flex flex-wrap items-center gap-3 sm:gap-5">
+ <Link href="#selected-work" data-continuum-action="primary" className="inline-flex min-h-12 items-center gap-5 px-6 py-3 text-sm">Explore projects <span aria-hidden="true" data-continuum-icon>↗</span></Link>
+ <Link href="#contact" data-continuum-action="secondary" className="inline-flex min-h-12 items-center gap-3 px-5 py-3 text-sm">Let&apos;s talk <span aria-hidden="true" data-continuum-icon>↗</span></Link>
+ </div>
  </section>
  <footer className="mx-auto flex w-[88%] max-w-[1440px] flex-wrap items-center justify-between gap-4 border-t border-white/15 py-5 text-[9px] tracking-[.15em] text-[#a0b5bf]">
- <Link href="#selected-work" className="inline-flex min-h-11 items-center gap-3 hover:text-white focus-visible:outline focus-visible:outline-2">01 — INTRODUCTION <span aria-hidden="true">↓</span></Link><span>GUATEMALA / WORLDWIDE</span>
- <button type="button" disabled={!ready||!!error} aria-hidden={!ready||!!error} className="min-h-11 w-[112px] shrink-0 px-2 text-[#c5dce4] focus-visible:outline focus-visible:outline-2" style={{visibility:ready&&!error?"visible":"hidden"}} onClick={()=>setMotion(motion===0?22:0)}>{motion===0?"Play motion":"Pause motion"}</button>
+ <Link href="#expertise" data-continuum-action="quiet" className="inline-flex min-h-11 items-center gap-3 hover:text-white focus-visible:outline focus-visible:outline-2">SCROLL TO EXPLORE <span aria-hidden="true" data-continuum-icon>↓</span></Link><span>GUATEMALA / WORLDWIDE</span>
+ <button type="button" data-continuum-action="quiet" disabled={reduced} className="min-h-11 w-[112px] shrink-0 px-2 text-[#c5dce4] focus-visible:outline focus-visible:outline-2" onClick={toggle}>{motion===0?"Play motion":"Pause motion"}</button>
  </footer>
  </div>
  );

@@ -1,156 +1,194 @@
 "use client"
 
-import { useState } from "react"
-import Image from "next/image"
+import { useEffect, useId, useRef, useState } from "react"
+import type { CSSProperties, KeyboardEvent, PointerEvent } from "react"
+import Image, { getImageProps } from "next/image"
 import Link from "next/link"
-import { ArrowUpRight, CheckCircle2, ExternalLink, Github, Search, X } from "lucide-react"
+import { ArrowLeft, ArrowRight, ArrowUpRight, Github, Search, X } from "lucide-react"
+import { AnimatePresence, motion, useIsPresent, useMotionValue, useSpring, useTransform, useReducedMotion } from "framer-motion"
 import { projects } from "@/data/projects"
-import { cn } from "@/lib/utils"
+import { serviceThemes } from "@/app/lab/continuum-hero/serviceThemes"
+import styles from "./ProjectArchive.module.css"
+import { projectLight } from "./projectLight"
+import { catalogue, projectFromHash } from "./projectOrder"
+import { ProjectTransitionLink } from "./ProjectTransitionLink"
 
-export function ProjectArchive() {
-  const [searchQuery, setSearchQuery] = useState("")
-  const normalizedQuery = searchQuery.trim().toLowerCase()
-  const filteredProjects = normalizedQuery ? projects.filter((project) => (
-      project.title.toLowerCase().includes(normalizedQuery) ||
-      project.description.toLowerCase().includes(normalizedQuery) ||
-      project.technologies.some((technology) => technology.toLowerCase().includes(normalizedQuery)) ||
-      project.category.toLowerCase().includes(normalizedQuery)
-    )) : projects
+const filters=["All","Websites","Applications","Automation","AI Integration"] as const
+type Filter=typeof filters[number]
+const classification:Record<string,readonly Filter[]>={
+  "mandalas-hostal":["Websites","Automation"],
+  "nativa-market":["Websites","Applications"],
+  "open-narrative":["AI Integration","Applications"],
+  "not-your-money-laundry":["Automation","Applications"],
+  "nomada-fantasma":["Websites","Applications"],
+  "guateraw-travel":["Websites"],
+  "taylor-warner-digital":["Websites"],
+  "taller-caos":["Websites","Applications"],
+  "simbiosis":["Websites"],
+}
+const pad=(n:number)=>String(n).padStart(2,"0")
+const coverSizes="(min-width:1024px) 64vw, 88vw"
+// Optical accents selected from the individual project palettes, not service categories.
 
-  return (
-    <main id="main-content" tabIndex={-1} className="relative min-h-screen overflow-hidden bg-[#020303] pb-24 pt-36 sm:pt-40">
-      <div className="pointer-events-none absolute inset-x-0 top-0 h-[46rem] bg-[radial-gradient(circle_at_78%_8%,rgba(112,170,255,0.11),transparent_33%),linear-gradient(to_bottom,rgba(3,5,6,0.2),#020303)]" />
-      <div className="pointer-events-none absolute left-[8%] top-40 h-px w-[84%] bg-gradient-to-r from-transparent via-cyan-100/15 to-transparent" />
+function Cover({project,reduced}:{project:typeof projects[number];reduced:boolean}){
+ const present=useIsPresent()
+ return <motion.div className={styles.coverLayer} data-cover-active={present?"true":"false"} aria-hidden={!present}
+   initial={reduced?false:{opacity:0,scale:1.018}} animate={{opacity:1,scale:1}} exit={{opacity:0,scale:.992}}
+   transition={{duration:reduced?0:.48,ease:[.22,1,.36,1]}}>
+   <Image src={project.image} alt={present?project.imageAlt:""} fill sizes={coverSizes} className={styles.image} draggable={false} priority={project.slug==="mandalas-hostal"}/>
+ </motion.div>
+}
 
-      <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <header className="grid gap-10 border-b border-white/10 pb-14 lg:grid-cols-[minmax(0,1fr)_22rem] lg:items-end lg:pb-16">
-          <div>
-            <Link href="/" className="group inline-flex min-h-11 items-center gap-2 text-sm text-white/55 transition hover:text-white">
-              <span className="transition-transform group-hover:-translate-x-1" aria-hidden="true">←</span>
-              Back to the observatory
-            </Link>
-            <h1 className="mt-10 max-w-4xl text-balance font-display text-5xl font-medium leading-[0.96] tracking-[-0.04em] text-[#ecfeff] sm:text-6xl lg:text-7xl">
-              Products built around real constraints.
-            </h1>
-            <p className="mt-7 max-w-2xl text-lg leading-8 text-white/60">
-              A working archive of commercial websites, operational tools, and focused platforms. Each case documents the problem, my role, and the evidence available to review.
-            </p>
-          </div>
-
-          <div className="lg:pb-1">
-            <div className="mb-3 flex items-center justify-between text-xs text-white/45">
-              <span>{filteredProjects.length} of {projects.length} projects</span>
-              {searchQuery && <span>Filtered archive</span>}
-            </div>
-            <div className="group relative">
-              <label htmlFor="project-search" className="sr-only">Search projects by name, category, or technology</label>
-              <Search className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-white/40 transition group-focus-within:text-cyan-100" aria-hidden="true" />
-              <input
-                id="project-search"
-                type="search"
-                placeholder="Search the archive"
-                value={searchQuery}
-                onChange={(event) => setSearchQuery(event.target.value)}
-                className="h-12 w-full rounded-xl border border-white/10 bg-black/40 py-3 pl-11 pr-12 text-sm text-white outline-none transition placeholder:text-white/35 focus:border-cyan-100/35 focus:ring-1 focus:ring-cyan-100/20"
-              />
-              {searchQuery && (
-                <button type="button" onClick={() => setSearchQuery("")} className="absolute right-1.5 top-1/2 inline-flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-lg text-white/45 transition hover:bg-white/[0.06] hover:text-white" aria-label="Clear project search">
-                  <X className="h-4 w-4" aria-hidden="true" />
-                </button>
-              )}
-            </div>
-          </div>
-        </header>
-
-        <div className="divide-y divide-white/10 border-b border-white/10">
-          {filteredProjects.map((project, index) => {
-            const reversed = index % 2 === 1
-            return (
-              <article key={project.slug} className="group grid gap-8 py-12 sm:py-16 lg:grid-cols-12 lg:items-center lg:gap-12 xl:gap-16">
-                <Link href={`/projects/${project.slug}`} className={cn("relative block aspect-[16/10] overflow-hidden bg-white/[0.025] lg:col-span-7", reversed && "lg:order-2")}>
-                  <Image
-                    src={project.image}
-                    alt={project.imageAlt}
-                    fill
-                    sizes="(min-width: 1280px) 730px, (min-width: 1024px) 58vw, 100vw"
-                    className="object-cover opacity-80 grayscale-[0.2] transition duration-700 ease-out group-hover:scale-[1.02] group-hover:opacity-100 group-hover:grayscale-0"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-black/10 transition-opacity duration-700 group-hover:opacity-60" />
-                  <div className="absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-cyan-100/45 to-transparent opacity-0 transition duration-500 group-hover:opacity-100" />
-                </Link>
-
-                <div className={cn("flex flex-col lg:col-span-5", reversed && "lg:order-1")}>
-                  <div className="flex items-center justify-between gap-5 border-b border-white/10 pb-4 text-xs uppercase tracking-[0.16em]">
-                    <span className="text-cyan-100/65">{project.category}</span>
-                    <span className="font-mono text-white/35">{String(index + 1).padStart(2, "0")}</span>
-                  </div>
-
-                  <h2 className="mt-7 text-balance font-display text-3xl font-medium tracking-[-0.035em] text-[#ecfeff] sm:text-4xl">
-                    <Link href={`/projects/${project.slug}`} className="transition group-hover:text-cyan-50">{project.title}</Link>
-                  </h2>
-                  <p className="mt-5 text-base leading-7 text-white/60">{project.description}</p>
-
-                  <dl className="mt-7 grid gap-5 border-y border-white/10 py-5 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
-                    <div>
-                      <dt className="text-xs text-white/40">Role</dt>
-                      <dd className="mt-1.5 text-sm leading-6 text-white/75">{project.role}</dd>
-                    </div>
-                    <div>
-                      <dt className="text-xs text-white/40">Verification</dt>
-                      <dd className="mt-1.5 flex items-center gap-2 text-sm leading-6 text-white/75">
-                        <CheckCircle2 className="h-4 w-4 shrink-0 text-cyan-100/65" aria-hidden="true" />
-                        {project.evidence.length} sources · {project.verifiedAt}
-                      </dd>
-                    </div>
-                  </dl>
-
-                  <div className="mt-6 flex flex-wrap gap-x-4 gap-y-2 text-xs text-white/45">
-                    {project.technologies.slice(0, 4).map((technology) => <span key={technology}>{technology}</span>)}
-                  </div>
-
-                  <div className="mt-8 flex flex-wrap items-center gap-3">
-                    <Link href={`/projects/${project.slug}`} className="liquid-sheen inline-flex min-h-12 items-center gap-2 rounded-xl bg-[#ecfeff] px-5 py-3 text-sm font-semibold text-[#030506] transition hover:bg-white">
-                      Read case study <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-                    </Link>
-                    {project.demo && (
-                      <a aria-label={`Open ${project.title} demo`} href={project.demo} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-12 items-center gap-2 rounded-xl px-4 py-3 text-sm text-white/60 transition hover:bg-white/[0.05] hover:text-white">
-                        Live product <ExternalLink className="h-4 w-4" aria-hidden="true" />
-                      </a>
-                    )}
-                    {project.github && (
-                      <a aria-label={`Open ${project.title} repository`} href={project.github} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-12 items-center gap-2 rounded-xl px-4 py-3 text-sm text-white/60 transition hover:bg-white/[0.05] hover:text-white">
-                        Source <Github className="h-4 w-4" aria-hidden="true" />
-                      </a>
-                    )}
-                  </div>
-                </div>
-              </article>
-            )
-          })}
+export function ProjectArchive(){
+  const [searchQuery,setSearchQuery]=useState("")
+  const [filter,setFilter]=useState<Filter>("All")
+  const [selected,setSelected]=useState(catalogue[0].slug)
+  useEffect(()=>{
+    const restore=()=>{const slug=projectFromHash(window.location.hash);if(slug){setSelected(slug);setFilter("All");setSearchQuery("")}}
+    restore();window.addEventListener("hashchange",restore);return()=>window.removeEventListener("hashchange",restore)
+  },[])
+  const reduced=useReducedMotion()??false
+  const id=useId()
+  const tabs=useRef<Record<string,HTMLButtonElement|null>>({})
+  const rail=useRef<HTMLDivElement>(null)
+  const gesture=useRef<{id:number;x:number;y:number}|null>(null)
+  const suppressClick=useRef(false)
+  const warmed=useRef(new Set<string>())
+  const query=searchQuery.trim().toLowerCase()
+  const filtered=catalogue.filter(project=>(filter==="All"||classification[project.slug]?.includes(filter))&&(!query||[project.title,project.description,project.category,...project.technologies].some(value=>value.toLowerCase().includes(query))))
+  const current=filtered.find(project=>project.slug===selected)??filtered[0]
+  const index=current?filtered.findIndex(project=>project.slug===current.slug):0
+  // Warm only the immediate neighbours using the same optimized image candidates as the stage.
+  const neighbours=filtered.length>1?[filtered[(index+1)%filtered.length].image,filtered[(index+filtered.length-1)%filtered.length].image]:[]
+  const nextCover=neighbours[0],previousCover=neighbours[1]
+  useEffect(()=>{
+    let timer:number|undefined
+    const warm=()=>{
+      timer=window.setTimeout(()=>{
+        for(const src of [nextCover,previousCover]){
+          if(!src||warmed.current.has(src))continue
+          const {props}=getImageProps({src,alt:"",fill:true,sizes:coverSizes})
+          const image=new window.Image();image.decoding="async";image.fetchPriority="low"
+          image.sizes=props.sizes??coverSizes;image.srcset=props.srcSet??"";image.src=props.src
+          warmed.current.add(src)
+          image.onerror=()=>warmed.current.delete(src)
+        }
+      },350)
+    }
+    if(document.readyState==="complete")warm()
+    else window.addEventListener("load",warm,{once:true})
+    return()=>{window.removeEventListener("load",warm);if(timer!==undefined)window.clearTimeout(timer)}
+  },[nextCover,previousCover])
+  useEffect(()=>{const tab=current&&tabs.current[current.slug];const strip=rail.current;if(!tab||!strip)return;const offset=tab.offsetLeft-(strip.clientWidth-tab.clientWidth)/2;strip.scrollTo({left:Math.max(0,offset),behavior:reduced?"instant":"smooth"})},[current?.slug,reduced])
+  const accent=projectLight[current?.slug??""]??serviceThemes.find(theme=>theme.tab===classification[current?.slug??""]?.[0])?.color??"#a0dbe8"
+  const px=useMotionValue(0),py=useMotionValue(0)
+  const sx=useSpring(px,{stiffness:120,damping:24,mass:.85}),sy=useSpring(py,{stiffness:120,damping:24,mass:.85})
+  const rotateX=useTransform(sy,[-1,1],[3,-3]),rotateY=useTransform(sx,[-1,1],[-4,4])
+  const lightX=useTransform(sx,[-1,1],["28%","72%"]),lightY=useTransform(sy,[-1,1],["25%","75%"])
+  const glare=useTransform([lightX,lightY],([x,y])=>`radial-gradient(ellipse at ${x} ${y},rgba(220,239,250,.09),transparent 60%)`)
+  function point(event:PointerEvent<HTMLDivElement>){
+    if(reduced||event.pointerType!=="mouse")return
+    const rect=event.currentTarget.getBoundingClientRect()
+    px.set(2*(event.clientX-rect.left)/rect.width-1)
+    py.set(2*(event.clientY-rect.top)/rect.height-1)
+  }
+  function move(next:number,focus=false){
+    const project=filtered[(next+filtered.length)%filtered.length]
+    if(!project)return
+    setSelected(project.slug)
+    if(focus)tabs.current[project.slug]?.focus({preventScroll:true})
+  }
+  function beginGesture(event:PointerEvent<HTMLDivElement>){
+    suppressClick.current=false
+    if(event.pointerType!=="touch"||!event.isPrimary)return
+    gesture.current={id:event.pointerId,x:event.clientX,y:event.clientY}
+  }
+  function endGesture(event:PointerEvent<HTMLDivElement>){
+    const start=gesture.current;gesture.current=null
+    if(!start||start.id!==event.pointerId||filtered.length<2)return
+    const dx=event.clientX-start.x,dy=event.clientY-start.y
+    if(Math.abs(dx)<44||Math.abs(dx)<Math.abs(dy)*1.5)return
+    suppressClick.current=true
+    move(index+(dx<0?1:-1))
+  }
+  function key(event:KeyboardEvent<HTMLButtonElement>,i:number){
+    let next=i
+    if(event.key==="ArrowDown"||event.key==="ArrowRight")next=i+1
+    else if(event.key==="ArrowUp"||event.key==="ArrowLeft")next=i-1
+    else if(event.key==="Home")next=0
+    else if(event.key==="End")next=filtered.length-1
+    else return
+    event.preventDefault();move(next,true)
+  }
+  return <main id="main-content" tabIndex={-1} className={styles.archive} style={{"--archive-accent":accent} as CSSProperties}>
+    <div className={styles.inner}>
+      <header className={styles.intro}>
+        <div>
+          <Link href="/" className={styles.back}><ArrowLeft size={15} aria-hidden="true"/> Back to home</Link>
+          <p className={styles.eyebrow}>PASCAL.DEV / WORK</p>
+          <h1>Explore our projects<span>.</span></h1>
         </div>
-
-        {filteredProjects.length === 0 && (
-          <div className="border-b border-white/10 py-24 text-center">
-            <p className="text-xl text-white/70">No projects match “{searchQuery}”.</p>
-            <p className="mt-3 text-sm text-white/45">Try a product name, category, or technology.</p>
-            <button type="button" onClick={() => setSearchQuery("")} className="mt-7 inline-flex min-h-11 items-center rounded-xl border border-white/15 px-5 py-2.5 text-sm font-medium text-white transition hover:border-cyan-100/35 hover:bg-white/[0.05]">
-              Clear search
-            </button>
-          </div>
-        )}
-
-        <section className="grid gap-8 border-b border-white/10 py-16 lg:grid-cols-[1fr_auto] lg:items-end" aria-labelledby="projects-contact-title">
-          <div>
-            <h2 id="projects-contact-title" className="max-w-3xl text-balance font-display text-3xl font-medium tracking-[-0.035em] text-[#ecfeff] sm:text-4xl">
-              Have a business need that deserves the same level of focus?
-            </h2>
-            <p className="mt-4 max-w-2xl leading-7 text-white/55">Share the context, constraints, and outcome. I’ll help define a practical next step.</p>
-          </div>
-          <Link href="/#contact" className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl border border-cyan-100/25 bg-cyan-100/[0.06] px-6 py-3 text-sm font-medium text-cyan-50 transition hover:border-cyan-100/45 hover:bg-cyan-100/[0.1]">
-            Discuss a project <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-          </Link>
-        </section>
+        <p className={styles.lead}>Explore what we've built. Choose a project to discover the idea, the solution and the real product.</p>
+      </header>
+      <div className={styles.controls}>
+        <div className={styles.filters} role="group" aria-label="Filter projects">
+          {filters.map(item=><button key={item} type="button" aria-pressed={filter===item} onClick={()=>setFilter(item)}>{item}</button>)}
+        </div>
+        <div className={styles.search}>
+          <label htmlFor="project-search" className="sr-only">Search projects by name, category, or technology</label>
+          <Search size={17} aria-hidden="true"/>
+          <input id="project-search" type="search" value={searchQuery} onChange={event=>setSearchQuery(event.target.value)} placeholder="Search projects"/>
+          {searchQuery&&<button type="button" onClick={()=>setSearchQuery("")} aria-label="Clear project search"><X size={17}/></button>}
+        </div>
       </div>
-    </main>
-  )
+      {current?<div className={styles.explorer} data-archive-explorer>
+        <aside className={styles.index}>
+          <div className={styles.indexHeader}><span>ALL WORK</span><span role="status">{filtered.length} of {projects.length} projects</span></div>
+          <div ref={rail} role="tablist" aria-label="Project index" className={styles.tabs}>
+            {filtered.map((project,i)=><button key={project.slug} ref={node=>{tabs.current[project.slug]=node}} role="tab" type="button" id={id+"-"+project.slug} aria-controls={id+"-panel"} aria-selected={current.slug===project.slug} tabIndex={current.slug===project.slug?0:-1} onClick={()=>setSelected(project.slug)} onKeyDown={event=>key(event,i)} className={styles.tab} aria-label={project.title}>
+              {current.slug===project.slug&&<motion.span aria-hidden="true" className={styles.indicator} layoutId={id+"-selection"} transition={reduced?{duration:0}:{type:"spring",stiffness:155,damping:25,mass:.9}}/>}
+              <span className={styles.thumbnail} aria-hidden="true"><Image src={project.image} alt="" fill sizes="160px" className={styles.thumbImage}/><span className={styles.number}>{pad(catalogue.indexOf(project)+1)}</span></span>
+              <span className={styles.tabText}>{project.title}</span>
+            </button>)}
+          </div>
+        </aside>
+        <article role="tabpanel" id={id+"-panel"} aria-labelledby={id+"-"+current.slug} className={styles.stage+" group"} data-archive-stage data-project={current.slug}>
+          <motion.div aria-hidden="true" className={styles.field} data-archive-light animate={{backgroundColor:accent}} transition={{duration:reduced?0:.65}}/>
+          <div className={styles.screenTop}><span><i/> {current.category}</span><span>{pad(index+1)} / {pad(filtered.length)}</span></div>
+          <div className={styles.visual} data-archive-gesture onPointerDown={beginGesture} onPointerUp={endGesture} onPointerCancel={()=>{gesture.current=null}} onPointerMove={point} onPointerLeave={()=>{px.set(0);py.set(0)}} onClickCapture={event=>{if(suppressClick.current&&event.detail!==0){event.preventDefault();event.stopPropagation();suppressClick.current=false}}}>
+            <div aria-hidden="true" className={styles.projectAtmosphere}>
+              <AnimatePresence initial={false}>{<motion.div key={current.slug} className={styles.ambientLayer} initial={reduced?false:{opacity:0}} animate={{opacity:.48}} exit={{opacity:0}} transition={{duration:reduced?0:.6}}><Image src={current.image} alt="" fill sizes="320px" className={styles.atmosphereImage}/></motion.div>}</AnimatePresence>
+            </div>
+            <motion.div className={styles.screen} data-archive-camera data-project-cover={current.slug} style={reduced?{}:{transformPerspective:1400,rotateX,rotateY}}>
+              <ProjectTransitionLink href={"/projects/"+current.slug} slug={current.slug} aria-label={"Explore "+current.title} className={styles.imageLink}>
+                {reduced?<Image src={current.image} alt={current.imageAlt} fill sizes={coverSizes} className={styles.image} draggable={false} data-cover-active="true"/>:<AnimatePresence initial={false}><Cover key={current.slug} project={current} reduced={reduced}/></AnimatePresence>}
+              </ProjectTransitionLink>
+              <motion.div aria-hidden="true" className={styles.glare} style={reduced?{opacity:0}:{background:glare}}/>
+            </motion.div>
+          </div>
+          <div className={styles.screenBottom}>
+            <span><span className={styles.desktopHint}>Explore the project</span><span className={styles.touchHint}>Swipe to explore</span></span>
+            <div className={styles.stepper}>
+              <button type="button" aria-label="Previous project" disabled={filtered.length<2} onClick={()=>move(index-1)}><ArrowLeft size={18}/></button>
+              <button type="button" aria-label="Next project" disabled={filtered.length<2} onClick={()=>move(index+1)}><ArrowRight size={18}/></button>
+            </div>
+          </div>
+          <motion.div key={current.slug+"-copy"} className={styles.copy} initial={reduced?false:{opacity:.6,y:5}} animate={{opacity:1,y:0}} transition={reduced?{duration:0}:{duration:.35}}>
+            <p className={styles.category}>{current.status}</p>
+            <h2><ProjectTransitionLink href={"/projects/"+current.slug} slug={current.slug}>{current.title}</ProjectTransitionLink></h2>
+            <p className={styles.description}>{current.description}</p>
+            <div className={styles.actions}>
+              <ProjectTransitionLink href={"/projects/"+current.slug} slug={current.slug} data-continuum-action="primary" className={styles.caseLink}>View project <ArrowUpRight size={16} aria-hidden="true"/></ProjectTransitionLink>
+              {current.demo&&<a aria-label={"Open "+current.title+" demo"} href={current.demo} target="_blank" rel="noopener noreferrer" data-continuum-action="secondary" className={styles.caseLink}>{current.status.includes("demo")?"Explore demo":"Visit website"} <ArrowUpRight size={15} aria-hidden="true"/></a>}
+              {current.github&&<a aria-label={"Open "+current.title+" repository"} href={current.github} target="_blank" rel="noopener noreferrer" className={styles.resource}><Github size={15} aria-hidden="true"/> Source</a>}
+            </div>
+          </motion.div>
+        </article>
+      </div>:<div className={styles.empty}><p role="status">No projects match your search.</p><button type="button" data-continuum-action="secondary" onClick={()=>{setSearchQuery("");setFilter("All")}}>Clear filters</button></div>}
+      <section className={styles.contact} aria-labelledby="projects-contact-title">
+        <div><h2 id="projects-contact-title">Have a project in mind<span>?</span></h2><p>Tell me what you want to improve.</p></div>
+        <Link href="/#contact" data-continuum-action="secondary" className={styles.caseLink}>Discuss a project <ArrowUpRight size={18} aria-hidden="true"/></Link>
+      </section>
+    </div>
+  </main>
 }

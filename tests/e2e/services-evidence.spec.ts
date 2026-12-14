@@ -2,44 +2,45 @@ import { expect, test } from "@playwright/test"
 
 const expectedEvidence = [
   {
-    service: "Conversion Launch",
+    service: "Websites and online stores",
     cases: [
       {
-        name: "Mandalas Hostal: Direct Cloudbeds booking journeys",
+        name: "Mandalas Hostal: Direct online bookings",
         href: "/projects/mandalas-hostal",
       },
       {
-        name: "GuateRaw Travel: Live landing page with verified booking options",
+        name: "GuateRaw Travel: Website with booking options",
         href: "/projects/guateraw-travel",
       },
     ],
   },
   {
-    service: "Operations Flow",
+    service: "Business tools and automation",
     cases: [
       {
-        name: "Not Your Money Laundry: Guided request-to-WhatsApp workflow",
+        name: "Not Your Money Laundry: Pickup requests via WhatsApp",
         href: "/projects/not-your-money-laundry",
       },
       {
-        name: "Mandalas Hostal: Read-only Cloudbeds operations integration",
+        name: "Mandalas Hostal: Connected reservation and room information",
         href: "/projects/mandalas-hostal",
       },
     ],
   },
   {
-    service: "Product MVP",
+    service: "Custom web applications",
     cases: [
       {
-        name: "Nativa Market: Public ecommerce demo with catalogue, cart, and checkout",
+        name: "Nativa Market: Online store demo",
         href: "/projects/nativa-market",
       },
       {
-        name: "Open Narrative: Public SaaS editor with analysis and access flows",
+        name: "Open Narrative: AI writing tool",
         href: "/projects/open-narrative",
       },
     ],
   },
+  {service:"AI assistants and integrations",cases:[{name:"Open Narrative: AI-powered writing assistant",href:"/projects/open-narrative"}]},
 ]
 
 test("conecta cada servicio con casos relevantes y evidencia concreta", async ({ page }) => {
@@ -48,6 +49,8 @@ test("conecta cada servicio con casos relevantes y evidencia concreta", async ({
   const services = page.locator("#services")
 
   for (const expected of expectedEvidence) {
+    const tab = expected.service === "Websites and online stores" ? "Websites" : expected.service === "Custom web applications" ? "Applications" : expected.service === "AI assistants and integrations" ? "AI Integration" : "Automation"
+    await services.getByRole("tab", { name: tab }).click()
     const service = services.locator("article").filter({
       has: page.getByRole("heading", { name: expected.service, exact: true }),
     })
@@ -70,16 +73,15 @@ test("mantiene la evidencia usable y sin overflow en móvil", async ({ page }) =
   await page.setViewportSize({ width: 320, height: 568 })
   await page.goto("/#services")
 
-  const evidenceLinks = page.locator("#services").getByRole("link", {
-    name: /Cloudbeds|booking options|WhatsApp workflow|ecommerce demo|SaaS editor/,
-  })
-
-  await expect(evidenceLinks).toHaveCount(6)
-
-  for (const link of await evidenceLinks.all()) {
-    const box = await link.boundingBox()
-    expect(box).not.toBeNull()
-    expect(box!.height).toBeGreaterThanOrEqual(44)
+  for (const tab of ["Websites","Applications","Automation","AI Integration"]) {
+    await page.getByRole("tab",{name:tab}).click()
+    const links = page.locator("#services").getByRole("tabpanel").getByRole("link")
+    await expect(links).toHaveCount(tab==="AI Integration"?2:3)
+    for (const link of await links.all()) {
+      const box = await link.boundingBox()
+      expect(box).not.toBeNull()
+      expect(box!.height).toBeGreaterThanOrEqual(44)
+    }
   }
 
   const dimensions = await page.evaluate(() => ({

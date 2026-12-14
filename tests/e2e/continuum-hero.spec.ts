@@ -6,7 +6,7 @@ test("connects Continuum, selected projects, and contact without leaving the pre
   await page.setViewportSize({ width: 1440, height: 900 })
   await page.goto(route)
 
-  await expect(page.getByRole("heading", { level: 1 })).toContainText("Digital experiences with intention")
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("Technology that works for your business")
   await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", /noindex/)
 
   const navigation = page.getByRole("navigation", { name: "Main navigation" })
@@ -17,8 +17,8 @@ test("connects Continuum, selected projects, and contact without leaving the pre
   const work = page.locator("#selected-work")
   await expect(work.locator("article")).toHaveCount(3)
   await expect(work.locator("h3")).toHaveText(["Mandalas Hostal", "Nativa Market", "Open Narrative"])
-  await expect(page.getByRole("link", { name: /Explore selected work/ })).toHaveAttribute("href", "#selected-work")
-  for (const name of ["Start a conversation", "+502 4290 0009"]) {
+  await expect(page.getByRole("link", { name: /Explore projects/ })).toHaveAttribute("href", "#selected-work")
+  for (const name of ["Chat on WhatsApp", "+502 4290 0009"]) {
     const link = page.locator("#contact").getByRole("link", { name, exact: true })
     await expect(link).toBeVisible()
     await expect(link).toHaveAttribute("href", "https://wa.me/50242900009")
@@ -26,7 +26,7 @@ test("connects Continuum, selected projects, and contact without leaving the pre
 
   await navigation.getByRole("link", { name: /Contact/ }).click()
   await expect(page).toHaveURL(/#contact$/)
-  await expect(page.getByRole("heading", { name: /What shall we build/ })).toBeVisible()
+  await expect(page.getByRole("heading", { name: /Let's talk about your idea/ })).toBeVisible()
   await testInfo.attach("continuum-desktop", { body: await page.screenshot({ fullPage: true }), contentType: "image/png" })
 })
 
@@ -68,7 +68,7 @@ test("keeps content and actions accessible when WebGL is unavailable", async ({ 
 
   await page.goto(route)
   await expect(page.getByRole("heading", { level: 1 })).toBeVisible()
-  await expect(page.getByRole("link", { name: /Explore selected work/ })).toBeVisible()
+  await expect(page.getByRole("link", { name: /Explore projects/ })).toBeVisible()
   await expect(page.locator("canvas")).toHaveCSS("visibility", "hidden")
   await expect(page.locator("body")).not.toContainText("Application error")
 })

@@ -1,5 +1,5 @@
 import type { Metadata } from "next"
-import { Inter, Space_Grotesk } from "next/font/google"
+import localFont from "next/font/local"
 import "./globals.css"
 import { Analytics } from "@vercel/analytics/react"
 import { SpeedInsights } from "@vercel/speed-insights/next"
@@ -9,36 +9,37 @@ const socialImage = {
   url: "/social-preview-v2.png",
   width: 1200,
   height: 630,
-  alt: "Pascal.dev — Founder-led product engineering studio",
+  alt: "Pascal.dev — Web, apps, automation & AI integration",
 }
 
-// Font configuration
-const inter = Inter({
-  subsets: ["latin"],
-  display: 'swap',
-  variable: '--font-inter',
-  weight: ['300', '400', '500', '600', '700'],
+// Locally hosted, variable originals. No remote font request during a production build.
+const inter = localFont({
+  src: "./fonts/InterVariable.woff2",
+  display: "swap",
+  variable: "--font-inter",
+  weight: "100 900",
   preload: true,
 })
 
-const spaceGrotesk = Space_Grotesk({
-  subsets: ["latin"],
-  display: 'swap',
-  variable: '--font-space-grotesk',
-  weight: ['300', '400', '500', '600', '700'],
+const spaceGrotesk = localFont({
+  src: "./fonts/SpaceGroteskVariable.woff2",
+  display: "swap",
+  variable: "--font-space-grotesk",
+  weight: "300 700",
   preload: true,
 })
 
 export const metadata: Metadata = {
   metadataBase: siteUrlObject,
-  title: "Pascal.dev — Founder-led product engineering studio",
+  title: "Pascal.dev — Web, apps, automation & AI integration",
   description:
-    "An independent practice building commercial websites, operational tools, and focused web MVPs for founders, small teams, and businesses.",
+    "Independent digital studio building websites, custom applications, automation and AI integrations for businesses.",
   keywords: [
     "pascal.dev",
     "Digital product design",
     "Full-stack architecture",
-    "AI-assisted development",
+    "AI integration",
+    "Business automation",
     "Experience design",
     "React",
     "Next.js",
@@ -56,15 +57,15 @@ export const metadata: Metadata = {
     type: "website",
     locale: "en_US",
     url: siteUrl,
-    title: "Pascal.dev — Founder-led product engineering studio",
-    description: "An independent practice building commercial websites, operational tools, and focused web MVPs around real business needs.",
+    title: "Pascal.dev — Web, apps, automation & AI integration",
+    description: "Websites, custom applications, automation and AI integration to help businesses grow and simplify daily work.",
     siteName: "pascal.dev",
     images: [socialImage],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Pascal.dev — Founder-led product engineering studio",
-    description: "An independent practice building commercial websites, operational tools, and focused web MVPs around real business needs.",
+    title: "Pascal.dev — Web, apps, automation & AI integration",
+    description: "Websites, custom applications, automation and AI integration to help businesses grow and simplify daily work.",
     images: [socialImage],
   },
   robots: {

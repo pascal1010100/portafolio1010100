@@ -16,7 +16,7 @@ test("comunica campos obligatorios e instrucciones del formulario", async ({ pag
 
   const name = page.getByRole("textbox", { name: /Name.*required/ })
   const context = page.getByRole("textbox", {
-    name: /Tell me about the problem.*required/,
+    name: /Tell me about your idea.*required/,
   })
 
   await expect(name).toHaveAttribute("required", "")
@@ -43,7 +43,7 @@ test("keeps content and actions accessible when WebGL is unavailable", async ({ 
 
   await page.goto("/")
   await expect(page.getByRole("heading", { level: 1 })).toBeVisible()
-  await expect(page.getByRole("link", { name: /Explore selected work/ })).toBeVisible()
+  await expect(page.getByRole("link", { name: /Explore projects/ })).toBeVisible()
   await expect(page.locator("canvas")).toHaveCSS("visibility", "hidden")
   await expect(page.locator("body")).not.toContainText("Application error")
 })
@@ -94,7 +94,7 @@ test("preserves responsive composition and usable touch targets", async ({ page 
     }))
     expect(dimensions.scroll).toBeLessThanOrEqual(dimensions.width)
     expect(dimensions.ratio).toBeCloseTo(1.6)
-    for (const target of [page.getByRole("link",{name:"pascal.dev"}),page.getByRole("link",{name:"Contact",exact:true}),page.getByRole("link",{name:"Explore selected work"}),page.locator("#services a").first()]) {
+    for (const target of [page.getByRole("link",{name:"pascal.dev"}),page.getByRole("link",{name:"Contact",exact:true}),page.getByRole("link",{name:"Explore projects"}),page.locator("#services a").first()]) {
       const box=await target.boundingBox()
       expect(box!.height).toBeGreaterThanOrEqual(44)
       expect(box!.width).toBeGreaterThanOrEqual(44)
@@ -114,8 +114,8 @@ test("honors initial reduced motion without continuous draws", async ({page}) =>
   await page.goto("/")
   await expect(page.getByRole("button",{name:"Play motion"})).toBeVisible({timeout:20000})
   const draws=()=>page.evaluate(()=>Reflect.get(window,"__drawCount") as number)
+  await expect.poll(draws,{timeout:10000}).toBeGreaterThan(0)
   const count=await draws()
-  expect(count).toBeGreaterThan(0)
   await page.waitForTimeout(800)
   expect(await draws()).toBe(count)
   expect(await page.evaluate(()=>getComputedStyle(document.documentElement).scrollBehavior)).toBe("auto")

@@ -4,6 +4,11 @@ on:
     branches: [main]
     paths:
       - 'scripts/benchmark-continuum.mjs'
+      - 'scripts/prepare-benchmark-fonts.mjs'
+      - 'src/app/layout.tsx'
+      - 'src/app/fonts/**'
+      - 'src/components/sections/projects/**'
+      - 'src/app/projects/**'
       - 'src/app/lab/continuum-hero/**'
       - '.github/workflows/continuum-benchmark.yml'
   workflow_dispatch:
@@ -26,12 +31,15 @@ jobs:
           git worktree add --detach "$RUNNER_TEMP/continuum-baseline" bea237f0a1fda95fcf84879047c9baa6efbf69f2
           pnpm install --frozen-lockfile
           pnpm build
+          node scripts/prepare-benchmark-fonts.mjs "$RUNNER_TEMP/continuum-baseline"
           cd "$RUNNER_TEMP/continuum-baseline"
           pnpm install --frozen-lockfile
           pnpm build
       - run: pnpm exec playwright install --with-deps chromium
       - name: Compare both versions
+        shell: bash
         run: |
+          set -o pipefail
           (cd "$RUNNER_TEMP/continuum-baseline" && pnpm exec next start -p 3111) > "$RUNNER_TEMP/baseline.log" 2>&1 &
           pnpm exec next start -p 3112 > "$RUNNER_TEMP/optimized.log" 2>&1 &
           for port in 3111 3112; do
@@ -44,5 +52,6 @@ jobs:
           name: continuum-benchmark
           path: |
             continuum-benchmark.json
+            continuum-captures/
             ${{ runner.temp }}/baseline.log
             ${{ runner.temp }}/optimized.log

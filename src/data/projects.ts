@@ -19,52 +19,54 @@ export const projects = [
     {
         title: "Open Narrative",
         slug: "open-narrative",
-        description: "An AI-powered SaaS product for analyzing drafts, adjusting tone, and turning automatically generated text into more natural writing.",
-        longDescription: "Open Narrative turns a complex technical problem—detecting and refining patterns in AI-generated writing—into a direct editorial experience. The public product combines an editor, content analysis, humanization, accounts, and access plans in one coherent flow.",
+        description: "An AI writing tool that helps people review their drafts, adjust the tone and make their writing sound more natural.",
+        longDescription: "Editing AI-generated text should not require switching between several tools. Open Narrative brings writing and editing together in one place.",
         challenges: [
-            "Present text analysis and transformation without making the experience difficult to understand.",
-            "Preserve the draft's intent while adjusting tone, length, and mechanical patterns.",
-            "Connect the free experience with authentication and commercial plans clearly."
+            "Make it easy to review text and improve its tone.",
+            "Help people keep the meaning of their original writing.",
+            "Make account access and pricing clear."
         ],
+        solutionSummary: "I built a writing editor where people can paste text, analyze it, and work toward a more natural version.",
         solutions: [
             "Built a central editor with separate actions for analyzing content and producing a more natural version.",
             "Designed a simple hierarchy around the text, word limit, and processing status.",
             "Integrated public access, registration, and pricing flows into a coherent SaaS experience."
         ],
-        results: "The product is publicly available with an interactive experience where users can paste text, analyze it, and enter the humanization flow through a focused interface.",
+        results: "The original review documented an editor, text analysis and rewriting. On December 14, 2026, both desktop and mobile browser checks failed to resolve the historical domain. The case study records the earlier implementation; no current service availability is claimed.",
         technologies: ["Next.js", "TypeScript", "OpenAI API", "Stripe", "Supabase"],
         evidence: [
-            { label: "Operational public product", source: "Public product", supports: "The product is publicly available.", url: "https://opennarrative.co/" },
-            { label: "Interactive editor available", source: "Public product", supports: "The public experience includes a text editor.", url: "https://opennarrative.co/" },
-            { label: "Access and pricing flows", source: "Public product", supports: "The product publishes access and pricing options.", url: "https://opennarrative.co/pricing" }
+            { label: "Historical product review", source: PRIVATE_PROJECT_EVIDENCE_SOURCE, supports: "The earlier review documented the public product before its domain stopped resolving." },
+            { label: "Historical editor review", source: PRIVATE_PROJECT_EVIDENCE_SOURCE, supports: "The earlier implementation included a text editor; present availability is not verified." },
+            { label: "Historical access and pricing review", source: PRIVATE_PROJECT_EVIDENCE_SOURCE, supports: "The original interface presented access and pricing options." }
         ] satisfies ProjectEvidence[],
         verifiedAt: "2026-06-30",
-        role: "Application development and product experience",
-        status: "Public product in operation",
+        role: "Application design and development",
+        status: "Historical case study · live domain unavailable",
         image: "/images/opennarrative.png",
         imageAlt: "Open Narrative homepage with its AI writing editor and primary call to action",
         github: "",
-        demo: "https://opennarrative.co/",
+        demo: "",
         featured: true,
-        category: "AI SaaS"
+        category: "AI writing application"
     },
     {
         title: "Nativa Market",
         slug: "nativa-market",
-        description: "An ecommerce project for Guatemala with a public Vercel demonstration of its catalogue, product browsing, cart, and checkout experience.",
-        longDescription: "Nativa Market connects a natural-products catalogue with product browsing, cart, and checkout. The Vercel URL preserves a public demonstration of the customer experience. The original client engagement has ended; the former custom domain is not the portfolio demo. Order persistence and administrative operations are not certified by the current public review.",
+        description: "An archived version of the online store, demonstrating product browsing, cart and checkout.",
+        longDescription: "Nativa Market needed a simple way to show natural products online and let customers prepare an order.",
         challenges: [
-            "Complete the purchase flow without introducing a payment gateway that was outside the validated MVP scope.",
-            "Present a broad catalogue and product galleries through a clear, fast, and consistent mobile and desktop experience.",
-            "Keep products and categories indexable without exposing private or transactional routes to search engines."
+            "Make products easy to find and compare.",
+            "Keep the shopping experience clear on mobile.",
+            "Prepare orders without requiring an online payment gateway."
         ],
+        solutionSummary: "I designed and built a store with product browsing, a shopping cart and a checkout that guides customers toward WhatsApp confirmation.",
         solutions: [
             "Organized the system by feature on Next.js 16, React 19, PostgreSQL, Supabase, and Drizzle, with protected server-side administrative actions.",
             "Designed a checkout that separates customer details, delivery, payment choice, and a clear order summary before WhatsApp confirmation; current verification stops before submitting an order.",
             "Redesigned the store with a boutique visual direction, touch carousels, complete image framing, and responsive catalogue, cart, checkout, and confirmation flows.",
             "Implemented canonicals, a dynamic sitemap, category routes, and OnlineStore, Product, Offer, and BreadcrumbList structured data, with noindex rules for private flows."
         ],
-        results: "The public Vercel demonstration was reviewed on October 11, 2026: the catalogue loaded, a product could be added to the cart, and checkout showed the selection and estimated total. No order was submitted, no payment was made, and backend persistence or administration was not verified. Historical client delivery remains separate from this portfolio demonstration.",
+        results: "The public demo lets visitors browse products, add them to a cart and review checkout totals. This was checked on October 11, 2026. No order or payment was submitted; the current operation of the order database and administration was not verified. The original client engagement has ended; this case describes the October 2026 store version, not a current artisan-store redesign.",
         technologies: ["Next.js 16", "React 19", "TypeScript", "PostgreSQL", "Supabase", "Drizzle ORM", "Motion"],
         evidence: [
             { label: "Public Vercel demonstration", source: "Public product", supports: "The storefront and catalogue load on the Vercel URL.", url: "https://nativa-gamma.vercel.app/" },
@@ -72,31 +74,32 @@ export const projects = [
             { label: "Historical implementation", source: PRIVATE_PROJECT_EVIDENCE_SOURCE, supports: "The original project included backend and administrative work; their current operational status is not certified by this demo review." }
         ] satisfies ProjectEvidence[],
         verifiedAt: "2026-10-11",
-        role: "Product, architecture, UI/UX, and full-stack engineering",
-        status: "Public demo · original engagement closed",
-        image: "/images/nativa-market.png",
+        role: "Store design and development",
+        status: "Archived store demo · original engagement closed",
+        image: "/images/review-2026-12-14/nativa-market.jpg",
         imageAlt: "Nativa Market ecommerce storefront showing its natural-products catalogue",
         github: "",
         demo: "https://nativa-gamma.vercel.app/",
         featured: true,
-        category: "Ecommerce and operations"
+        category: "Online store demo"
     },
     {
         title: "Mandalas Hostal",
         slug: "mandalas-hostal",
-        description: "A web experience and operational foundation for two properties, with direct Cloudbeds bookings, PostHog conversion analytics, and a read-only PMS integration.",
-        longDescription: "Mandalas needed to distinguish a social town-center property from a quieter lakeside alternative without fragmenting the brand. The current experience connects each stay to its Cloudbeds booking engine, measures booking and contact intent anonymously, and adds a server-side operational layer for reading inventory and reservations without duplicating the PMS source of truth.",
+        description: "A website that helps travelers explore two hostels, book directly and contact the business. It also connects reservation information for staff.",
+        longDescription: "Mandalas has two hostels with different personalities: one in town and one in a quieter lakeside setting. Travelers needed an easy way to choose the right stay and book it.",
         challenges: [
-            "Communicate two properties with distinct personalities under one brand.",
-            "Connect Cloudbeds booking and operational data without exposing credentials or replicating sensitive information.",
-            "Introduce measurement and automation without compromising performance or mixing the public experience with internal tools."
+            "Present both hostels under one recognizable brand.",
+            "Make direct reservations easy to find.",
+            "Help the business understand which parts of the site lead to booking or contact."
         ],
+        solutionSummary: "I built a website that introduces both hostels, connects guests to their direct booking pages and helps staff view reservation information. Anonymous analytics track booking and contact intent.",
         solutions: [
             "Designed a comparative homepage that introduces both properties in the first viewport.",
             "Connected each property to its Cloudbeds booking engine and implemented a read-only server-side client with a dashboard, room mapping, and operational tools.",
             "Combined Vercel Analytics and PostHog to measure visits and conversion intent through booking_intent and whatsapp_intent events, without autocapture, personal profiles, or session recordings; Playwright protects critical public journeys."
         ],
-        results: "The website remains live on its own domain, sends each property to its direct Cloudbeds booking flow, and anonymously measures which property and touchpoint generate booking or WhatsApp contact intent.",
+        results: "The public homepage reviewed in December introduces both properties, offers a guided choice and links to their Cloudbeds booking flows. The documented analytics track intent rather than confirmed sales; no reservation or staff operation was tested during this review.",
         technologies: ["Next.js 16", "TypeScript", "Cloudbeds API", "PostHog", "Vercel Analytics", "Playwright"],
         evidence: [
             { label: "Production domain", source: "Public product", supports: "The hospitality website is live on its own domain.", url: "https://www.mandalashostels.com/" },
@@ -108,31 +111,32 @@ export const projects = [
             { label: "Critical-route smoke tests", source: "Public source", supports: "Playwright tests cover critical public journeys.", url: "https://github.com/pascal1010100/mandalas/blob/main/tests/e2e/public-site.spec.ts" }
         ] satisfies ProjectEvidence[],
         verifiedAt: "2026-07-14",
-        role: "Product, redesign, Cloudbeds integration, and full-stack engineering",
+        role: "Website redesign, development and booking integration",
         status: "Live website · operational integration evolving",
-        image: "/images/mandalas.png",
+        image: "/images/review-2026-12-14/mandalas-hostal.jpg",
         imageAlt: "Mandalas Hostal website introducing its two Lake Atitlán properties",
         github: "https://github.com/pascal1010100/mandalas",
         demo: "https://www.mandalashostels.com/",
         featured: true,
-        category: "Hospitality and operations"
+        category: "Hostel website and bookings"
     },
     {
         title: "Not Your Money Laundry",
         slug: "not-your-money-laundry",
-        description: "An operational application for requesting laundry pickup, selecting a service level, and coordinating delivery and payment in San Pedro La Laguna.",
-        longDescription: "Not Your Money Laundry turns informal message-based coordination into a guided journey. Customers define service, pickup point, and garment care; the business confirms the route, quantity, and total before washing and keeps every order associated with a coded bag.",
+        description: "A web application that lets customers request laundry pickup, choose a service and coordinate delivery through WhatsApp.",
+        longDescription: "Coordinating laundry pickups through messages can become confusing. Customers and staff need to agree on services, pickup details and pricing.",
         challenges: [
-            "Collect the information needed without turning the request into a heavy form.",
-            "Explain weight- or item-based variable pricing before the final total is known.",
-            "Connect the digital request with the physical operation of bags, routes, and deliveries."
+            "Collect pickup details without a long form.",
+            "Explain pricing before the final weight is known.",
+            "Keep each request connected to the right laundry bag."
         ],
+        solutionSummary: "I created a guided request form that collects service and pickup details and prepares a clear WhatsApp message for the business.",
         solutions: [
             "Built a step-by-step flow for service, pickup, care instructions, and confirmation.",
             "Designed a readable ticket that summarizes the request and prepares the WhatsApp message.",
             "Added unit and end-to-end test foundations to protect the core journey."
         ],
-        results: "The deployed MVP lets customers configure a request, understand the complete process, and continue operational coordination through WhatsApp without upfront payment.",
+        results: "The original reviewed MVP guided customers through a pickup request and prepared WhatsApp coordination without upfront payment. The current public homepage loaded on December 14 and describes local pickup, bag tracking and a final weight-based total. The request submission and delivery flow were not tested.",
         technologies: ["Next.js", "TypeScript", "Supabase", "Zod", "Playwright"],
         evidence: [
             { label: "Operational public demo", source: "Public product", supports: "The laundry request MVP is publicly accessible.", url: "https://not-your-money-laundry.vercel.app/" },
@@ -140,31 +144,32 @@ export const projects = [
             { label: "Unit and E2E tests", source: PRIVATE_PROJECT_EVIDENCE_SOURCE, supports: "Private test suites support the documented core-journey coverage." }
         ] satisfies ProjectEvidence[],
         verifiedAt: "2026-06-30",
-        role: "Product, operational UX, and full-stack engineering",
-        status: "Deployed MVP",
-        image: "/images/not-your-money-laundry.png",
-        imageAlt: "Not Your Money Laundry interface for configuring a pickup request",
+        role: "Application design and development",
+        status: "Public website · request flow review pending",
+        image: "/images/review-2026-12-14/not-your-money-laundry.jpg",
+        imageAlt: "Not Your Money Laundry homepage presenting its pickup service and workflow",
         github: "",
         demo: "https://not-your-money-laundry.vercel.app/",
         featured: true,
-        category: "Local operations"
+        category: "Service request application"
     },
     {
         title: "Nómada Fantasma",
         slug: "nomada-fantasma",
-        description: "A bilingual platform for exploring Guatemala through tours, transportation, bookings, and a map of verified places.",
-        longDescription: "Nómada Fantasma organizes information that is usually scattered across messages, social media, and recommendations. The experience brings magical routes, shuttles, and useful places into one map so travelers can understand their options and move toward a booking.",
+        description: "A bilingual travel website that helps visitors find tours, transportation and places to explore in Guatemala.",
+        longDescription: "Travel information around Guatemala is often spread across messages, social media and personal recommendations. Travelers need one place to explore their options.",
         challenges: [
-            "Unify experiences, transportation, and useful places without losing navigational clarity.",
-            "Present local content in Spanish and English through consistent routes.",
-            "Keep geographic data and booking flows verifiable before publication."
+            "Bring tours, transport and useful places together.",
+            "Make the site accessible in Spanish and English.",
+            "Keep location and booking information verifiable."
         ],
+        solutionSummary: "I built a bilingual travel website with an interactive map, tour catalogue and transportation options.",
         solutions: [
             "Structured the platform around three decisions: experiences, transportation, and map.",
             "Implemented internationalization with language-based routes and localized content.",
             "Added testing, release verification, and a Leaflet-based geographic layer."
         ],
-        results: "The platform is live on its own domain with bilingual navigation, a San Pedro map, an experience catalogue, and booking and transportation journeys.",
+        results: "The website is live on its own domain with Spanish and English navigation, a map of San Pedro and ways to explore tours and transportation.",
         technologies: ["Next.js", "TypeScript", "Supabase", "Leaflet", "next-intl"],
         evidence: [
             { label: "Production domain", source: "Public product", supports: "The travel platform is live on its own domain.", url: "https://nomadafantasma.com/es" },
@@ -172,46 +177,198 @@ export const projects = [
             { label: "Bilingual map and routes", source: "Public product", supports: "The public product includes localized routes and a San Pedro map.", url: "https://nomadafantasma.com/es/mapa?town=san-pedro" }
         ] satisfies ProjectEvidence[],
         verifiedAt: "2026-06-30",
-        role: "Product, architecture, and geographic experience",
+        role: "Website, map and application development",
         status: "Public platform evolving",
-        image: "/images/nomadguide.png",
-        imageAlt: "Nómada Fantasma travel platform with Guatemala experiences and map navigation",
+        image: "/images/review-2026-12-14/nomada-fantasma.jpg",
+        imageAlt: "Nómada Fantasma Spanish homepage presenting routes, experiences and transportation",
         github: "https://github.com/pascal1010100/nomada-fantasma",
         demo: "https://nomadafantasma.com/es",
         featured: false,
-        category: "Tourism and geolocation"
+        category: "Travel website and map"
     },
     {
         title: "GuateRaw Travel",
         slug: "guateraw-travel",
-        description: "An English-language commercial landing page for discovering and booking high-altitude diving, stays, and transportation around Lake Atitlán.",
-        longDescription: "GuateRaw Travel needed to replace a basic WordPress presence with a fast experience aimed at international travelers and focused on conversion. The website organizes the current Recurrente catalogue, explains packages, pricing, and inclusions, and connects each decision to an external booking or a direct WhatsApp inquiry.",
+        description: "An English-language travel website presenting diving, cultural experiences and private transfers around Lake Atitlán.",
+        longDescription: "GuateRaw Travel needed a clearer online presence for international visitors interested in diving and other experiences around Lake Atitlán.",
         challenges: [
-            "Explain high-value travel experiences clearly enough before sending visitors to Recurrente.",
-            "Capture specific international searches for high-altitude scuba diving and services around Lake Atitlán.",
-            "Keep packages, pricing, and inclusions aligned with the commercial source without building a proprietary booking engine."
+            "Explain experiences, packages and pricing clearly.",
+            "Help international travelers find the website through relevant searches.",
+            "Connect visitors to existing booking options without building a new reservation system."
         ],
+        solutionSummary: "I built an English-language travel website with dedicated experience pages, booking guidance and inquiry paths.",
         solutions: [
-            "Built a static English-language landing page with Astro, its own domain, and a hierarchy focused on search and conversion.",
-            "Synchronized three commercial options with Recurrente and made the transition to its booking flow explicit.",
+            "Built an English-language Astro website with dedicated experience and transfer pages.",
+            "Distinguished direct Recurrente checkout for learn-to-dive from services that require an inquiry, and retreat concepts that are still in development.",
             "Implemented social metadata, sitemap, canonicals, FAQs, and TravelAgency, Service, Offer, and FAQPage structured data, together with Vercel Analytics for traffic observation."
         ],
-        results: "The site runs on guaterawtravel.com, presents three verified commercial options, and guides visitors to Recurrente or WhatsApp through an experience optimized for high-altitude diving searches around Lake Atitlán.",
+        results: "The public pages reviewed in December present diving, Santiago cultural experiences, private transfers, and two retreat concepts in development. The booking information distinguishes the learn-to-dive checkout from inquiry-only services. No payment, availability, or search outcome was tested.",
         technologies: ["Astro 7", "TypeScript", "Schema.org", "Vercel Analytics", "Recurrente", "Google Search Console"],
         evidence: [
             { label: "Production domain", source: "Public product", supports: "The commercial travel site is live on its own domain.", url: "https://guaterawtravel.com/" },
-            { label: "Catalogue and booking paths", source: "Public product", supports: "The public experience presents the catalogue and routes visitors toward booking.", url: "https://guaterawtravel.com/#experiencias" },
+            { label: "Catalogue and booking paths", source: "Public product", supports: "The public experience presents the catalogue and routes visitors toward booking.", url: "https://guaterawtravel.com/experiences/" },
+            { label: "Current booking guidance", source: "Public product", supports: "The site distinguishes direct checkout, enquiries and retreats in development.", url: "https://guaterawtravel.com/booking-information/" },
             { label: "SEO and structured data", source: PRIVATE_PROJECT_EVIDENCE_SOURCE, supports: "Private implementation evidence supports the documented technical SEO work." },
             { label: "Vercel Analytics and metadata", source: PRIVATE_PROJECT_EVIDENCE_SOURCE, supports: "Private implementation evidence supports the documented analytics and metadata setup." }
         ] satisfies ProjectEvidence[],
         verifiedAt: "2026-07-14",
-        role: "Conversion strategy, design, and frontend development",
+        role: "Website design, development and search optimization",
         status: "Live website · SEO under observation",
-        image: "/images/guateraw-travel.png",
+        image: "/images/review-2026-12-14/guateraw-travel.jpg",
         imageAlt: "GuateRaw Travel landing page presenting Lake Atitlán diving experiences",
         github: "",
         demo: "https://guaterawtravel.com/",
         featured: false,
-        category: "Commercial landing page"
+        category: "Travel and bookings"
     }
+,
+{
+    title: "Taylor Warner Digital",
+    slug: "taylor-warner-digital",
+    description: "An English-language service website for a fractional project and client leadership practice.",
+    longDescription: "The practice needed a clear online introduction to its services and a direct route for potential clients to start a conversation.",
+    challenges: [
+        "Explain the offer in accessible language.",
+        "Keep the visual identity personal and professional.",
+        "Make contact straightforward."
+    ],
+    solutionSummary: "I developed a responsive commercial website with service information, a personal introduction and direct contact paths.",
+    solutions: [
+        "Structured the public site around the business offer and service navigation.",
+        "Implemented a responsive presentation using the project's own visual identity.",
+        "Connected the contact section to the documented email and Upwork destinations."
+    ],
+    results: "Vercel records a ready production deployment from November 6, 2026, with the business domain configured. The implementation and original social cover were reviewed in the repository on December 14. Both desktop and mobile homepages loaded on December 14. The automated browser encountered a YouTube verification screen in the embedded video; the current services section is used as the cover instead of the blocked video. No client outcome measurements were performed.",
+    technologies: [
+        "Next.js",
+        "React",
+        "TypeScript"
+    ],
+    evidence: [
+        {
+            label: "Production deployment record",
+            source: "Private evidence",
+            supports: "Vercel lists a ready production deployment from the main branch at commit 27b7e687."
+        },
+        {
+            label: "Website implementation",
+            source: "Private evidence",
+            supports: "The repository contains the homepage and typed service and contact configuration."
+        },
+        {
+            label: "Current services capture",
+            source: "Private evidence",
+            supports: "The displayed cover is a browser screenshot of the live services section on December 14."
+        }
+    ] satisfies ProjectEvidence[],
+    verifiedAt: "2026-12-14",
+    role: "Website design and development",
+    status: "Public website · video check pending",
+    image: "/images/review-2026-12-14/taylor-services.jpg",
+    imageAlt: "Taylor Warner Digital current services page with its cream and green visual identity",
+    github: "",
+    demo: "https://taylorwarnerdigital.com/",
+    featured: false,
+    category: "Professional services website"
+},
+{
+    title: "Taller Caos",
+    slug: "taller-caos",
+    description: "An interactive concept website for an independent artisan workshop, presenting its creative process and a way to prepare a project brief.",
+    longDescription: "The design explores how to communicate the intention, material and transformation behind individual handmade pieces.",
+    challenges: [
+        "Communicate the workshop's creative process.",
+        "Present concept studies without misrepresenting them as actual finished commissions.",
+        "Make it possible to prepare an inquiry without storing personal data."
+    ],
+    solutionSummary: "I developed a visual web experience that connects the artisan process to a browser-based brief configurator.",
+    solutions: [
+        "Created a narrative around intention, material, transformation and the individual piece.",
+        "Presented clearly identified conceptual visual studies.",
+        "Implemented a client-side brief flow without an application database or authentication."
+    ],
+    results: "A ready production-target deployment is listed in Vercel. The current repository documents the concept and local brief flow. Both public homepages loaded on December 14. The work is presented as a design concept; client approval of the final website was not verified.",
+    technologies: [
+        "Next.js",
+        "React",
+        "TypeScript"
+    ],
+    evidence: [
+        {
+            label: "Deployment record",
+            source: "Private evidence",
+            supports: "Vercel lists a ready production-target deployment for Taller Caos."
+        },
+        {
+            label: "Implementation and scope",
+            source: "Private evidence",
+            supports: "The repository documents a client-side brief configurator without personal-data storage."
+        },
+        {
+            label: "Current website capture",
+            source: "Private evidence",
+            supports: "The cover is a browser screenshot of the publicly accessible concept on December 14, not evidence of a finished commission."
+        }
+    ] satisfies ProjectEvidence[],
+    verifiedAt: "2026-12-14",
+    role: "Interactive website design and development",
+    status: "Design concept · deployment recorded",
+    image: "/images/review-2026-12-14/taller-caos-hero.jpg",
+    imageAlt: "Taller Caos concept website hero, La materia se rebela, with its workshop atmosphere",
+    github: "",
+    demo: "https://taller-caos.vercel.app/",
+    featured: false,
+    category: "Interactive artisan website concept"
+}
+,
+{
+    title: "Simbiosis",
+    slug: "simbiosis",
+    description: "A digital experience that brings business consulting and technology together.",
+    longDescription: "An independent collaborative initiative exploring how practical business guidance and digital solutions can support businesses at different stages.",
+    challenges: [
+        "Explain two complementary disciplines as one coherent offer.",
+        "Create an immersive experience without obscuring the business message.",
+        "Make the interactive experience usable on smaller screens."
+    ],
+    solutionSummary: "I developed a visual commercial experience with a generative hero, interactive solution exploration and a clear explanation of the working approach.",
+    solutions: [
+        "Built a procedural visual field with a static visual fallback.",
+        "Structured the consulting and technology offers around business needs.",
+        "Implemented an interactive experience using Astro, TypeScript and CSS."
+    ],
+    results: "A ready production deployment is recorded in Vercel and the main source contains the Simbiosis commercial experience. The public homepage loaded in desktop and mobile Chromium on December 14; the cover now shows the actual website hero. This is an independent initiative, not a claim of client results.",
+    technologies: [
+        "Astro",
+        "TypeScript",
+        "Canvas 2D",
+        "CSS"
+    ],
+    evidence: [
+        {
+            label: "Production deployment",
+            source: "Private evidence",
+            supports: "Vercel lists a ready production deployment at revision e5387b02."
+        },
+        {
+            label: "Commercial experience",
+            source: "Private evidence",
+            supports: "Main source documents consulting, technology, and the interactive solution explorer."
+        },
+        {
+            label: "Current website capture",
+            source: "Private evidence",
+            supports: "The displayed image is an unchanged desktop browser screenshot of the published website."
+        }
+    ] satisfies ProjectEvidence[],
+    verifiedAt: "2026-12-14",
+    role: "Interactive experience design and web development",
+    status: "Independent initiative · deployed",
+    image: "/images/review-2026-12-14/simbiosis-hero.jpg",
+    imageAlt: "Simbiosis website hero with its generative network and commercial introduction",
+    github: "",
+    demo: "https://carolina-jose.vercel.app/",
+    featured: false,
+    category: "Consulting and technology website"
+}
 ]

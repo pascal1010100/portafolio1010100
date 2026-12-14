@@ -2,7 +2,16 @@
 import { notFound } from "next/navigation"
 import Link from "next/link"
 import Image from "next/image"
-import { ArrowLeft, ArrowUpRight, Github, ExternalLink, Layers, CheckCircle2, ShieldCheck, LockKeyhole } from "lucide-react"
+import { ArrowLeft, ArrowUpRight, Github, ExternalLink, Layers, ShieldCheck, LockKeyhole } from "lucide-react"
+import type { CSSProperties } from "react"
+import { projectLight } from "@/components/sections/projects/projectLight"
+import { catalogue, archiveLink } from "@/components/sections/projects/projectOrder"
+import { ProjectTransitionLink } from "@/components/sections/projects/ProjectTransitionLink"
+import styles from "./CaseStudy.module.css"
+import { projectStories } from "@/components/sections/projects/projectStories"
+import { CaseJourney } from "@/components/sections/projects/CaseJourney"
+import { CaseGallery } from "@/components/sections/projects/CaseGallery"
+import { additionalViews, mobileOverviews } from "@/components/sections/projects/projectViews"
 import { ProjectShell } from "@/components/layout/ProjectShell"
 import { PRIVATE_PROJECT_EVIDENCE_SOURCE, projects, type ProjectEvidence } from "@/data/projects"
 import { absoluteUrl } from "@/lib/site"
@@ -106,13 +115,14 @@ export async function generateMetadata({ params }: ProjectPageProps) {
 export default async function ProjectPage({ params }: ProjectPageProps) {
     const { slug } = await params
     const project = projects.find((p) => p.slug === slug)
-    const currentIndex = projects.findIndex((p) => p.slug === slug)
-    const nextProject = projects[(currentIndex + 1) % projects.length]
+    const currentIndex = catalogue.findIndex((p) => p.slug === slug)
+    const nextProject = catalogue[(currentIndex + 1) % catalogue.length]
 
     if (!project) {
         notFound()
     }
 
+    const story = projectStories[project.slug] ?? {headline:project.description,need:project.longDescription,build:project.solutionSummary,available:project.results,scope:project.status,journey:[]}
     const pageUrl = absoluteUrl(`/projects/${project.slug}`)
     const projectsUrl = absoluteUrl("/projects")
     const jsonLd = {
@@ -136,7 +146,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
                     name: project.title,
                     applicationCategory: project.category,
                     operatingSystem: "Web",
-                    url: project.demo,
+                    ...(project.demo ? { url: project.demo } : {}),
                 },
             },
             {
@@ -158,224 +168,85 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
             type="application/ld+json"
             dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLd) }}
         />
-        <div className="min-h-screen bg-background relative overflow-hidden">
-            {/* Background Elements */}
-            <div className="absolute inset-0 bg-[url('/images/grid.svg')] opacity-[0.03] pointer-events-none" />
-            <div className="fixed top-0 left-0 w-full h-32 bg-gradient-to-b from-background to-transparent z-10" />
-
-            {/* Dynamic Atmosphere */}
-            <div className="fixed top-0 right-0 w-[500px] h-[500px] bg-primary/10 blur-[100px] rounded-full pointer-events-none opacity-50 mix-blend-screen" />
-
-            <main id="main-content" tabIndex={-1} className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pt-28 pb-16 sm:pt-32 sm:pb-20 relative z-20">
-
-                {/* Navigation */}
-                <Link
-                    href="/projects"
-                    className="mb-12 inline-flex min-h-11 items-center gap-2 py-2 text-sm font-mono text-muted-foreground transition-colors hover:text-primary group"
-                >
-                    <ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" />
-                    Back to projects
-                </Link>
-
-                {/* Header Section */}
-                <div className="grid gap-10 mb-16 lg:grid-cols-2 lg:gap-12 lg:mb-20 lg:items-center">
-                    <div>
-                        <div className="mb-6 flex flex-wrap items-center gap-3">
-                            <span className="px-3 py-1 rounded-full border border-primary/20 bg-primary/5 text-primary text-xs font-mono uppercase tracking-wider">
-                                {project.category}
-                            </span>
-                            <span className="px-3 py-1 rounded-full border border-white/10 bg-white/[0.03] text-white/55 text-xs font-mono uppercase tracking-wider">
-                                {project.status}
-                            </span>
-                            {project.featured && (
-                                <span className="px-3 py-1 rounded-full border border-yellow-500/20 bg-yellow-500/5 text-yellow-500 text-xs font-mono uppercase tracking-wider">
-                                    Featured project
-                                </span>
-                            )}
-                        </div>
-
-                        <h1 className="text-4xl md:text-6xl font-display font-bold text-foreground mb-6 leading-tight">
-                            {project.title}
-                        </h1>
-
-                        <p className="text-lg text-muted-foreground leading-relaxed mb-8 border-l-2 border-white/10 pl-6">
-                            {project.description}
-                        </p>
-
-                        <div className="mb-8 rounded-2xl border border-white/10 bg-white/[0.025] p-4">
-                            <p className="text-xs font-mono uppercase tracking-wider text-zinc-400">Primary role</p>
-                            <p className="mt-2 text-sm text-zinc-300">{project.role}</p>
-                        </div>
-
-                        <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:gap-4">
-                            {project.demo && (
-                                <a href={project.demo} target="_blank" rel="noopener noreferrer" className="group flex min-h-12 items-center justify-center gap-2 rounded-full bg-primary px-6 py-3 font-medium text-primary-foreground transition-colors hover:bg-primary/90">
-                                    View demo <ExternalLink className="w-4 h-4" aria-hidden="true" />
-                                </a>
-                            )}
-                            {project.github && (
-                                <a href={project.github} target="_blank" rel="noopener noreferrer" className="flex min-h-12 items-center justify-center gap-2 rounded-full border border-white/10 bg-white/5 px-6 py-3 font-medium text-white transition-colors hover:bg-white/10">
-                                    View source <Github className="w-4 h-4" aria-hidden="true" />
-                                </a>
-                            )}
+        <main id="main-content" tabIndex={-1} className={styles.caseStudy} data-case-pilot={project.slug==="simbiosis"?"simbiosis":undefined} style={{"--case-accent":projectLight[project.slug]??"#a0dbe8"} as CSSProperties}>
+            <div className={styles.ambient} aria-hidden="true"><Image src={project.image} alt="" fill sizes="320px" className={styles.ambientImage}/></div>
+            <div className={styles.inner}>
+                <ProjectTransitionLink href={archiveLink(project.slug)} slug={project.slug} className={styles.back}><ArrowLeft size={17} aria-hidden="true"/> Back to projects</ProjectTransitionLink>
+                <header className={styles.hero}>
+                    <div className={styles.heroCopy}>
+                        <p className={styles.kicker}>{project.slug==="simbiosis"?"Independent initiative / Digital experience":project.category}</p>
+                        <h1>{project.title}<span aria-hidden="true">.</span></h1>
+                        <p className={styles.description}>{project.slug==="simbiosis"?"Two disciplines. One direction.":story.headline}</p>
+                        {project.slug==="simbiosis"&&<p className={styles.pilotLead}>A digital experience that makes business consulting and technology easy to explore, together.</p>}
+                        <p className={styles.status}><i aria-hidden="true"/>{project.slug==="open-narrative"?"Historical project":project.slug==="taller-caos"?"Design concept":project.slug==="simbiosis"?"Independent initiative":project.slug==="nativa-market"?"Archived store demo":"Public website"}</p>
+                        <div className={styles.actions}>
+                            {project.demo&&<a href={project.demo} target="_blank" rel="noopener noreferrer" data-continuum-action="primary" className={styles.action}>{project.status.includes("demo")?"View demo":"Visit website"} <ExternalLink size={16} aria-hidden="true"/></a>}
+                            {project.github&&<a href={project.github} target="_blank" rel="noopener noreferrer" data-continuum-action="secondary" className={styles.action}>View source <Github size={16} aria-hidden="true"/></a>}
+                            <Link href="#case-context" data-continuum-action="quiet" className={styles.action}>Explore the case <span aria-hidden="true">↓</span></Link>
                         </div>
                     </div>
-
-                    <div className="relative group rounded-2xl overflow-hidden border border-white/10 bg-zinc-900 shadow-2xl shadow-black/50 aspect-video">
-                        <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent z-10" />
-                        <Image
-                            src={project.image}
-                            alt={project.imageAlt}
-                            fill
-                            sizes="(min-width: 1024px) 50vw, 100vw"
-                            priority
-                            className="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-700"
-                        />
+                    <CaseGallery slug={project.slug} index={currentIndex+1} total={projects.length} views={[{label:"Overview",src:project.image,alt:project.imageAlt,mobile:mobileOverviews[project.slug]},...(additionalViews[project.slug]??[])]}/>
+                </header>
+                <section id="case-context" className={styles.narrative} aria-label="Project story">
+                    {project.slug==="simbiosis"&&<div className={styles.pilotStoryHeader}><p className={styles.chapterIndex}>The design behind Simbiosis</p><h2>Make two disciplines feel like one.</h2><p>From understanding a business to finding the right support.</p></div>}
+                    <div className={styles.storyIntro}>
+                        <div className={styles.storyBlock}>
+                            <p className={styles.chapterIndex}>01 / The need</p>
+                            <h2>The challenge</h2>
+                            <p>{project.slug==="simbiosis"?"Two distinct services can be hard to understand as one offer. Simbiosis needed a clear starting point for each business.":story.need}</p>
+                        </div>
+                        <div className={styles.storyBlock}>
+                            <p className={styles.chapterIndex}>02 / The solution</p>
+                            <h2>What I built</h2>
+                            <p>{project.slug==="simbiosis"?"A single experience that introduces the business needs, brings the two disciplines together and opens a path to a conversation.":story.build}</p>
+                        </div>
                     </div>
-                </div>
-
-                {/* Deep Dive Content */}
-                <div className="grid gap-12 lg:grid-cols-12">
-
-                    {/* Sidebar: Tech Stack */}
-                    <aside className="order-2 space-y-8 lg:order-1 lg:col-span-4" aria-label="Project details">
-                        <div className="p-6 rounded-2xl bg-zinc-900/40 border border-white/5 lg:sticky lg:top-32">
-                            <h2 className="text-sm font-mono uppercase text-zinc-400 mb-4 flex items-center gap-2">
-                                <Layers className="w-4 h-4" aria-hidden="true" /> Technologies
-                            </h2>
-                            <div className="flex flex-wrap gap-2">
-                                {project.technologies.map(tech => (
-                                    <span key={tech} className="px-3 py-1.5 bg-black/40 border border-white/10 rounded-md text-xs text-zinc-300 font-mono">
-                                        {tech}
-                                    </span>
-                                ))}
-                            </div>
-
-                            <div className="mt-8 border-t border-white/10 pt-6">
-                                <h2 className="text-sm font-mono uppercase text-zinc-400 mb-4 flex items-center gap-2">
-                                    <ShieldCheck className="w-4 h-4" aria-hidden="true" /> Evidence links and records
-                                </h2>
-                                <p className="mb-2 text-xs text-zinc-400">Reviewed {formatVerifiedDate(project.verifiedAt)}</p>
-                                <p className="mb-4 text-xs leading-5 text-zinc-500">Public items open their source. Private records are identified but are not publicly accessible.</p>
-                                <ul className="space-y-3">
-                                    {project.evidence.map((item) => (
-                                        <li key={`${item.source}-${item.label}`}>
-                                            <EvidenceItem item={item} />
-                                        </li>
-                                    ))}
-                                </ul>
+                    {story.journey.length>0&&<CaseJourney slug={project.slug} steps={story.journey} historic={project.slug==="open-narrative"||project.slug==="not-your-money-laundry"||project.slug==="nativa-market"}/>}
+                    <div className={styles.storyResult}>
+                        <div><p className={styles.chapterIndex}>03 / Today</p><h2>What you can explore today</h2></div>
+                        <div><p>{story.available}</p><p className={styles.scope}>{story.scope}</p></div>
+                    </div>
+                </section>
+                <aside className={styles.detailsDisclosure} aria-label="Project details">
+                    <details>
+                        <summary><span>Behind the project</span><span className={styles.disclosureNote}>Technical details &amp; verification</span></summary>
+                        <div className={styles.detailContent}>
+                            <div className={styles.role}><span>My contribution</span><p>{project.role}</p></div>
+                            <div className={styles.detailsGrid}>
+                                <div>
+                                    <h2><Layers size={16} aria-hidden="true"/> Technologies</h2>
+                                    <div className={styles.technologies}>{project.technologies.map(tech=><span key={tech}>{tech}</span>)}</div>
+                                    <h2 className={styles.detailHeading}>Technical details</h2>
+                                    <ul className={styles.implementation}>{project.solutions.map(solution=><li key={solution}>{solution}</li>)}</ul>
+                                    <h2 className={styles.detailHeading}>Original requirements</h2>
+                                    <p className={styles.note}>{project.longDescription}</p>
+                                    <ul className={styles.implementation}>{project.challenges.map(challenge=><li key={challenge}>{challenge}</li>)}</ul>
+                                    <h2 className={styles.detailHeading}>Verification notes</h2>
+                                    <p className={styles.note}>{project.results}</p>
+                                </div>
+                                <div className={styles.evidence}>
+                                    <h2><ShieldCheck size={16} aria-hidden="true"/> Evidence links and records</h2>
+                                    <p className={styles.date}>Reviewed {formatVerifiedDate(project.verifiedAt)}</p>
+                                    <p className={styles.note}>Public items open their source. Private records are identified but are not publicly accessible.</p>
+                                    <ul>{project.evidence.map(item=><li key={item.source+"-"+item.label}><EvidenceItem item={item}/></li>)}</ul>
+                                </div>
                             </div>
                         </div>
-                    </aside>
-
-                    {/* Main Content: The Case Study */}
-                    <div className="order-1 space-y-16 lg:order-2 lg:col-span-8">
-
-                        {/* Context */}
-                        {project.longDescription && (
-                            <section>
-                                <h2 className="text-2xl font-bold text-white mb-6 flex items-center gap-3">
-                                    <span className="text-primary font-mono text-sm">01.</span> Context
-                                </h2>
-                                <div className="prose prose-invert prose-lg text-zinc-400">
-                                    <p>{project.longDescription}</p>
-                                </div>
-                            </section>
-                        )}
-
-                        {/* Challenges */}
-                        {project.challenges && (
-                            <section>
-                                <h2 className="text-2xl font-bold text-white mb-6 flex items-center gap-3">
-                                    <span className="text-primary font-mono text-sm">02.</span> The challenge
-                                </h2>
-                                <ul className="space-y-4">
-                                    {project.challenges.map((challenge: string, i: number) => (
-                                        <li key={i} className="flex gap-4 items-start p-4 rounded-xl bg-white/[0.025] border border-white/10">
-                                            <span className="mt-1 w-2 h-2 rounded-full bg-cyan-100/50 shrink-0" />
-                                            <span className="text-zinc-300">{challenge}</span>
-                                        </li>
-                                    ))}
-                                </ul>
-                            </section>
-                        )}
-
-                        {/* Solutions */}
-                        {project.solutions && (
-                            <section>
-                                <h2 className="text-2xl font-bold text-white mb-6 flex items-center gap-3">
-                                    <span className="text-primary font-mono text-sm">03.</span> What I built
-                                </h2>
-                                <ul className="space-y-4">
-                                    {project.solutions.map((solution: string, i: number) => (
-                                        <li key={i} className="flex gap-4 items-start p-4 rounded-xl bg-white/[0.025] border border-white/10">
-                                            <span className="mt-1 w-2 h-2 rounded-full bg-cyan-100/50 shrink-0" />
-                                            <span className="text-zinc-300">{solution}</span>
-                                        </li>
-                                    ))}
-                                </ul>
-                            </section>
-                        )}
-
-                        {/* Results */}
-                        {project.results && (
-                            <section>
-                                <h2 className="text-2xl font-bold text-white mb-6 flex items-center gap-3">
-                                    <span className="text-primary font-mono text-sm">04.</span> Outcome
-                                </h2>
-                                <div className="p-6 rounded-2xl bg-gradient-to-br from-cyan-100/[0.08] to-white/[0.02] border border-cyan-100/15">
-                                    <div className="flex items-start gap-4">
-                                        <CheckCircle2 className="w-6 h-6 text-cyan-100/75 mt-1" />
-                                        <p className="text-lg text-zinc-200">{project.results}</p>
-                                    </div>
-                                </div>
-                            </section>
-                        )}
-
-                        {/* Next Project Navigation */}
-                        <div className="pt-20 border-t border-white/5">
-                            <div className="mb-4 flex items-center justify-between gap-4">
-                                <p className="text-sm font-mono text-zinc-400">Next project</p>
-                                <Link href="/projects" className="inline-flex min-h-11 items-center text-sm text-white/55 transition hover:text-white">
-                                    Browse all work
-                                </Link>
-                            </div>
-                            <Link
-                                href={`/projects/${nextProject.slug}`}
-                                className="group block p-6 rounded-2xl bg-zinc-900/40 border border-white/5 hover:bg-white/5 hover:border-primary/20 transition-all sm:p-8"
-                            >
-                                <div className="flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
-                                    <div>
-                                        <h2 className="text-2xl font-bold text-white mb-2 group-hover:text-primary transition-colors">
-                                            {nextProject.title}
-                                        </h2>
-                                        <p className="text-muted-foreground">{nextProject.description}</p>
-                                    </div>
-                                    <div className="w-12 h-12 shrink-0 rounded-full bg-white/5 flex items-center justify-center group-hover:bg-primary group-hover:scale-110 transition-all">
-                                        <ArrowLeft className="w-5 h-5 text-white rotate-180" />
-                                    </div>
-                                </div>
-                            </Link>
-                        </div>
-
-                        <section className="overflow-hidden rounded-[2rem] border border-cyan-100/15 bg-gradient-to-br from-cyan-100/[0.09] via-white/[0.025] to-transparent px-6 py-9 sm:px-8 sm:py-10" aria-labelledby="project-contact-title">
-                            <p className="text-xs font-mono uppercase tracking-[0.18em] text-cyan-100/60">A project with similar constraints?</p>
-                            <h2 id="project-contact-title" className="mt-4 text-3xl font-semibold tracking-[-0.035em] text-white">
-                                Let&apos;s define the clearest path from need to release.
-                            </h2>
-                            <p className="mt-4 max-w-xl leading-7 text-white/60">
-                                Tell me what you are trying to improve, what is getting in the way, and what a useful outcome looks like.
-                            </p>
-                            <Link href="/#contact" className="liquid-sheen mt-7 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-cyan-50 px-6 py-3 text-sm font-semibold text-[var(--observatory-graphite)] transition hover:bg-white sm:w-auto">
-                                Discuss a similar project <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-                            </Link>
-                        </section>
-
-                    </div>
-                </div>
-
-            </main>
-        </div>
+                    </details>
+                </aside>
+                <section className={styles.contact} aria-labelledby="project-contact-title">
+                    <div><p className={styles.kicker}>Need something similar?</p><h2 id="project-contact-title">Let&apos;s talk about your project.</h2><p>Tell me what you want to build or improve.</p></div>
+                    <Link href="/#contact" data-continuum-action="primary" className={styles.action}>Discuss a similar project <ArrowUpRight size={17} aria-hidden="true"/></Link>
+                </section>
+                <section className={styles.next}>
+                    <div className={styles.nextTop}><span>Next project</span><Link href="/projects" data-continuum-action="quiet">Browse all work</Link></div>
+                    <ProjectTransitionLink href={"/projects/"+nextProject.slug} slug={nextProject.slug} className={styles.nextLink}>
+                        <div className={styles.nextImage} data-project-cover={nextProject.slug}><Image src={nextProject.image} alt="" fill sizes="(min-width:768px) 40vw, 88vw" className={styles.image}/></div>
+                        <div><p>{nextProject.category}</p><h2>{nextProject.title}</h2><span className={styles.nextArrow}><ArrowUpRight size={24} aria-hidden="true"/></span></div>
+                    </ProjectTransitionLink>
+                </section>
+            </div>
+        </main>
         </ProjectShell>
     )
 }
