@@ -11,9 +11,9 @@ import { useContinuumExperience } from "./ContinuumExperience"
 
 const services = [
   { tab: "Websites", title: "Reach more customers", service: "Websites and online stores", description: "Help people find you, book a service or buy online.", color: "#a0dbe8", wash: "#274653", cases: [["Mandalas Hostal: Direct online bookings", "mandalas-hostal"], ["GuateRaw Travel: Website with booking options", "guateraw-travel"]] },
-  { tab: "Applications", title: "Bring your idea to life", service: "Custom web applications", description: "Turn your idea into an application people can use.", color: "#c7b9ee", wash: "#413451", cases: [["Nativa Market: Online store demo", "nativa-market"], ["Open Narrative: AI writing tool", "open-narrative"]] },
+  { tab: "Applications", title: "Bring your idea to life", service: "Custom web applications", description: "Create a tool that fits the way your business and customers work.", color: "#c7b9ee", wash: "#413451", cases: [["Nativa Market: Online store demo", "nativa-market"], ["Open Narrative: AI writing tool", "open-narrative"]] },
   { tab: "Automation", title: "Simplify your business", service: "Business tools and automation", description: "Connect your information and reduce repetitive work.", color: "#a5dcc6", wash: "#294a43", cases: [["Not Your Money Laundry: Pickup requests via WhatsApp", "not-your-money-laundry"], ["Mandalas Hostal: Connected reservation and room information", "mandalas-hostal"]] },
-  { tab: "AI Integration", title: "Bring intelligence to your business", service: "AI assistants and integrations", description: "Connect AI to your systems so it can answer questions, use your information and support your team.", color: "#b2c8ff", wash: "#303e60", cases: [["Open Narrative: AI-powered writing assistant", "open-narrative"]] },
+  { tab: "AI Integration", title: "Bring intelligence to your business", service: "AI assistants and integrations", description: "Integrate AI with your business information to answer customer questions and help your team work.", color: "#b2c8ff", wash: "#303e60", cases: [["Open Narrative: AI-powered writing assistant", "open-narrative"]] },
 ] as const
 
 const spring = { type:"spring", stiffness:155,damping:25,mass:.9 } as const

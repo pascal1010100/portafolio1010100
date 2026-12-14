@@ -231,7 +231,7 @@ export default function ContinuumRenderer(){
  <section id="main-content" tabIndex={-1} className="mx-auto flex w-[88%] max-w-[1440px] flex-1 flex-col items-start justify-center py-20 sm:py-28">
  <p className="mb-6 text-[10px] tracking-[.24em] text-[#8ecedc]">INDEPENDENT DIGITAL STUDIO</p>
  <h1 className="max-w-[13ch] text-[clamp(2.75rem,6.5vw,6.5rem)] font-medium leading-[1.04] tracking-[-.055em]">Technology that works for your business<span className="text-[#8ecedc]">.</span></h1>
- <p className="mb-8 mt-6 max-w-[36ch] text-sm leading-relaxed text-[#b1c1ca] sm:text-base">I design and build websites, applications and digital tools to help businesses grow and simplify their daily work.</p>
+ <p className="mb-8 mt-6 max-w-[36ch] text-sm leading-relaxed text-[#b1c1ca] sm:text-base">Websites, custom applications, automation and AI integration. Built to help your business grow and make everyday work easier.</p>
  <div className="flex flex-wrap items-center gap-3 sm:gap-5">
  <Link href="#selected-work" data-continuum-action="primary" className="inline-flex min-h-12 items-center gap-5 px-6 py-3 text-sm">Explore projects <span aria-hidden="true" data-continuum-icon>↗</span></Link>
  <Link href="#contact" data-continuum-action="secondary" className="inline-flex min-h-12 items-center gap-3 px-5 py-3 text-sm">Let&apos;s talk <span aria-hidden="true" data-continuum-icon>↗</span></Link>

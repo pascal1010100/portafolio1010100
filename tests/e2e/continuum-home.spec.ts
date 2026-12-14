@@ -279,3 +279,31 @@ test("spatial camera and projected neural coordinates respond to the same gestur
   await expect.poll(()=>edge.getAttribute("d")).not.toBe(before.edge)
   await expect(page.getByRole("tab",{name:"AI Integration"})).toHaveAttribute("aria-selected","true")
 })
+
+
+test("website and application scenes illustrate actionable sequences",async({page})=>{
+  await page.emulateMedia({reducedMotion:"reduce"})
+  await page.goto("/#services")
+  const services=page.locator("#services")
+  const web=services.locator("[data-service-scene=websites]")
+  await expect(web.locator("[data-web-action]")).toHaveCount(2)
+  await expect(web.locator("[data-web-result]")).toHaveCSS("opacity","1")
+  await services.getByRole("tab",{name:"Applications",exact:true}).click()
+  const app=services.locator("[data-service-scene=applications]")
+  await expect(app).toHaveAttribute("data-selected","true")
+  await expect(app.locator("[data-source=interface][data-destination=process]")).toHaveCount(1)
+  await expect(app.locator("[data-source=data][data-destination=process]")).toHaveCount(1)
+  await expect(app.locator("[data-source=process][data-destination=interface]")).toHaveCount(1)
+})
+
+test("the four services are reflected in the homepage and inquiry guidance",async({page})=>{
+  await page.emulateMedia({reducedMotion:"reduce"})
+  await page.goto("/")
+  await expect(page).toHaveTitle(/automation & AI integration/)
+  await expect(page.locator("#main-content")).toContainText("Websites, custom applications, automation and AI integration.")
+  await page.getByRole("tab",{name:"AI Integration",exact:true}).click()
+  await page.getByRole("link",{name:"Discuss your AI integration"}).click()
+  await expect(page.locator("#contact-project")).toHaveValue("AI Integration")
+  await expect(page.locator("#contact-message")).toHaveAttribute("placeholder",/business information/)
+  await expect(page.locator("#contact-message")).toHaveValue("")
+})

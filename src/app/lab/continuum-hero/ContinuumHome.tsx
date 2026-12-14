@@ -26,7 +26,7 @@ export default function ContinuumHome(){
  <section id="selected-work" aria-labelledby="work-title" className={`${styles.chapter} mx-auto w-[88%] max-w-[1440px] scroll-mt-8 border-t border-white/10 pb-20 pt-20 sm:pb-28 sm:pt-28`}>
  <div className={`${styles.serviceIntro} grid items-end gap-4 lg:grid-cols-[1.6fr_1fr]`}>
  <div><p className="mb-6 text-[11px] font-medium tracking-[.19em] text-[#8ecedc]">03 — SELECTED WORK</p><h2 id="work-title" className="max-w-[22ch] text-balance text-[clamp(1.8rem,3.8vw,3.5rem)] font-medium leading-[1.02] tracking-[-.055em]">See what we build<span className="text-[#8ecedc]">.</span></h2></div>
- <p className="max-w-[34ch] text-[15px] leading-[1.75] text-[#b1c1ca] sm:text-base lg:justify-self-end">Real websites and applications you can explore.</p>
+ <p className="max-w-[34ch] text-[15px] leading-[1.75] text-[#b1c1ca] sm:text-base lg:justify-self-end">Explore real projects and see how they solve different needs.</p>
  </div>
  <ProjectExperience />
  <div className="mt-8 flex flex-wrap items-center justify-between gap-5 border-t border-white/15 pt-6 sm:mt-12">
@@ -53,7 +53,7 @@ export default function ContinuumHome(){
  <div className="grid items-start gap-10 lg:grid-cols-[1fr_1fr] lg:gap-16">
  <div><p className="mb-8 text-[11px] font-medium tracking-[.19em] text-[#8ecedc]">05 — CONTACT</p>
  <h2 id="contact-title" className="max-w-[14ch] text-balance text-[clamp(2.8rem,6vw,6rem)] font-medium leading-[1.05] tracking-[-.055em]">Let&apos;s talk about your idea<span className="text-[#8ecedc]">.</span></h2>
- <p className="mb-7 mt-6 max-w-[38ch] text-base leading-relaxed text-[#b1c1ca]">No technical plan needed. Tell me what you want to do.</p>
+ <p className="mb-7 mt-6 max-w-[38ch] text-base leading-relaxed text-[#b1c1ca]">Tell me what you want to improve. We can work out the technology together.</p>
  <a href="https://wa.me/50242900009" target="_blank" rel="noopener noreferrer" data-continuum-action="primary" className="inline-flex min-h-12 items-center gap-6 px-5 py-3 text-base">Chat on WhatsApp <span aria-hidden="true" data-continuum-icon>↗</span></a>
  <p className="mt-4 text-xs text-[#a0b5bf]">WhatsApp: <a href="https://wa.me/50242900009" className="underline underline-offset-4">+502 4290 0009</a>.</p></div>
  <div className={styles.contactPanel}><ContinuumContactForm /></div>

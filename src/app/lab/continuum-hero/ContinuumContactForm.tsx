@@ -12,6 +12,12 @@ type FormState = {
 }
 
 const whatsappNumber = "50242900009"
+const examples: Record<string,string> = {
+  Websites: "I want customers to find my business and book or buy directly.",
+  Applications: "I need an application to manage my team's daily work.",
+  Automation: "I want reservations and customer messages to stay in sync.",
+  "AI Integration": "I want an AI assistant that can answer questions using my business information.",
+}
 
 export default function ContinuumContactForm() {
   const [fallbackUrl, setFallbackUrl] = useState<string | null>(null)
@@ -100,7 +106,7 @@ export default function ContinuumContactForm() {
                 maxLength={4000}
                 aria-describedby="contact-message-hint contact-message-privacy"
                 className="w-full rounded-sm border border-white/10 bg-black/40 px-4 py-4 text-white placeholder:text-white/55 focus-visible:border-white/30"
-                placeholder="For example: I run a hostel and would like guests to book directly on my website."
+                placeholder={examples[form.project] ?? "For example: I run a hostel and would like guests to book directly on my website."}
                 value={form.message}
                 onChange={(e) => setForm({ ...form, message: e.target.value })}
               />

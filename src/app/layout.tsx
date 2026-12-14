@@ -9,7 +9,7 @@ const socialImage = {
   url: "/social-preview-v2.png",
   width: 1200,
   height: 630,
-  alt: "Pascal.dev — Websites, applications and digital tools",
+  alt: "Pascal.dev — Web, apps, automation & AI integration",
 }
 
 // Font configuration
@@ -31,14 +31,15 @@ const spaceGrotesk = Space_Grotesk({
 
 export const metadata: Metadata = {
   metadataBase: siteUrlObject,
-  title: "Pascal.dev — Websites, applications and digital tools",
+  title: "Pascal.dev — Web, apps, automation & AI integration",
   description:
-    "Independent digital studio building websites, custom applications and tools for businesses.",
+    "Independent digital studio building websites, custom applications, automation and AI integrations for businesses.",
   keywords: [
     "pascal.dev",
     "Digital product design",
     "Full-stack architecture",
-    "AI-assisted development",
+    "AI integration",
+    "Business automation",
     "Experience design",
     "React",
     "Next.js",
@@ -56,15 +57,15 @@ export const metadata: Metadata = {
     type: "website",
     locale: "en_US",
     url: siteUrl,
-    title: "Pascal.dev — Websites, applications and digital tools",
-    description: "Websites, custom applications and tools designed to help businesses grow and simplify daily work.",
+    title: "Pascal.dev — Web, apps, automation & AI integration",
+    description: "Websites, custom applications, automation and AI integration to help businesses grow and simplify daily work.",
     siteName: "pascal.dev",
     images: [socialImage],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Pascal.dev — Websites, applications and digital tools",
-    description: "Websites, custom applications and tools designed to help businesses grow and simplify daily work.",
+    title: "Pascal.dev — Web, apps, automation & AI integration",
+    description: "Websites, custom applications, automation and AI integration to help businesses grow and simplify daily work.",
     images: [socialImage],
   },
   robots: {
