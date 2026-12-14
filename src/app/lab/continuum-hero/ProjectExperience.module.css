@@ -47,3 +47,7 @@
 .archiveLink { display:inline-flex; align-items:center; justify-content:center; gap:.7rem; min-height:52px; padding:.8rem 1.25rem; font-size:.95rem; font-weight:600; order:-1; }
 .archiveCount { font-size:.75rem; font-weight:400; opacity:.75; }
 @media(max-width:480px){.archiveLink{width:100%;}.nextActions{gap:.65rem;}}
+
+/* Compact index: all examples stay accessible without horizontal page overflow. */
+.contextLine{font-size:.82rem;color:#a0dbe8;text-align:center;margin-bottom:.6rem;line-height:1.5;}.index{grid-template-columns:repeat(5,minmax(0,1fr));width:min(100%,54rem);}.tab{gap:.35rem;}.tab:focus-visible{outline:2px solid #a0dbe8;outline-offset:2px;}.copy{padding-block:1rem;}
+@media(max-width:600px){.index{grid-template-columns:repeat(3,minmax(0,1fr));border-radius:1rem;margin-bottom:1rem;}.tab{font-size:.78rem;}.tab:nth-child(4){grid-column:1;}.tab:nth-child(5){grid-column:2/4;}.copy{padding-block:1rem;}.story{margin-top:.8rem;}.story div{padding:.55rem 0;}.nextStep{margin-top:1rem;}.contextLine{text-align:left;}}

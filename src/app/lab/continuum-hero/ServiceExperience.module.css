@@ -71,3 +71,5 @@
 /* One perspective camera for every semantic scene; pointer stays on the stable parent. */
 .spatialStage { display:grid; width:100%; min-width:0; place-items:center; transform-origin:center; }
 @media(prefers-reduced-motion:reduce) { .spatialStage { transform:none !important; } }
+
+.relatedWork{display:inline-flex;min-height:48px;align-items:center;gap:.5rem;color:#cce7ed;font-size:.87rem;margin-top:.55rem;margin-right:.8rem;text-decoration:underline;text-underline-offset:4px;}.relatedWork:focus-visible{outline:2px solid #a0dbe8;outline-offset:3px;}.relatedWork svg{flex-shrink:0;}
