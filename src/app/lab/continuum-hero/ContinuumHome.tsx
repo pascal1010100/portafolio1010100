@@ -24,12 +24,12 @@ export default function ContinuumHome(){
  <ServiceExperience />
  </section>
  <section id="selected-work" aria-labelledby="work-title" className={`${styles.chapter} mx-auto w-[88%] max-w-[1440px] scroll-mt-8 border-t border-white/10 pb-20 pt-20 sm:pb-28 sm:pt-28`}>
- <div className="mb-12 grid items-end gap-6 sm:mb-16 lg:grid-cols-[1.6fr_1fr]">
- <div><p className="mb-6 text-[11px] font-medium tracking-[.19em] text-[#8ecedc]">03 — SELECTED WORK</p><h2 id="work-title" className="max-w-[12ch] text-balance text-[clamp(2.8rem,6.5vw,6.5rem)] font-medium leading-[1.02] tracking-[-.055em]">See what we build<span className="text-[#8ecedc]">.</span></h2></div>
+ <div className={`${styles.serviceIntro} grid items-end gap-4 lg:grid-cols-[1.6fr_1fr]`}>
+ <div><p className="mb-6 text-[11px] font-medium tracking-[.19em] text-[#8ecedc]">03 — SELECTED WORK</p><h2 id="work-title" className="max-w-[22ch] text-balance text-[clamp(1.8rem,3.8vw,3.5rem)] font-medium leading-[1.02] tracking-[-.055em]">See what we build<span className="text-[#8ecedc]">.</span></h2></div>
  <p className="max-w-[34ch] text-[15px] leading-[1.75] text-[#b1c1ca] sm:text-base lg:justify-self-end">Real websites and applications you can explore.</p>
  </div>
  <ProjectExperience />
- <div className="mt-16 flex flex-wrap items-center justify-between gap-5 border-t border-white/15 pt-6 sm:mt-24">
+ <div className="mt-8 flex flex-wrap items-center justify-between gap-5 border-t border-white/15 pt-6 sm:mt-12">
  <span className="text-[11px] font-medium tracking-[.15em] text-[#a0b5bf]">3 FEATURED PROJECTS</span>
  <Link href="/projects" data-continuum-action="quiet" className="inline-flex min-h-11 items-center gap-4 text-sm text-[#c5dce4] hover:text-white focus-visible:outline focus-visible:outline-2">View all projects <span aria-hidden="true" data-continuum-icon>↗</span></Link>
  </div>

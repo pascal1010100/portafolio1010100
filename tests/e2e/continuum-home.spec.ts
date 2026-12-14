@@ -181,6 +181,9 @@ test("keeps a single chapter navigation in reach throughout the journey",async({
     await expect(page).toHaveURL(new RegExp("#"+id+"$"))
     await expect(link).toHaveAttribute("aria-current","location")
     await expect(nav).toBeInViewport()
+    const navBox=await nav.boundingBox()
+    expect(navBox!.y).toBeGreaterThanOrEqual(0)
+    expect(navBox!.y+navBox!.height).toBeLessThanOrEqual(72)
     const box=await page.locator("#"+id).boundingBox()
     expect(box!.y).toBeGreaterThanOrEqual(70)
   }

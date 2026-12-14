@@ -31,7 +31,9 @@ export default function ContinuumNavigation(){
     window.addEventListener("resize",queue)
     return ()=>{window.removeEventListener("scroll",queue);window.removeEventListener("resize",queue);if(frame)cancelAnimationFrame(frame)}
   },[])
-  return <header className={styles.navigation} data-scrolled={scrolled?"true":"false"}>
+  return <>
+    <div className={styles.navigationSpace} aria-hidden="true"/>
+    <header className={styles.navigation} data-scrolled={scrolled?"true":"false"}>
     <div className={styles.navigationInner}>
       <Link href="#top" data-continuum-action="quiet" aria-label="pascal.dev" className={styles.brand}>pascal<span>.</span>dev</Link>
       <nav className={styles.navigationLinks} aria-label="Main navigation">
@@ -39,4 +41,5 @@ export default function ContinuumNavigation(){
       </nav>
     </div>
   </header>
+  </>
 }
