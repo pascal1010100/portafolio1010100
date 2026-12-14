@@ -83,6 +83,7 @@ export default function SemanticServiceScene({active,playing,color,x,y}:{active:
     <motion.g data-service-camera style={{x:dx,y:dy}}>
       {names.map((name,i)=><motion.g key={name} data-service-scene={name} data-selected={active===i?"true":"false"} initial={false} animate={{opacity:active===i?1:0,scale:active===i?1:.94,y:active===i?0:8}} transition={transition} style={{transformOrigin:"210px 160px"}}>
         {i===0&&<>
+          <text x="210" y="24" className={styles.sceneEyebrow}>EXAMPLE · VISIT TO INQUIRY</text>
           <Panel x={32} y={48} w={288} h={196} fill={fill}>
             <path d="M0 29H288" stroke="currentColor" strokeOpacity=".36"/>
             {[13,24,35].map(v=><circle key={v} cx={v} cy="15" r="2.6" fill="currentColor" opacity=".7"/>)}
@@ -91,7 +92,11 @@ export default function SemanticServiceScene({active,playing,color,x,y}:{active:
             <path d="M14 120L55 78L82 103L117 61L163 109V137H14Z" fill="currentColor" opacity=".22"/>
             <rect x="177" y="49" width="90" height="8" rx="3" fill="currentColor" opacity=".75"/>
             <path d="M177 72H263M177 83H252M177 94H238" stroke="currentColor" strokeOpacity=".4" strokeLinecap="round"/>
-            <motion.rect x="177" y="108" width="72" height="23" rx="11" fill="currentColor" initial={false} animate={{opacity:live&&active===0?[.3,.85,.3]:.65}} transition={live&&active===0?{duration:2.7,repeat:Infinity}:{duration:0}}/>
+            <motion.rect data-web-action="desktop" x="177" y="108" width="72" height="23" rx="11" fill="currentColor" initial={false} animate={{opacity:live&&active===0?[.45,.45,.98,.45,.45]:.65}} transition={live&&active===0?{duration,repeat:Infinity,times:[0,.16,.24,.38,1]}:{duration:0}}/>
+            <text x="213" y="123" fill="#09141d" textAnchor="middle" fontSize="9" fontWeight="600">Contact</text>
+            <motion.g initial={false} animate={{x:live&&active===0?[38,38,0,0,38]:0,y:live&&active===0?[28,28,0,0,28]:0,opacity:live&&active===0?[0,.9,1,0,0]:0}} transition={live&&active===0?{duration,repeat:Infinity,times:[0,.07,.24,.4,1]}:{duration:0}}>
+              <path d="M210 124L210 140L215 135L220 144L223 142L218 134L225 134Z" fill="#eefaff" stroke="#12232e" strokeWidth="1"/>
+            </motion.g>
             <path d="M14 155H267M14 169H133M14 180H110" stroke="currentColor" strokeOpacity=".26"/>
           </Panel>
           <Panel x={296} y={108} w={90} h={157} fill={fill}>
@@ -99,10 +104,17 @@ export default function SemanticServiceScene({active,playing,color,x,y}:{active:
             <rect x="9" y="23" width="72" height="51" rx="4" fill="currentColor" opacity=".19"/>
             <path d="M10 65L28 43L42 57L62 35L80 60V74H10Z" fill="currentColor" opacity=".26"/>
             <path d="M11 87H78M11 98H64" stroke="currentColor" strokeOpacity=".6" strokeLinecap="round"/>
-            <rect x="11" y="111" width="68" height="20" rx="10" fill="currentColor" opacity=".65"/>
+            <motion.rect data-web-action="mobile" x="11" y="111" width="68" height="20" rx="10" fill="currentColor" initial={false} animate={{opacity:live&&active===0?[.5,.5,.98,.5,.5]:.65}} transition={live&&active===0?{duration,repeat:Infinity,times:[0,.42,.55,.68,1]}:{duration:0}}/>
+            <text x="45" y="124" fontSize="9" textAnchor="middle" fontWeight="600" fill="#09141d">Contact</text>
+            <motion.circle cx="45" cy="121" r="12" fill="none" stroke="#f0fcff" strokeWidth="1.3" initial={false} animate={{opacity:live&&active===0?[0,0,.9,0,0]:0}} transition={live&&active===0?{duration,repeat:Infinity,times:[0,.45,.55,.7,1]}:{duration:0}}/>
             <path d="M32 145H58" stroke="currentColor" strokeOpacity=".6" strokeLinecap="round"/>
           </Panel>
-          <text x="175" y="278" className={styles.sceneLabel}>Website</text><text x="341" y="288" className={styles.sceneLabel}>Mobile</text>
+          <text x="175" y="274" className={styles.sceneLabel}>Website</text><text x="341" y="287" className={styles.sceneLabel}>Mobile</text>
+          <motion.g data-web-result initial={false} animate={{opacity:live&&active===0?[0,0,1,1,0]:1}} transition={live&&active===0?{duration,repeat:Infinity,times:[0,.57,.7,.91,1]}:{duration:0}}>
+            <rect x="130" y="291" width="160" height="24" rx="12" fill="#152a32" stroke="currentColor" strokeOpacity=".4"/>
+            <path d="M142 302l4 4 7-8" fill="none" stroke="currentColor" strokeWidth="1.5"/>
+            <text x="219" y="306" className={styles.sceneEyebrow}>INQUIRY READY</text>
+          </motion.g>
         </>}
         {i===1&&<>
           <motion.g initial={false} animate={{y:live&&active===1?[-2,2,-2]:0}} transition={live&&active===1?{duration:4,repeat:Infinity}:{duration:0}}>
@@ -114,6 +126,10 @@ export default function SemanticServiceScene({active,playing,color,x,y}:{active:
             </Panel>
           </motion.g>
           <path d="M125 115V129M210 115V129M295 115V129M125 201V215M210 201V215M295 201V215" stroke="currentColor" strokeDasharray="3 4" opacity=".64"/>
+          <Flow from={[210,111]} to={[210,130]} start={.1} end={.26} live={live&&active===1} source="interface" destination="process"/>
+          <Flow from={[210,197]} to={[210,216]} start={.37} end={.53} live={live&&active===1} source="process" destination="data"/>
+          <Flow from={[295,216]} to={[295,197]} start={.64} end={.75} live={live&&active===1} source="data" destination="process"/>
+          <Flow from={[295,130]} to={[295,111]} start={.78} end={.9} live={live&&active===1} source="process" destination="interface"/>
           <Panel x={65} y={130} w={290} h={67} fill={fill}>
             <text x="145" y="20" className={styles.sceneLabel}>Processes</text>
             {[45,145,245].map((v,i)=><g key={v}><rect x={v-25} y="30" width="50" height="25" rx="5" fill="currentColor" opacity=".17"/><path d={"M"+(v-8)+" 42H"+(v+8)} stroke="currentColor" strokeWidth="2"/>{i<2&&<path d={"M"+(v+28)+" 42H"+(v+72)} stroke="currentColor" strokeOpacity=".65"/>}</g>)}
@@ -122,6 +138,7 @@ export default function SemanticServiceScene({active,playing,color,x,y}:{active:
             <text x="108" y="19" className={styles.sceneLabel}>Data</text>
             {[43,108,173].map(v=><g key={v} stroke="currentColor" strokeOpacity=".7" fill="#15232e"><path d={"M"+(v-21)+" 36V55Q"+v+" 68 "+(v+21)+" 55V36Z"}/><ellipse cx={v} cy="36" rx="21" ry="7"/><path d={"M"+(v-21)+" 46Q"+v+" 59 "+(v+21)+" 46"} fill="none"/></g>)}
           </Panel>
+          <text x="210" y="311" className={styles.sceneEyebrow}>INPUT · PROCESS · SAVE · CONFIRM</text>
         </>}
         {i===2&&<>
           <text x="210" y="19" className={styles.sceneEyebrow}>EXAMPLE · ONE NEW BOOKING</text>
