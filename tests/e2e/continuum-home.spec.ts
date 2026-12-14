@@ -99,3 +99,19 @@ test("responds to pointer movement without changing the selected service", async
   await expect.poll(()=>path.getAttribute("d")).not.toBe(before)
   await expect(page.getByRole("tab",{name:"Websites"})).toHaveAttribute("aria-selected","true")
 })
+
+
+test("service changes preserve the stage height on mobile and desktop", async ({page})=>{
+  await page.emulateMedia({reducedMotion:"reduce"})
+  for(const width of [320,390,1440]){
+    await page.setViewportSize({width,height:844})
+    await page.goto("/#services")
+    const stage=page.locator("#services")
+    const height=(await stage.boundingBox())!.height
+    for(const name of ["Applications","Automation","Websites"]){
+      await page.getByRole("tab",{name}).click()
+      await expect(page.getByRole("tabpanel")).toHaveCount(1)
+      expect(Math.abs((await stage.boundingBox())!.height-height)).toBeLessThanOrEqual(1)
+    }
+  }
+})

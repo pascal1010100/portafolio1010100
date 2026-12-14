@@ -17,29 +17,41 @@ const services = [
 // A continuous family of projected 3D contours; all states share the same topology.
 // This is a lightweight SVG projection, not a second WebGL renderer.
 const spring = { stiffness: 155, damping: 25, mass: .9 }
-const rings = Array.from({length: 21}, (_, i) => i)
+const sceneSpring = { stiffness: 205, damping: 29, mass: .85, restDelta: .002, restSpeed: .02 }
+const rings = Array.from({length: 17}, (_, i) => i)
+const samples = Array.from({length: 49}, (_, j) => {
+  const t = j / 48 * Math.PI * 2
+  return { sin2: Math.sin(2*t), cos2: Math.cos(2*t), sin3: Math.sin(3*t), cos3: Math.cos(3*t), sin4: Math.sin(4*t), cos4: Math.cos(4*t), sin: Math.sin(t), cos: Math.cos(t) }
+})
+const latitudes = rings.map(ring => {
+  const latitude = (ring / (rings.length - 1) - .5) * Math.PI * .94
+  return { latitude, sin: Math.sin(latitude), cos: Math.cos(latitude), sin2: Math.sin(2*latitude), sin3: Math.sin(3*latitude), cos3: Math.cos(3*latitude) }
+})
 function contour(ring: number, scene: number, px: number, py: number) {
   const s = Math.max(0, Math.min(2, scene))
-  const latitude = (ring / (rings.length - 1) - .5) * Math.PI * .94
-  const c = Math.cos(latitude)
+  const l = latitudes[ring]
   const bend = .55 * Math.min(s, 1)
   const twist = Math.max(0, s - 1)
   const ax = .38 + .22 * s + py * .22
   const ay = -.46 + px * .30 + .24 * s
+  const sinX=Math.sin(ax),cosX=Math.cos(ax),sinY=Math.sin(ay),cosY=Math.cos(ay)
+  const phase=2*l.latitude+s
+  const sinPhase=Math.sin(phase),cosPhase=Math.cos(phase)
+  const turn=twist*l.latitude*1.7
+  const sinTurn=Math.sin(turn),cosTurn=Math.cos(turn)
   const points: string[] = []
-  for (let j = 0; j <= 80; j++) {
-    const t = j / 80 * Math.PI * 2
-    const wave = 1 + .10 * Math.cos(3*t + latitude*2 + s) + bend*.27*Math.cos(4*t + latitude) + twist*.18*Math.sin(2*t + latitude*3)
-    const rad = 110 * c * wave
-    const x = rad * Math.cos(t + twist*latitude*1.7) + 18*twist*Math.sin(latitude*2)
-    const y = 110 * Math.sin(latitude) * (1 - .18*bend) + 13*bend*Math.sin(t*2)
-    const z = rad * Math.sin(t + twist*latitude*1.7) * (.92 + .15*s)
-    const rx = x*Math.cos(ay) + z*Math.sin(ay)
-    const rz = -x*Math.sin(ay) + z*Math.cos(ay)
-    const ry = y*Math.cos(ax) - rz*Math.sin(ax)
-    const depth = y*Math.sin(ax) + rz*Math.cos(ax)
+  for (const p of samples) {
+    const wave = 1 + .10*(p.cos3*cosPhase-p.sin3*sinPhase) + bend*.27*(p.cos4*l.cos-p.sin4*l.sin) + twist*.18*(p.sin2*l.cos3+p.cos2*l.sin3)
+    const rad = 110*l.cos*wave
+    const x = rad*(p.cos*cosTurn-p.sin*sinTurn)+18*twist*l.sin2
+    const y = 110*l.sin*(1-.18*bend)+13*bend*p.sin2
+    const z = rad*(p.sin*cosTurn+p.cos*sinTurn)*(.92+.15*s)
+    const rx = x*cosY+z*sinY
+    const rz = -x*sinY+z*cosY
+    const ry = y*cosX-rz*sinX
+    const depth = y*sinX+rz*cosX
     const scale = 360/(360-depth)
-    points.push((j ? "L" : "M") + (180+rx*scale).toFixed(2) + " " + (180+ry*scale).toFixed(2))
+    points.push((points.length ? "L" : "M") + (180+rx*scale).toFixed(1) + " " + (180+ry*scale).toFixed(1))
   }
   return points.join(" ") + " Z"
 }
@@ -56,7 +68,7 @@ export default function ServiceExperience() {
   const target = useMotionValue(0)
   const targetX = useMotionValue(0)
   const targetY = useMotionValue(0)
-  const scene = useSpring(target, spring)
+  const scene = useSpring(target, sceneSpring)
   const x = useSpring(targetX, {stiffness:120,damping:24,mass:.85})
   const y = useSpring(targetY, {stiffness:120,damping:24,mass:.85})
   const color = useTransform(scene,[0,1,2],services.map<string>(s=>s.color),{clamp:true})
@@ -89,7 +101,7 @@ export default function ServiceExperience() {
   return <MotionConfig reducedMotion="user">
     <div id="services" className={styles.root} data-active-service={current.tab.toLowerCase()}>
       <div role="tablist" aria-label="Explore services" className={styles.tabs}>
-        {services.map((service,index)=><motion.button key={service.tab} ref={node=>{tabs.current[index]=node}} id={id+"-tab-"+index} type="button" role="tab" aria-selected={active===index} aria-controls={id+"-panel-"+index} tabIndex={active===index?0:-1} className={styles.tab} onKeyDown={event=>keys(event,index)} onClick={()=>select(index)} whileTap={reduced?undefined:{scale:.97}}>
+        {services.map((service,index)=><motion.button key={service.tab} ref={node=>{tabs.current[index]=node}} id={id+"-tab-"+index} type="button" role="tab" aria-selected={active===index} aria-controls={id+"-panel-"+index} tabIndex={active===index?0:-1} className={styles.tab} onKeyDown={event=>keys(event,index)} onClick={()=>select(index)} whileTap={reduced?undefined:{scale:.965}} transition={spring}>
           {active===index&&<motion.span aria-hidden="true" className={styles.indicator} layoutId={id+"-indicator"} transition={reduced?{duration:0}:spring}/>}
           <span aria-hidden="true" className={styles.number}>0{index+1}</span><span>{service.tab}</span>
         </motion.button>)}
@@ -97,7 +109,7 @@ export default function ServiceExperience() {
       <div className={styles.stage}>
         <motion.div className={styles.light} style={{backgroundColor:wash}} aria-hidden="true"/>
         <div className={styles.copy}>
-          {services.map((service,index)=><article key={service.tab} id={id+"-panel-"+index} role="tabpanel" aria-labelledby={id+"-tab-"+index} hidden={active!==index} className={styles.panel}>
+          {services.map((service,index)=><article key={service.tab} id={id+"-panel-"+index} role="tabpanel" aria-labelledby={id+"-tab-"+index} hidden={active!==index} aria-hidden={active!==index} inert={active!==index} className={styles.panel}>
             <motion.div key={active===index?service.tab+"-active":service.tab} initial={reduced?false:{opacity:.65,y:6}} animate={{opacity:1,y:0}} transition={reduced?{duration:0}:{duration:.36,ease:[.22,1,.36,1]}}>
               <h3>{service.title}<span aria-hidden="true">.</span></h3>
               <h4>{service.service}</h4>

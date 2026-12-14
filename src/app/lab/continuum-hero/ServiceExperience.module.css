@@ -23,3 +23,11 @@
 .visualIndex { position:absolute; bottom:1rem; right:1rem; font-size:.7rem; letter-spacing:.15em; }
 @media(max-width:767px) { .stage { grid-template-columns:minmax(0,1fr); min-height:0; margin-top:.8rem; } .visual { grid-row:1; aspect-ratio:1.6; } .geometry { width:min(80%,19rem); } .light { mask-image:radial-gradient(ellipse at 50% 28%,#000,transparent 75%); } .copy { padding:0 0 1.6rem; } .panel h3 { max-width:18ch; } .number { display:none; } }
 @media(prefers-reduced-motion:no-preference) { .tab { transition:color .25s; } .tab:hover { color:#fff; } }
+
+/* Overlay the panels in normal grid sizing so every state reserves the same space. */
+.copy { display:grid; grid-template-columns:minmax(0,1fr); align-items:start; }
+.panel { grid-area:1 / 1; min-width:0; }
+.panel[hidden] { display:block; visibility:hidden; pointer-events:none; }
+.tab { -webkit-tap-highlight-color:transparent; }
+.tab[aria-selected=true] .number { color:#d8f5ff; }
+@media (prefers-reduced-motion:no-preference) { .tab { transition:color .2s, background-color .2s; } .tab:not([aria-selected=true]):hover { background-color:#ffffff09; } }
