@@ -4,6 +4,11 @@ on:
     branches: [main]
     paths:
       - 'scripts/benchmark-continuum.mjs'
+      - 'scripts/prepare-benchmark-fonts.mjs'
+      - 'src/app/layout.tsx'
+      - 'src/app/fonts/**'
+      - 'src/components/sections/projects/**'
+      - 'src/app/projects/**'
       - 'src/app/lab/continuum-hero/**'
       - '.github/workflows/continuum-benchmark.yml'
   workflow_dispatch:
@@ -26,6 +31,7 @@ jobs:
           git worktree add --detach "$RUNNER_TEMP/continuum-baseline" bea237f0a1fda95fcf84879047c9baa6efbf69f2
           pnpm install --frozen-lockfile
           pnpm build
+          node scripts/prepare-benchmark-fonts.mjs "$RUNNER_TEMP/continuum-baseline"
           cd "$RUNNER_TEMP/continuum-baseline"
           pnpm install --frozen-lockfile
           pnpm build

@@ -1,5 +1,5 @@
 import type { Metadata } from "next"
-import { Inter, Space_Grotesk } from "next/font/google"
+import localFont from "next/font/local"
 import "./globals.css"
 import { Analytics } from "@vercel/analytics/react"
 import { SpeedInsights } from "@vercel/speed-insights/next"
@@ -12,20 +12,20 @@ const socialImage = {
   alt: "Pascal.dev — Web, apps, automation & AI integration",
 }
 
-// Font configuration
-const inter = Inter({
-  subsets: ["latin"],
-  display: 'swap',
-  variable: '--font-inter',
-  weight: ['300', '400', '500', '600', '700'],
+// Locally hosted, variable originals. No remote font request during a production build.
+const inter = localFont({
+  src: "./fonts/InterVariable.woff2",
+  display: "swap",
+  variable: "--font-inter",
+  weight: "100 900",
   preload: true,
 })
 
-const spaceGrotesk = Space_Grotesk({
-  subsets: ["latin"],
-  display: 'swap',
-  variable: '--font-space-grotesk',
-  weight: ['300', '400', '500', '600', '700'],
+const spaceGrotesk = localFont({
+  src: "./fonts/SpaceGroteskVariable.woff2",
+  display: "swap",
+  variable: "--font-space-grotesk",
+  weight: "300 700",
   preload: true,
 })
 
