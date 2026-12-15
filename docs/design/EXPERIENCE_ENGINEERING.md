@@ -151,8 +151,10 @@ Experience Engineering no reemplaza TypeScript, lint, build, CI ni validaciones.
 
 Una empresa confiable no solo se ve refinada: también demuestra que sus datos, flujos y publicaciones pasan por controles reproducibles.
 
-## Agua localizada — 15 de diciembre de 2026
+## Agua — superficie ligera y respuesta local, 15 de diciembre de 2026
 
-El cursor deja una estela corta en los reflejos de Continuum. La cámara permanece fija. Se conservan el movimiento ambiental, la pausa, el fallback y la suspensión fuera de vista. El muestreo se limita a doce ondas; cada una desaparece a los 1.6 segundos de tiempo activo. Las coordenadas contemplan el recorte y la posición de `object-cover`.
+Continuum conserva su cámara, altura procedural y material reflectante, con una estela corta localizada bajo el cursor. La superficie se rasteriza como malla indexada de 46,513 vértices; se elimina la búsqueda de hasta 80 muestras y nueve refinamientos por píxel. Las normales siguen siendo analíticas por fragmento. Los reflejos estrechos se filtran con derivadas cuando el navegador las soporta; se solicita antialiasing de geometría.
 
-Validación local: TypeScript, ESLint, datos, catálogo y build correctos. Compilación/enlace del shader y comparación de píxeles mediante GLES/Mesa: cambia la zona cercana y ningún píxel muestreado fuera del radio; al disiparse la onda, el cuadro coincide con la base. Esto valida el shader, no la integración visual del navegador. Se añadió `tests/e2e/water-interaction.spec.ts`; su ejecución y la revisión visual quedan pendientes porque Chromium no está instalado y su descarga fue denegada por el entorno. No se publica esta revisión sin aprobación.
+Se conserva la proyección 8:5 y el recorte de `object-cover`. El presupuesto se limita a 900,000 píxeles en escritorio y 500,000 en pantallas pequeñas, sin sobremuestreo Retina. La pausa, la suspensión fuera de vista, el movimiento reducido y la actualización al redimensionar siguen disponibles. No se añaden dependencias.
+
+Comparación local en Mesa/GLES a 960×600, incluyendo dibujo y lectura de píxeles: el método anterior registró 56–66 ms en tres muestras posteriores al calentamiento; la malla, 20–26 ms. Son mediciones de laboratorio en renderizado por software, no FPS ni tiempos GPU del equipo del usuario. La comparación mantiene resolución, tiempo y material constantes. La prueba de shader confirma cambios cerca del cursor, cero cambios lejanos y retorno exacto al estado base al disiparse la onda. Se adaptaron los checks de pausa y de estela al dibujo indexado y a los shaders y buffers de producción.
