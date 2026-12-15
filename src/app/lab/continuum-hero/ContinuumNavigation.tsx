@@ -32,7 +32,7 @@ export default function ContinuumNavigation(){
     return ()=>{window.removeEventListener("scroll",queue);window.removeEventListener("resize",queue);if(frame)cancelAnimationFrame(frame)}
   },[])
   return <>
-    <div className={styles.navigationSpace} aria-hidden="true"/>
+    <div className={`${styles.navigationSpace} ${styles.heroNavigationSpace}`} aria-hidden="true"/>
     <header className={styles.navigation} data-scrolled={scrolled?"true":"false"}>
     <div className={styles.navigationInner}>
       <Link href="#top" data-continuum-action="quiet" aria-label="pascal.dev" className={styles.brand}>pascal<span>.</span>dev</Link>

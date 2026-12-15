@@ -52,11 +52,16 @@ test("stops WebGL draws when paused and resumes on demand", async ({ page }) => 
   await page.emulateMedia({ reducedMotion: "no-preference" })
   await page.addInitScript(() => {
     const original = WebGLRenderingContext.prototype.drawArrays
+    const indexed = WebGLRenderingContext.prototype.drawElements
     const metrics = { draws: 0 }
     Object.defineProperty(window, "__continuumMetrics", { value: metrics })
     WebGLRenderingContext.prototype.drawArrays = function (...args: Parameters<typeof original>) {
       metrics.draws++
       return original.apply(this, args)
+    }
+    WebGLRenderingContext.prototype.drawElements = function (...args: Parameters<typeof indexed>) {
+      metrics.draws++
+      return indexed.apply(this, args)
     }
   })
   await page.goto("/")
@@ -107,9 +112,11 @@ test("honors initial reduced motion without continuous draws", async ({page}) =>
   await page.emulateMedia({reducedMotion:"reduce"})
   await page.addInitScript(()=>{
     const original=WebGLRenderingContext.prototype.drawArrays
+    const indexed=WebGLRenderingContext.prototype.drawElements
     let count=0
     Object.defineProperty(window,"__drawCount",{get:()=>count})
     WebGLRenderingContext.prototype.drawArrays=function(...args:Parameters<typeof original>){count++;return original.apply(this,args)}
+    WebGLRenderingContext.prototype.drawElements=function(...args:Parameters<typeof indexed>){count++;return indexed.apply(this,args)}
   })
   await page.goto("/")
   await expect(page.getByRole("button",{name:"Play motion"})).toBeVisible({timeout:20000})
@@ -125,9 +132,11 @@ test("suspends draws on simulated visibility and live reduced motion", async ({p
   await page.emulateMedia({reducedMotion:"no-preference"})
   await page.addInitScript(()=>{
     const original=WebGLRenderingContext.prototype.drawArrays
+    const indexed=WebGLRenderingContext.prototype.drawElements
     let count=0
     Object.defineProperty(window,"__drawCount",{get:()=>count})
     WebGLRenderingContext.prototype.drawArrays=function(...args:Parameters<typeof original>){count++;return original.apply(this,args)}
+    WebGLRenderingContext.prototype.drawElements=function(...args:Parameters<typeof indexed>){count++;return indexed.apply(this,args)}
   })
   await page.goto("/")
   await expect(page.getByRole("button",{name:"Pause motion"})).toBeVisible({timeout:20000})
