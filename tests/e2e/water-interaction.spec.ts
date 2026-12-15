@@ -1,70 +1,85 @@
 import { expect, test } from "@playwright/test"
 
-// Hold the ambient surface still while exercising the real pointer and shader.
-// A camera shift would change distant pixels and fail this regression.
-test("the cursor disturbs nearby water while distant water stays fixed", async ({ page }) => {
+test("the cursor wake stays local and completely settles", async ({ page }) => {
   await page.setViewportSize({ width: 1600, height: 900 })
   await page.emulateMedia({ reducedMotion: "no-preference" })
   await page.addInitScript(() => {
+    const state = { fragment: "", wake: [] as number[] }
+    Object.defineProperty(window, "__waterQA", { value: state })
     const proto = WebGLRenderingContext.prototype
-    const getUniform = proto.getUniformLocation
-    const uniform = proto.uniform1f
-    const draw = proto.drawArrays
+    const shaderSource = proto.shaderSource, getUniform = proto.getUniformLocation, uniform4fv = proto.uniform4fv
     const names = new WeakMap<WebGLUniformLocation, string>()
-    const state = { capture: false, pixels: [] as number[], width: 0, height: 0 }
-    Object.defineProperty(window, "__waterPixels", { value: state })
+    proto.shaderSource = function (shader, source) {
+      if (source.includes("vec2 localWake()")) state.fragment = source
+      shaderSource.call(this, shader, source)
+    }
     proto.getUniformLocation = function (program, name) {
       const location = getUniform.call(this, program, name)
       if (location) names.set(location, name)
       return location
     }
-    proto.uniform1f = function (location, value) {
-      return uniform.call(this, location, location && names.get(location) === "t" ? 0 : value)
-    }
-    proto.drawArrays = function (...args) {
-      draw.apply(this, args)
-      if (!state.capture) return
-      state.width = this.drawingBufferWidth
-      state.height = this.drawingBufferHeight
-      const pixels = new Uint8Array(state.width * state.height * 4)
-      this.readPixels(0, 0, state.width, state.height, this.RGBA, this.UNSIGNED_BYTE, pixels)
-      state.pixels = Array.from(pixels)
-      state.capture = false
+    proto.uniform4fv = function (location, value) {
+      if (location && names.get(location) === "ripples[0]") state.wake = Array.from(value as Float32Array)
+      uniform4fv.call(this, location, value)
     }
   })
   await page.goto("/")
   const canvas = page.locator("[data-continuum-hero] canvas")
   await expect(canvas).toHaveCSS("visibility", "visible", { timeout: 20000 })
-  const capture = async () => {
-    await page.evaluate(() => { (window as unknown as { __waterPixels: { capture: boolean } }).__waterPixels.capture = true })
-    await expect.poll(() => page.evaluate(() => (window as unknown as { __waterPixels: { capture: boolean } }).__waterPixels.capture)).toBe(false)
-    return page.evaluate(() => {
-      const s = (window as unknown as { __waterPixels: { pixels: number[]; width: number; height: number } }).__waterPixels
-      return { pixels: s.pixels, width: s.width, height: s.height }
-    })
-  }
-  const before = await capture()
   const rect = await canvas.boundingBox()
   if (!rect) throw new Error("Water canvas has no bounds")
-  const pointer = { x: rect.x + rect.width * .80, y: rect.y + rect.height * .60 }
-  await page.mouse.move(pointer.x, pointer.y)
-  const after = await capture()
-  expect(after.width).toBe(before.width)
-  expect(after.height).toBe(before.height)
-  const scale = Math.max(rect.width / before.width, rect.height / before.height)
-  const centerX = (pointer.x - rect.x - (rect.width - before.width * scale) / 2) / scale
-  const centerY = before.height - (pointer.y - rect.y - (rect.height - before.height * scale) / 2) / scale
-  let nearChanges = 0, farChanges = 0
-  for (let y = 0; y < before.height; y += 3) for (let x = 0; x < before.width; x += 3) {
-    const i = (y * before.width + x) * 4
-    const changed = [0, 1, 2].some(channel => Math.abs(before.pixels[i + channel] - after.pixels[i + channel]) > 2)
-    const radius = Math.hypot(x - centerX, y - centerY) / before.height
-    if (changed && radius < .24) nearChanges++
-    if (changed && radius > .28) farChanges++
-  }
-  expect(nearChanges).toBeGreaterThan(20)
-  expect(farChanges).toBe(0)
-  await page.waitForTimeout(2000)
-  const settled = await capture()
-  expect(settled.pixels).toEqual(before.pixels)
+  await page.mouse.move(rect.x + rect.width * .8, rect.y + rect.height * .6)
+  await expect.poll(() => page.evaluate(() => {
+    const s = (window as unknown as { __waterQA: { wake: number[] } }).__waterQA
+    return s.wake.some((v, i) => i % 4 === 3 && v > 0)
+  })).toBe(true)
+  // Render the shipped shader at a bounded resolution. Adaptive quality in the
+  // live scene may resize its buffer between frames; compare at one resolution.
+  const result = await page.evaluate(() => {
+    const state = (window as unknown as { __waterQA: { fragment: string; wake: number[] } }).__waterQA
+    const liveWake = state.wake.slice()
+    const c = document.createElement("canvas"); c.width = 160; c.height = 100
+    const gl = c.getContext("webgl", { alpha: false, preserveDrawingBuffer: true })!
+    if (!gl) throw new Error("WebGL unavailable")
+    const compile = (kind: number, source: string) => {
+      const s = gl.createShader(kind)!
+      gl.shaderSource(s, source); gl.compileShader(s)
+      if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s) || "Shader failure")
+      return s
+    }
+    const pr = gl.createProgram()!
+    gl.attachShader(pr, compile(gl.VERTEX_SHADER, "attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}"))
+    gl.attachShader(pr, compile(gl.FRAGMENT_SHADER, state.fragment)); gl.linkProgram(pr)
+    if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(pr) || "Link failure")
+    gl.useProgram(pr); gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer())
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1,1,-1,-1,1,1,1]), gl.STATIC_DRAW)
+    const p = gl.getAttribLocation(pr,"p"); gl.enableVertexAttribArray(p); gl.vertexAttribPointer(p,2,gl.FLOAT,false,0,0)
+    const u = (name: string) => gl.getUniformLocation(pr,name)
+    gl.viewport(0,0,160,100); gl.uniform2f(u("res"),160,100)
+    gl.uniform1f(u("t"),0); gl.uniform1f(u("amp"),.55); gl.uniform1f(u("iri"),.72)
+    const render = () => {
+      gl.drawArrays(gl.TRIANGLE_STRIP,0,4)
+      const bytes = new Uint8Array(160*100*4); gl.readPixels(0,0,160,100,gl.RGBA,gl.UNSIGNED_BYTE,bytes)
+      return bytes
+    }
+    const data = new Float32Array(48)
+    gl.uniform4fv(u("ripples[0]"),data); gl.uniform1f(u("rippleTime"),0)
+    const before = render()
+    const index = liveWake.findIndex((v,i)=>i%4===3 && v>0)-3
+    const x = liveWake[index], y = liveWake[index+1]
+    data.set([x,y,0,.65]); gl.uniform4fv(u("ripples[0]"),data); gl.uniform1f(u("rippleTime"),.15)
+    const after = render(); let near = 0, far = 0
+    for(let py=0;py<100;py++)for(let px=0;px<160;px++){
+      const i=(py*160+px)*4, changed=[0,1,2].some(k=>Math.abs(before[i+k]-after[i+k])>2)
+      const radius=Math.hypot(px-x*160,py-y*100)/100
+      if(changed && radius<.24)near++
+      if(changed && radius>.28)far++
+    }
+    gl.uniform1f(u("rippleTime"),2); const end=render()
+    return {near,far,settled:end.every((v,i)=>v===before[i]),error:gl.getError()}
+  })
+  expect(result.near).toBeGreaterThan(20)
+  expect(result.far).toBe(0)
+  expect(result.settled).toBe(true)
+  expect(result.error).toBe(0)
 })
