@@ -131,6 +131,7 @@ export default function ContinuumRenderer(){
  let visible=false;
  let disposed=false;
  let sync=()=>{};
+ let resizeObserver:ResizeObserver|undefined;
  const observer=new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;sync();});
  observer.observe(c);
  const preference=window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -152,6 +153,7 @@ export default function ContinuumRenderer(){
  document.removeEventListener("visibilitychange",onVisibility);
  preference.removeEventListener("change",onPreference);
  observer.disconnect();
+ resizeObserver?.disconnect();
  if(buffer)gl.deleteBuffer(buffer);
  if(program)gl.deleteProgram(program);
  shaders.forEach(s=>gl.deleteShader(s));
@@ -200,9 +202,36 @@ export default function ContinuumRenderer(){
  };
  let hasPresented=false;
  let previousDepth=-1,previousColor=-1;
- const frameInterval=1000/30;
- const resolutions=[[960,600],[768,480],[640,400],[480,300]] as const;
+ // Preserve detail before trading resolution for speed. The final tier makes
+ // only a small reduction, rather than stretching a 480px surface across a hero.
+ const tiers=[{fps:30,scale:1},{fps:24,scale:1},{fps:20,scale:.9}] as const;
  let quality=0,windowStart=0,drawCount=0;
+ let needsDraw=false;
+ function resize(){
+ if(disposed)return;
+ const rect=c!.getBoundingClientRect();
+ if(!rect.width||!rect.height)return;
+ // Keep the original 8:5 camera framing and object-cover crop. Size the source
+ // from its displayed footprint, with a bounded Retina and total pixel budget.
+ const aspect=1.6;
+ const sourceHeight=Math.max(rect.height,rect.width/aspect);
+ const budget=rect.width<768?900000:1600000;
+ const ratio=Math.min(devicePixelRatio||1,1.25,Math.sqrt(budget/(aspect*sourceHeight*sourceHeight)));
+ const height=Math.max(1,Math.round(sourceHeight*ratio*tiers[quality].scale));
+ const width=Math.round(height*aspect);
+ if(c!.width===width&&c!.height===height)return;
+ c!.width=width;c!.height=height;
+ gl!.viewport(0,0,width,height);
+ gl!.uniform2f(u.res,width,height);
+ needsDraw=true;
+ }
+ resizeObserver=new ResizeObserver(()=>{
+ resize();
+ // A paused surface still needs one fresh frame after a layout change.
+ if(needsDraw&&!disposed&&visible&&!document.hidden&&!raf){last=0;raf=requestAnimationFrame(frame);}
+ });
+ resizeObserver.observe(c);
+ resize();
  function resetSample(){windowStart=0;drawCount=0;}
  function adapt(now:number){
  if(!windowStart){windowStart=now;drawCount=0;return;}
@@ -211,12 +240,9 @@ export default function ContinuumRenderer(){
  if(elapsed<3000)return;
  const fps=drawCount*1000/elapsed;
  resetSample();
- if(fps>=24||quality>=resolutions.length-1)return;
+ if(fps>=tiers[quality].fps*.8||quality>=tiers.length-1)return;
  quality++;
- const [width,height]=resolutions[quality];
- c!.width=width;c!.height=height;
- gl!.viewport(0,0,width,height);
- gl!.uniform2f(u.res,width,height);
+ resize();
  }
 
  if(window.matchMedia("(prefers-reduced-motion: reduce)").matches){params.current.motion=0;}
@@ -229,8 +255,9 @@ export default function ContinuumRenderer(){
  t+=dt*v.motion/100*2;
  if(v.motion>0)rippleClock+=dt;
  const changed=v.depth!==previousDepth||v.color!==previousColor;
- if(!lastDraw||changed||(v.motion>0&&now-lastDraw>=frameInterval-1)){
+ if(!lastDraw||needsDraw||changed||(v.motion>0&&now-lastDraw>=1000/tiers[quality].fps-1)){
  if(v.motion>0)adapt(now);
+ needsDraw=false;
  lastDraw=now;
  previousDepth=v.depth;previousColor=v.color;
  gl!.uniform1f(u.t,t);gl!.uniform1f(u.amp,v.depth/100);gl!.uniform1f(u.iri,v.color/100);
@@ -243,7 +270,7 @@ export default function ContinuumRenderer(){
  }
  sync=()=>{
  if(disposed)return;
- if(!visible||document.hidden||(!params.current.motion&&lastDraw)){
+ if(!visible||document.hidden||(!params.current.motion&&lastDraw&&!needsDraw)){
  cancelAnimationFrame(raf);raf=0;last=0;resetSample();
  return;
  }
