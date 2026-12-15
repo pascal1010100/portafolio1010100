@@ -262,7 +262,7 @@ export default function ContinuumRenderer(){
  };
  },[]);
  return (
- <div data-continuum-hero style={{"--hero-service-accent":accent} as CSSProperties} className={`${styles.heroScene} relative isolate flex min-h-[calc(100svh-72px)] flex-col overflow-hidden text-[#edf4f7]`}
+ <div data-continuum-hero style={{"--hero-service-accent":accent} as CSSProperties} className={`${styles.heroScene} relative isolate flex min-h-[100svh] flex-col overflow-hidden text-[#edf4f7]`}
  onPointerMove={event=>{if(playing&&event.pointerType==="mouse")disturb.current(event.clientX,event.clientY);}}>
  <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-30 bg-[#030609]" style={{backgroundImage:"radial-gradient(ellipse at 85% 62%, #263d50 0%, transparent 48%), radial-gradient(ellipse at 72% 30%, #36334b 0%, transparent 42%), linear-gradient(125deg, #030609 35%, #13232e 68%, #080e18 100%)"}}/>
  <canvas ref={canvas} width={960} height={600} aria-hidden="true" className="pointer-events-none absolute inset-0 -z-20 h-full w-full object-cover object-[65%_center] sm:object-center" style={{visibility:error||!ready?"hidden":"visible"}}/>
