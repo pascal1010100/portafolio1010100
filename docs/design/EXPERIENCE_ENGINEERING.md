@@ -150,3 +150,11 @@ Si la respuesta principal es “se ve más bonito”, pero no mejora percepción
 Experience Engineering no reemplaza TypeScript, lint, build, CI ni validaciones. Los convierte en parte de la percepción pública.
 
 Una empresa confiable no solo se ve refinada: también demuestra que sus datos, flujos y publicaciones pasan por controles reproducibles.
+
+## Agua — superficie ligera y respuesta local, 15 de diciembre de 2026
+
+Continuum conserva su cámara, altura procedural y material reflectante, con una estela corta localizada bajo el cursor. La superficie se rasteriza como malla indexada de 46,513 vértices; se elimina la búsqueda de hasta 80 muestras y nueve refinamientos por píxel. Las normales siguen siendo analíticas por fragmento. Los reflejos estrechos se filtran con derivadas cuando el navegador las soporta; se solicita antialiasing de geometría.
+
+Se conserva la proyección 8:5 y el recorte de `object-cover`. El presupuesto se limita a 900,000 píxeles en escritorio y 500,000 en pantallas pequeñas, sin sobremuestreo Retina. La pausa, la suspensión fuera de vista, el movimiento reducido y la actualización al redimensionar siguen disponibles. No se añaden dependencias.
+
+Comparación local en Mesa/GLES a 960×600, incluyendo dibujo y lectura de píxeles: el método anterior registró 56–66 ms en tres muestras posteriores al calentamiento; la malla, 20–26 ms. Son mediciones de laboratorio en renderizado por software, no FPS ni tiempos GPU del equipo del usuario. La comparación mantiene resolución, tiempo y material constantes. La prueba de shader confirma cambios cerca del cursor, cero cambios lejanos y retorno exacto al estado base al disiparse la onda. Se adaptaron los checks de pausa y de estela al dibujo indexado y a los shaders y buffers de producción.

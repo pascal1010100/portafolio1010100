@@ -170,7 +170,9 @@
 
 /* Keep navigation in reach across the entire experience without duplicating links. */
 .navigationSpace { height:72px; }
+.heroNavigationSpace { height:0; }
 .navigation { position:fixed; top:0; left:0; right:0; z-index:30; height:72px; background:#080f17; border-bottom:1px solid rgba(160,219,232,.10); }
+.navigation[data-scrolled="false"] { background:transparent; border-bottom-color:transparent; }
 .navigation[data-scrolled="true"] { background:#0b151e; border-bottom-color:rgba(160,219,232,.22); }
 .navigationInner { display:flex; align-items:center; justify-content:space-between; gap:.5rem; width:88%; max-width:1440px; height:100%; margin-inline:auto; }
 .brand { display:inline-flex; align-items:center; min-height:44px; flex-shrink:0; font-size:clamp(.95rem,2vw,1.15rem); font-weight:600; letter-spacing:.08em; color:#edf4f7; }

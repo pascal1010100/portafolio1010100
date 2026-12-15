@@ -77,11 +77,16 @@ test("stops WebGL draws when paused and resumes on demand", async ({ page }) => 
   await page.emulateMedia({ reducedMotion: "no-preference" })
   await page.addInitScript(() => {
     const original = WebGLRenderingContext.prototype.drawArrays
+    const indexed = WebGLRenderingContext.prototype.drawElements
     const metrics = { draws: 0 }
     Object.defineProperty(window, "__continuumMetrics", { value: metrics })
     WebGLRenderingContext.prototype.drawArrays = function (...args: Parameters<typeof original>) {
       metrics.draws++
       return original.apply(this, args)
+    }
+    WebGLRenderingContext.prototype.drawElements = function (...args: Parameters<typeof indexed>) {
+      metrics.draws++
+      return indexed.apply(this, args)
     }
   })
   await page.goto(route)
