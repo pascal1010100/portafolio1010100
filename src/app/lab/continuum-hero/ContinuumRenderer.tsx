@@ -9,7 +9,25 @@ import type { CSSProperties } from "react";
 const fragment = `precision highp float;
 uniform vec2 res;
 uniform float t,amp,iri;
-uniform vec2 gesture;
+uniform float rippleTime;
+uniform vec4 ripples[12];
+// Screen-space wave normals keep the disturbance exactly beneath the pointer,
+// including when object-cover crops the rendered surface on wide screens.
+vec2 localWake(){
+vec2 slope=vec2(0.);
+for(int i=0;i<12;i++){
+float age=rippleTime-ripples[i].z;
+if(ripples[i].w<=0.||age<0.||age>1.6)continue;
+vec2 delta=(gl_FragCoord.xy/res-ripples[i].xy)*vec2(res.x/res.y,1.);
+float radius=length(delta);
+float front=radius-age*.10;
+float phase=front*65.;
+float envelope=exp(-front*front*650.-age*2.8)*(1.-smoothstep(.15,.24,radius));
+float gradient=(65.*cos(phase)-1300.*front*sin(phase))*envelope;
+slope+=delta/max(radius,.012)*gradient*.007*ripples[i].w;
+}
+return slope;
+}
 float water(vec2 p){
 vec2 q=p;
 q.x+=.65*sin(p.y*.64+t*.28);
@@ -42,8 +60,8 @@ return c;
 }
 void main(){
 vec2 p=(gl_FragCoord.xy/res-.5)*vec2(res.x/res.y,1.);
-vec3 ro=vec3(.5+gesture.x*.35,2.7+gesture.y*.12,-5.8);
-vec3 rd=normalize(vec3(p.x*.92+gesture.x*.045,-.49+p.y*.72+gesture.y*.025,1.));
+vec3 ro=vec3(.5,2.7,-5.8);
+vec3 rd=normalize(vec3(p.x*.92,-.49+p.y*.72,1.));
 float lo=max(0.,(ro.y-amp-.001)/(-rd.y));
 float end=(ro.y+amp+.001)/(-rd.y);
 float start=lo,hi=lo;
@@ -63,7 +81,8 @@ if(x.y>water(x.xz))lo=m;else hi=m;
 }
 vec2 q=(ro+rd*hi).xz;
 vec3 surface=waterGradient(q);
-vec3 n=normalize(vec3(-surface.y,1.,-surface.z));
+vec2 wake=localWake();
+vec3 n=normalize(vec3(-surface.y+wake.x,1.,-surface.z+wake.y));
 vec3 r=reflect(rd,n);
 float f=clamp(dot(n,-rd),0.,1.);
 float fres=pow(1.-f,4.);
@@ -88,7 +107,7 @@ export default function ContinuumRenderer(){
  const [previewService,setPreviewService]=useState<number|null>(null);
  const accent=serviceThemes[previewService??activeService].color;
  const motion=playing?22:0;
- const gesture=useRef({x:0,y:0});
+ const disturb=useRef<(x:number,y:number)=>void>(()=>{});
  const [error,setError]=useState("");
  const [ready,setReady]=useState(false);
  const wake=useRef<()=>void>(()=>{});
@@ -129,6 +148,7 @@ export default function ContinuumRenderer(){
  c.removeEventListener("webglcontextlost",onContextLost);
  cancelAnimationFrame(raf);
  wake.current=()=>{};
+ disturb.current=()=>{};
  document.removeEventListener("visibilitychange",onVisibility);
  preference.removeEventListener("change",onPreference);
  observer.disconnect();
@@ -157,10 +177,27 @@ export default function ContinuumRenderer(){
  gl.bindBuffer(gl.ARRAY_BUFFER,buffer);
  gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);
  const p=gl.getAttribLocation(pr,"p");gl.enableVertexAttribArray(p);gl.vertexAttribPointer(p,2,gl.FLOAT,false,0,0);
- const u={res:gl.getUniformLocation(pr,"res"),t:gl.getUniformLocation(pr,"t"),amp:gl.getUniformLocation(pr,"amp"),iri:gl.getUniformLocation(pr,"iri"),gesture:gl.getUniformLocation(pr,"gesture")};
+ const u={res:gl.getUniformLocation(pr,"res"),t:gl.getUniformLocation(pr,"t"),amp:gl.getUniformLocation(pr,"amp"),iri:gl.getUniformLocation(pr,"iri"),rippleTime:gl.getUniformLocation(pr,"rippleTime"),ripples:gl.getUniformLocation(pr,"ripples[0]")};
  gl.viewport(0,0,c.width,c.height);gl.uniform2f(u.res,c.width,c.height);
  let t=0,last=0,lastDraw=0;
- let gx=0,gy=0;
+ let rippleClock=0,rippleIndex=0,lastDisturbance=-1;
+ let previousPointer:{x:number;y:number}|null=null;
+ const rippleData=new Float32Array(12*4);
+ // Sample a short trail; a stationary cursor never emits new waves.
+ disturb.current=(clientX,clientY)=>{
+ if(!params.current.motion||preference.matches||!visible||document.hidden)return;
+ const rect=c.getBoundingClientRect();
+ if(!rect.width||!rect.height)return;
+ if(previousPointer&&Math.hypot(clientX-previousPointer.x,clientY-previousPointer.y)<7)return;
+ if(rippleClock-lastDisturbance<.035)return;
+ const scale=Math.max(rect.width/c.width,rect.height/c.height);
+ const [objectX,objectY]=getComputedStyle(c).objectPosition.split(" ").map(value=>parseFloat(value)/100);
+ const x=(clientX-rect.left-(rect.width-c.width*scale)*objectX)/(c.width*scale);
+ const y=1-(clientY-rect.top-(rect.height-c.height*scale)*objectY)/(c.height*scale);
+ rippleData.set([x,y,rippleClock,.65],rippleIndex*4);
+ rippleIndex=(rippleIndex+1)%12;
+ previousPointer={x:clientX,y:clientY};lastDisturbance=rippleClock;
+ };
  let hasPresented=false;
  let previousDepth=-1,previousColor=-1;
  const frameInterval=1000/30;
@@ -190,14 +227,14 @@ export default function ContinuumRenderer(){
  const dt=last?Math.min(.08,(now-last)/1000):0;
  last=now;
  t+=dt*v.motion/100*2;
- const response=1-Math.exp(-9*dt);
- if(v.motion>0){gx+=(gesture.current.x-gx)*response;gy+=(gesture.current.y-gy)*response;}
+ if(v.motion>0)rippleClock+=dt;
  const changed=v.depth!==previousDepth||v.color!==previousColor;
  if(!lastDraw||changed||(v.motion>0&&now-lastDraw>=frameInterval-1)){
  if(v.motion>0)adapt(now);
  lastDraw=now;
  previousDepth=v.depth;previousColor=v.color;
- gl!.uniform1f(u.t,t);gl!.uniform1f(u.amp,v.depth/100);gl!.uniform1f(u.iri,v.color/100);gl!.uniform2f(u.gesture,gx,gy);
+ gl!.uniform1f(u.t,t);gl!.uniform1f(u.amp,v.depth/100);gl!.uniform1f(u.iri,v.color/100);
+ gl!.uniform1f(u.rippleTime,rippleClock);gl!.uniform4fv(u.ripples,rippleData);
  gl!.drawArrays(gl!.TRIANGLE_STRIP,0,4);
  if(!hasPresented){hasPresented=true;setReady(true);}
  }
@@ -226,8 +263,7 @@ export default function ContinuumRenderer(){
  },[]);
  return (
  <div data-continuum-hero style={{"--hero-service-accent":accent} as CSSProperties} className={`${styles.heroScene} relative isolate flex min-h-[calc(100svh-72px)] flex-col overflow-hidden text-[#edf4f7]`}
- onPointerMove={event=>{if(!playing||event.pointerType!=="mouse")return;const rect=event.currentTarget.getBoundingClientRect();gesture.current={x:Math.max(-1,Math.min(1,2*(event.clientX-rect.left)/rect.width-1)),y:Math.max(-1,Math.min(1,2*(event.clientY-rect.top)/rect.height-1))};}}
- onPointerLeave={()=>{gesture.current={x:0,y:0};}}>
+ onPointerMove={event=>{if(playing&&event.pointerType==="mouse")disturb.current(event.clientX,event.clientY);}}>
  <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-30 bg-[#030609]" style={{backgroundImage:"radial-gradient(ellipse at 85% 62%, #263d50 0%, transparent 48%), radial-gradient(ellipse at 72% 30%, #36334b 0%, transparent 42%), linear-gradient(125deg, #030609 35%, #13232e 68%, #080e18 100%)"}}/>
  <canvas ref={canvas} width={960} height={600} aria-hidden="true" className="pointer-events-none absolute inset-0 -z-20 h-full w-full object-cover object-[65%_center] sm:object-center" style={{visibility:error||!ready?"hidden":"visible"}}/>
  <div aria-hidden="true" className={styles.heroServiceLight}/>
