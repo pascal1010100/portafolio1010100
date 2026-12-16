@@ -215,3 +215,8 @@
 .submenu a[aria-current="page"]{text-decoration:underline;text-underline-offset:.3em;color:#edf4f7;}
 @media(max-width:767px){.submenuToggle{display:grid;}.navigationInner:has(.submenuToggle){width:96%;gap:.2rem;}.navigationInner:has(.submenuToggle) .navigationLinks{gap:0;}.navigationInner:has(.submenuToggle) .navigationLink{padding-inline:.24rem;min-width:0;}.navigationInner:has(.submenuToggle) .brand{font-size:.88rem;letter-spacing:.03em;}}
 @media(max-width:360px){.navigationInner:has(.submenuToggle) .navigationLinks{font-size:.68rem;}.navigationInner:has(.submenuToggle) .submenuToggle{width:40px;}}
+
+.languageSwitch{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;color:#b1dce6;font-size:.74rem;letter-spacing:.06em;font-weight:600;flex-shrink:0;border-radius:999px}
+.languageSwitch:hover,.languageSwitch:focus-visible{color:#fff;background:#263e49;outline-offset:2px}
+@media(max-width:480px){.navigationInner{width:96%;gap:.15rem}.navigationLinks{gap:0;font-size:.7rem}.portfolio .navigationLink{min-width:0;padding-inline:.22rem}.languageSwitch{min-width:36px}.navigationInner .brand{font-size:.95rem}}
+@media(max-width:360px){.navigationInner .brand{font-size:.85rem}.navigationLinks{font-size:.65rem}.languageSwitch{min-width:32px}}

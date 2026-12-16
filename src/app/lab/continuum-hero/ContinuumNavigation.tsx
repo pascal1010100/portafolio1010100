@@ -1,5 +1,8 @@
 "use client"
+import { localize, type Locale } from "@/lib/i18n"
+
 import Link from "next/link"
+import { LanguageSwitch } from "@/components/layout/LanguageSwitch"
 import { useEffect, useState } from "react"
 import styles from "./ContinuumHome.module.css"
 
@@ -9,7 +12,8 @@ const chapters = [
   {id:"contact",label:"Contact"},
 ] as const
 
-export default function ContinuumNavigation(){
+export default function ContinuumNavigation({locale = "en"}: {locale?: Locale}){
+  const t = (en: string, es: string) => localize(locale, en, es)
   const [active,setActive]=useState("")
   const [scrolled,setScrolled]=useState(false)
   useEffect(()=>{
@@ -36,9 +40,9 @@ export default function ContinuumNavigation(){
     <header className={styles.navigation} data-scrolled={scrolled?"true":"false"}>
     <div className={styles.navigationInner}>
       <Link href="#top" data-continuum-action="quiet" aria-label="pascal.dev" className={styles.brand}>pascal<span>.</span>dev</Link>
-      <nav className={styles.navigationLinks} aria-label="Main navigation">
-        {chapters.map(({id,label})=><Link key={id} href={"#"+id} aria-current={active===id?"location":undefined} data-continuum-action="nav" className={styles.navigationLink}>{label}</Link>)}
-      </nav>
+      <nav className={styles.navigationLinks} aria-label={t("Main navigation", "Navegación principal")}>
+        {chapters.map(({id,label},index)=><Link key={id} href={"#"+id} aria-current={active===id?"location":undefined} data-continuum-action="nav" className={styles.navigationLink}>{locale === "es" ? ["Servicios","Proyectos","Contacto"][index] : label}</Link>)}
+      <LanguageSwitch locale={locale}/></nav>
     </div>
   </header>
   </>

@@ -22,7 +22,7 @@ export function ProjectTransitionLink({href,slug,...props}:Props){
    // Offscreen images should not fly in from outside the viewport.
    if(rect.bottom<=0||rect.top>=window.innerHeight||rect.width<=0)return
    event.preventDefault()
-   const targetSelector=href.startsWith("/projects#")?"[data-archive-camera][data-project-cover]":"[data-case-cover][data-project-cover]"
+   const targetSelector=/^\/(?:es\/)?projects#/.test(href)?"[data-archive-camera][data-project-cover]":"[data-case-cover][data-project-cover]"
    let destination:HTMLElement|undefined
    let navigated=false
    const navigate=()=>{if(!navigated){navigated=true;router.push(href)}}

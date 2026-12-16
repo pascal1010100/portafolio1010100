@@ -1,9 +1,10 @@
+import { languageAlternates, localizedPath, localize, type Locale } from "@/lib/i18n"
 import type { Metadata } from "next"
 import localFont from "next/font/local"
 import "./globals.css"
 import { Analytics } from "@vercel/analytics/react"
 import { SpeedInsights } from "@vercel/speed-insights/next"
-import { siteUrl, siteUrlObject } from "@/lib/site"
+import { absoluteUrl, siteUrl, siteUrlObject } from "@/lib/site"
 
 const socialImage = {
   url: "/social-preview-v2.png",
@@ -29,11 +30,15 @@ const spaceGrotesk = localFont({
   preload: true,
 })
 
-export const metadata: Metadata = {
+export function rootMetadata(locale: Locale): Metadata {
+ const title=localize(locale,"Pascal.dev — Web, apps, automation & AI integration","Pascal.dev — Web, aplicaciones, automatización e IA")
+ const description=localize(locale,"Independent digital studio building websites, custom applications, automation and AI integrations for businesses.","Estudio digital independiente que desarrolla sitios web, aplicaciones a medida, automatización e integraciones de IA para negocios.")
+ const socialDescription=localize(locale,"Websites, custom applications, automation and AI integration to help businesses grow and simplify daily work.","Sitios web, aplicaciones a medida, automatización e IA para ayudar a que tu negocio crezca y simplificar el trabajo diario.")
+ const url=absoluteUrl(localizedPath(locale,"/"))
+ return {
   metadataBase: siteUrlObject,
-  title: "Pascal.dev — Web, apps, automation & AI integration",
-  description:
-    "Independent digital studio building websites, custom applications, automation and AI integrations for businesses.",
+  title,
+  description,
   keywords: [
     "pascal.dev",
     "Digital product design",
@@ -51,22 +56,22 @@ export const metadata: Metadata = {
   authors: [{ name: "Pascal.dev", url: siteUrl }],
   creator: "Pascal.dev",
   alternates: {
-    canonical: siteUrl,
+    ...languageAlternates(locale,"/"),
   },
   openGraph: {
     type: "website",
-    locale: "en_US",
-    url: siteUrl,
-    title: "Pascal.dev — Web, apps, automation & AI integration",
-    description: "Websites, custom applications, automation and AI integration to help businesses grow and simplify daily work.",
+    locale: locale === "es" ? "es_GT" : "en_US",
+    url,
+    title,
+    description: socialDescription,
     siteName: "pascal.dev",
-    images: [socialImage],
+    images: [{...socialImage,alt:title}],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Pascal.dev — Web, apps, automation & AI integration",
-    description: "Websites, custom applications, automation and AI integration to help businesses grow and simplify daily work.",
-    images: [socialImage],
+    title,
+    description: socialDescription,
+    images: [{...socialImage,alt:title}],
   },
   robots: {
     index: true,
@@ -79,15 +84,16 @@ export const metadata: Metadata = {
       "max-snippet": -1,
     },
   },
-}
+}}
 
-export default function RootLayout({
-  children,
+export function RootLayout({
+  children, locale,
 }: {
+  locale: Locale
   children: React.ReactNode
 }) {
   return (
-    <html lang="en" className={`${inter.variable} ${spaceGrotesk.variable}`} suppressHydrationWarning>
+    <html lang={locale} className={`${inter.variable} ${spaceGrotesk.variable}`} suppressHydrationWarning>
       <body
         className={`${inter.className} bg-background text-foreground antialiased`}
         suppressHydrationWarning
