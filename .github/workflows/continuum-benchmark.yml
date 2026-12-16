@@ -5,11 +5,14 @@ on:
     paths:
       - 'scripts/benchmark-continuum.mjs'
       - 'scripts/prepare-benchmark-fonts.mjs'
-      - 'src/app/layout.tsx'
+      - 'src/app/RootLayout.tsx'
+      - 'src/app/(en)/layout.tsx'
+      - 'src/app/es/layout.tsx'
       - 'src/app/fonts/**'
       - 'src/components/sections/projects/**'
-      - 'src/app/projects/**'
-      - 'src/app/lab/continuum-hero/**'
+      - 'src/app/(en)/projects/**'
+      - 'src/app/es/projects/**'
+      - 'src/app/(en)/lab/continuum-hero/**'
       - '.github/workflows/continuum-benchmark.yml'
   workflow_dispatch:
 permissions:
