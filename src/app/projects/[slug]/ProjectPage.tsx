@@ -216,7 +216,7 @@ export async function ProjectPage({ params, locale = "en" }: ProjectPageProps & 
                         <div><p>{story.available}</p><p className={styles.scope}>{story.scope}</p></div>
                     </div>
                 </section>
-                <aside className={styles.detailsDisclosure} aria-label={t("Project details", "Detalles del proyecto")}>
+                <aside data-language-anchor="case-details" className={styles.detailsDisclosure} aria-label={t("Project details", "Detalles del proyecto")}>
                     <details>
                         <summary><span>{t("Behind the project", "Detrás del proyecto")}</span><span className={styles.disclosureNote}>{t("Technical details & verification", "Detalles técnicos y verificación")}</span></summary>
                         <div className={styles.detailContent}>
@@ -243,11 +243,11 @@ export async function ProjectPage({ params, locale = "en" }: ProjectPageProps & 
                         </div>
                     </details>
                 </aside>
-                <section className={styles.contact} aria-labelledby="project-contact-title">
+                <section data-language-anchor="case-contact" className={styles.contact} aria-labelledby="project-contact-title">
                     <div><p className={styles.kicker}>{t("Need something similar?", "¿Necesitas algo similar?")}</p><h2 id="project-contact-title">{t("Let's talk about your project.", "Hablemos de tu proyecto.")}</h2><p>{t("Tell me what you want to build or improve.", "Cuéntame qué quieres construir o mejorar.")}</p></div>
                     <Link href={localizedPath(locale,"/#contact")} data-continuum-action="primary" className={styles.action}>{t("Discuss a similar project ", "Hablemos de un proyecto similar ")}<ArrowUpRight size={17} aria-hidden="true"/></Link>
                 </section>
-                <section className={styles.next}>
+                <section data-language-anchor="case-next" className={styles.next}>
                     <div className={styles.nextTop}><span>{t("Next project", "Siguiente proyecto")}</span><Link href={localizedPath(locale,"/projects")} data-continuum-action="quiet">{t("Browse all work", "Ver todos los proyectos")}</Link></div>
                     <ProjectTransitionLink href={localizedPath(locale,"/projects/"+nextProject.slug)} slug={nextProject.slug} className={styles.nextLink}>
                         <div className={styles.nextImage} data-project-cover={nextProject.slug}><Image src={nextProject.image} alt="" fill sizes="(min-width:768px) 40vw, 88vw" className={styles.image}/></div>

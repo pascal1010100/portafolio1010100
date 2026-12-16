@@ -157,7 +157,7 @@ export function ProjectArchive({locale = "en"}: {locale?: Locale}){
             </button>)}
           </div>
         </aside>
-        <article role="tabpanel" id={id+"-panel"} aria-labelledby={id+"-"+current.slug} className={styles.stage+" group"} data-archive-stage data-project={current.slug}>
+        <article role="tabpanel" id={id+"-panel"} aria-labelledby={id+"-"+current.slug} className={styles.stage+" group"} data-archive-stage data-language-anchor="archive-current" data-project={current.slug}>
           <motion.div aria-hidden="true" className={styles.field} data-archive-light animate={{backgroundColor:accent}} transition={{duration:reduced?0:.65}}/>
           <div className={styles.screenTop}><span><i/> {current.category}</span><span>{pad(index+1)} / {pad(filtered.length)}</span></div>
           <div className={styles.visual} data-archive-gesture onPointerDown={beginGesture} onPointerUp={endGesture} onPointerCancel={()=>{gesture.current=null}} onPointerMove={point} onPointerLeave={()=>{px.set(0);py.set(0)}} onClickCapture={event=>{if(suppressClick.current&&event.detail!==0){event.preventDefault();event.stopPropagation();suppressClick.current=false}}}>
@@ -190,7 +190,7 @@ export function ProjectArchive({locale = "en"}: {locale?: Locale}){
           </motion.div>
         </article>
       </div>:<div className={styles.empty}><p role="status">{t("No projects match your search.", "Ningún proyecto coincide con tu búsqueda.")}</p><button type="button" data-continuum-action="secondary" onClick={()=>{setSearchQuery("");setFilter("All")}}>{t("Clear filters", "Limpiar filtros")}</button></div>}
-      <section className={styles.contact} aria-labelledby="projects-contact-title">
+      <section data-language-anchor="archive-contact" className={styles.contact} aria-labelledby="projects-contact-title">
         <div><h2 id="projects-contact-title">{t("Have a project in mind", "¿Tienes un proyecto en mente")}<span>?</span></h2><p>{t("Tell me what you want to improve.", "Cuéntame qué quieres mejorar.")}</p></div>
         <Link href={localizedPath(locale,"/#contact")} data-continuum-action="secondary" className={styles.caseLink}>{t("Discuss a project","Hablemos de un proyecto")} <ArrowUpRight size={18} aria-hidden="true"/></Link>
       </section>

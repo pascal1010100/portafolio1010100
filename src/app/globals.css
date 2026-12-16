@@ -382,3 +382,22 @@ html[data-project-transition]::view-transition-group(continuum-project-cover){an
 html[data-project-transition]::view-transition-old(root),html[data-project-transition]::view-transition-new(root){animation-duration:.24s;}
 html[data-project-transition]::view-transition-image-pair(continuum-project-cover){isolation:isolate;}
 @media(prefers-reduced-motion:reduce){html[data-project-transition]::view-transition-group(*),html[data-project-transition]::view-transition-old(*),html[data-project-transition]::view-transition-new(*){animation-duration:0s!important;}}
+
+/* Language changes cross root layouts; keep the initial hero out of the paint
+   until the matching reading position has been restored. */
+html[data-language-restoring] { background: #030609; }
+html[data-language-restoring] body { visibility: hidden; }
+@view-transition { navigation: auto; }
+html[data-language-switch]::view-transition-old(root),
+html[data-language-switch]::view-transition-new(root) {
+  animation-duration: 180ms;
+  animation-timing-function: ease-out;
+}
+html:not([data-language-switch]):not([data-project-transition])::view-transition-old(root),
+html:not([data-language-switch]):not([data-project-transition])::view-transition-new(root) {
+  animation-duration: 0s;
+}
+@media (prefers-reduced-motion: reduce) {
+  html[data-language-switch]::view-transition-old(root),
+  html[data-language-switch]::view-transition-new(root) { animation-duration: 0s !important; }
+}

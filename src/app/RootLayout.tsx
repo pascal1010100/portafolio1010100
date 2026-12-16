@@ -1,5 +1,6 @@
 import { languageAlternates, localizedPath, localize, type Locale } from "@/lib/i18n"
 import type { Metadata } from "next"
+import { restoreLanguageScrollScript } from "@/lib/language-scroll"
 import localFont from "next/font/local"
 import "./globals.css"
 import { Analytics } from "@vercel/analytics/react"
@@ -94,6 +95,7 @@ export function RootLayout({
 }) {
   return (
     <html lang={locale} className={`${inter.variable} ${spaceGrotesk.variable}`} suppressHydrationWarning>
+      <head><script dangerouslySetInnerHTML={{__html:restoreLanguageScrollScript}} /></head>
       <body
         className={`${inter.className} bg-background text-foreground antialiased`}
         suppressHydrationWarning
