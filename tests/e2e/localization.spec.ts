@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test"
+import { siteUrl } from "../../src/lib/site"
 
 const slugs=["mandalas-hostal","taylor-warner-digital","taller-caos","simbiosis","nomada-fantasma","guateraw-travel","open-narrative","not-your-money-laundry","nativa-market"]
 
@@ -9,8 +10,10 @@ test("switches between languages on matching public pages",async({page})=>{
   await expect(page).toHaveURL(/\/es$/)
   await expect(page.locator("html")).toHaveAttribute("lang","es")
   await expect(page.getByRole("heading",{name:"Tecnología que funciona para tu negocio."})).toBeVisible()
-  await expect(page.locator('link[hreflang="en"]')).toHaveAttribute("href",/\/$/)
-  await expect(page.locator('link[hreflang="es"]')).toHaveAttribute("href",/\/es$/)
+  const enAlternate = await page.locator('link[hreflang="en"]').getAttribute("href")
+  const esAlternate = await page.locator('link[hreflang="es"]').getAttribute("href")
+  expect(new URL(enAlternate!).href).toBe(new URL("/",siteUrl).href)
+  expect(new URL(esAlternate!).href).toBe(new URL("/es",siteUrl).href)
   await page.getByRole("link",{name:"Ver todos los proyectos"}).click()
   await expect(page).toHaveURL(/\/es\/projects$/)
   await expect(page.getByRole("heading",{name:"Explora nuestros proyectos."})).toBeVisible()
