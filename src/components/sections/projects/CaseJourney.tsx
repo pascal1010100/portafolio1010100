@@ -1,4 +1,6 @@
 "use client"
+import { localize, type Locale } from "@/lib/i18n"
+
 
 import { useState } from "react"
 import { motion, useReducedMotion } from "framer-motion"
@@ -8,11 +10,12 @@ import type { JourneyStep } from "./projectStories"
 import styles from "./CaseJourney.module.css"
 
 const symbols={compass:Compass,hotel:Hotel,calendar:CalendarDays,globe:Globe,map:Map,route:Route,book:BookOpen,message:MessageCircle,bag:ShoppingBag,pin:MapPin,search:Search,cart:ShoppingCart,file:FileText,scan:ScanText,spark:Sparkles,users:Users,mail:Mail,gem:Gem,layers:Layers,pencil:PencilRuler}
-export function CaseJourney({steps,slug,historic=false}:{steps:readonly JourneyStep[];slug:string;historic?:boolean}){
+export function CaseJourney({steps,slug,historic=false,locale="en"}:{steps:readonly JourneyStep[];slug:string;historic?:boolean;locale?:Locale}){
+  const t = (en: string, es: string) => localize(locale, en, es)
  const [active,setActive]=useState(0)
  const reduced=!!useReducedMotion()
  return <section className={styles.journey} aria-labelledby="case-journey-title" data-case-journey data-journey-pilot={slug==="simbiosis"?"true":undefined}>
-   <div className={styles.header}><h2 id="case-journey-title">{historic?"The original experience":"How it works"}</h2><p>{slug==="simbiosis"?"Explore the three steps":"Choose a step to explore"}</p></div>
+   <div className={styles.header}><h2 id="case-journey-title">{historic?t("The original experience","La experiencia original"):t("How it works","Cómo funciona")}</h2><p>{slug==="simbiosis"?t("Explore the three steps","Explora los tres pasos"):t("Choose a step to explore","Elige un paso para explorarlo")}</p></div>
    <ol className={styles.steps}>
      {steps.map(([icon,title],i)=>{
        const Symbol=symbols[icon as keyof typeof symbols]??Compass
@@ -24,7 +27,7 @@ export function CaseJourney({steps,slug,historic=false}:{steps:readonly JourneyS
        </li>
      })}
    </ol>
-   <CaseScene slug={slug} active={active} reduced={reduced}/>
+   <CaseScene locale={locale} slug={slug} active={active} reduced={reduced}/>
    <p className={styles.selectedDescription} aria-live="polite">{steps[active][2]}</p>
  </section>
 }

@@ -1,4 +1,6 @@
 "use client"
+import { localize, serviceLabel, type Locale } from "@/lib/i18n"
+
 
 import { useEffect, useState } from "react"
 import { useContinuumExperience } from "./ContinuumExperience"
@@ -19,7 +21,8 @@ const examples: Record<string,string> = {
   "AI Integration": "I want an AI assistant that can answer questions using my business information.",
 }
 
-export default function ContinuumContactForm() {
+export default function ContinuumContactForm({locale = "en"}: {locale?: Locale}) {
+  const t = (en: string, es: string) => localize(locale, en, es)
   const [reference,setReference]=useState<string|null>(null)
   const [fallbackUrl, setFallbackUrl] = useState<string | null>(null)
   const [form, setForm] = useState<FormState>({
@@ -31,26 +34,26 @@ export default function ContinuumContactForm() {
   const {inquiry}=useContinuumExperience()
   useEffect(()=>{
     if(!inquiry)return
-    setForm(previous=>({...previous,project:inquiry.service}))
+    setForm(previous=>({...previous,project:serviceLabel(locale,inquiry.service)}))
     setReference(inquiry.reference??null)
     setFallbackUrl(null)
-  },[inquiry])
+  },[inquiry,locale])
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault()
 
     const details = [
-      `Name: ${form.name.trim()}`,
-      form.project.trim() ? `Project or idea: ${form.project.trim()}` : "",
-      reference ? `Reference project: ${reference}` : "",
+      `${t("Name", "Nombre")}: ${form.name.trim()}`,
+      form.project.trim() ? `${t("Project or idea", "Proyecto o idea")}: ${form.project.trim()}` : "",
+      reference ? `${t("Reference project", "Proyecto de referencia")}: ${reference}` : "",
     ].filter(Boolean)
 
     const message = [
-      "Hi Pascal, I visited Pascal.dev and would like to discuss a project.",
+      t("Hi Pascal, I visited Pascal.dev and would like to discuss a project.", "Hola Pascal, visité Pascal.dev y me gustaría conversar sobre un proyecto."),
       "",
       ...details,
       "",
-      "Context:",
+      t("Context:", "Contexto:"),
       form.message.trim(),
     ].join("\n")
 
@@ -71,27 +74,27 @@ export default function ContinuumContactForm() {
             aria-describedby="contact-form-instructions"
           >
             <p id="contact-form-instructions" className="text-sm leading-6 text-white/60">
-              Fields marked with <span aria-hidden="true">*</span>
-              <span className="sr-only">asterisk</span> are required.
+              {t("Fields marked with", "Los campos marcados con")} <span aria-hidden="true">*</span>
+              <span className="sr-only">{t("asterisk", "asterisco")}</span> {t("are required.", "son obligatorios.")}
             </p>
             {reference&&<div className="flex flex-wrap items-center justify-between gap-2 rounded-md border border-cyan-100/20 bg-cyan-100/5 px-3 py-2 text-sm">
-              <p role="status" className="text-cyan-100">Inspired by: {reference}</p>
-              <button type="button" data-continuum-action="quiet" className="min-h-11 text-xs underline underline-offset-4" onClick={()=>{setReference(null);setFallbackUrl(null)}}>Remove reference</button>
+              <p role="status" className="text-cyan-100">{t("Inspired by:","Inspirado en:")} {reference}</p>
+              <button type="button" data-continuum-action="quiet" className="min-h-11 text-xs underline underline-offset-4" onClick={()=>{setReference(null);setFallbackUrl(null)}}>{t("Remove reference", "Quitar referencia")}</button>
             </div>}
-            <InputField
-              label="Name"
+            <InputField locale={locale}
+              label={t("Name", "Nombre")}
               id="contact-name"
               name="name"
               autoComplete="name"
               required
-              hint="Enter at least 2 characters."
+              hint={t("Enter at least 2 characters.", "Escribe al menos 2 caracteres.")}
               minLength={2}
               maxLength={100}
               value={form.name}
               onChange={(e: React.ChangeEvent<HTMLInputElement>) => setForm({ ...form, name: e.target.value })}
             />
-            <InputField
-              label="What do you need help with?"
+            <InputField locale={locale}
+              label={t("What do you need help with?", "¿En qué necesitas ayuda?")}
               id="contact-project"
               name="project"
               autoComplete="off"
@@ -101,8 +104,8 @@ export default function ContinuumContactForm() {
             />
             <div>
               <label htmlFor="contact-message" className="mb-3 block text-sm font-medium text-muted-foreground">
-                Tell me about your idea <span aria-hidden="true" className="text-cyan-100/75">*</span>
-                <span className="sr-only"> (required)</span>
+                {t("Tell me about your idea", "Cuéntame tu idea")} <span aria-hidden="true" className="text-cyan-100/75">*</span>
+                <span className="sr-only">{t(" (required)", " (obligatorio)")}</span>
               </label>
               <textarea
                 id="contact-message"
@@ -113,24 +116,24 @@ export default function ContinuumContactForm() {
                 maxLength={4000}
                 aria-describedby="contact-message-hint contact-message-privacy"
                 className="w-full rounded-sm border border-white/10 bg-black/40 px-4 py-4 text-white placeholder:text-white/55 focus-visible:border-white/30"
-                placeholder={examples[form.project] ?? "For example: I run a hostel and would like guests to book directly on my website."}
+                placeholder={locale === "es" ? "Por ejemplo: tengo un hostal y quiero que mis huéspedes reserven directamente en mi sitio." : examples[form.project] ?? "For example: I run a hostel and would like guests to book directly on my website."}
                 value={form.message}
                 onChange={(e) => setForm({ ...form, message: e.target.value })}
               />
               <p id="contact-message-hint" className="mt-3 text-xs leading-5 text-white/65">
-                Enter at least 10 characters to explain your idea.
+                {t("Enter at least 10 characters to explain your idea.","Escribe al menos 10 caracteres para explicar tu idea.")}
               </p>
               <p id="contact-message-privacy" className="mt-2 text-xs leading-5 text-white/55">
-                Nothing is sent automatically. You can review and confirm the message inside WhatsApp.
+                {t("Nothing is sent automatically. You can review and confirm the message inside WhatsApp.","No se envía nada automáticamente. Puedes revisar y confirmar el mensaje en WhatsApp.")}
               </p>
             </div>
             <Button type="submit" size="lg" data-continuum-action="primary" className="min-h-12 w-full justify-center">
               <MessageCircle className="mr-2 h-5 w-5" aria-hidden="true" data-continuum-icon />
-              Continue to WhatsApp
+              {t("Continue to WhatsApp","Continuar a WhatsApp")}
             </Button>
             {fallbackUrl && (
               <p role="status" className="text-sm leading-6 text-white/70">
-                If WhatsApp did not open, {" "}
+                {t("If WhatsApp did not open,", "Si WhatsApp no se abrió,")} {" "}
                 <a href={fallbackUrl} data-continuum-action="quiet" target="_blank" rel="noreferrer" className="font-medium text-cyan-100 underline underline-offset-4">
                   Open the prepared message directly
                 </a>.
@@ -143,9 +146,11 @@ export default function ContinuumContactForm() {
 type InputFieldProps = React.InputHTMLAttributes<HTMLInputElement> & {
   label: string
   hint?: string
+  locale?: Locale
 }
 
-function InputField({ label, id, hint, required, ...props }: InputFieldProps) {
+function InputField({ label, id, hint, required, locale = "en", ...props }: InputFieldProps) {
+  const t = (en: string, es: string) => localize(locale, en, es)
   const hintId = hint && id ? `${id}-hint` : undefined
 
   return (
@@ -155,7 +160,7 @@ function InputField({ label, id, hint, required, ...props }: InputFieldProps) {
         {required && (
           <>
             {" "}<span aria-hidden="true" className="text-cyan-100/75">*</span>
-            <span className="sr-only"> (required)</span>
+            <span className="sr-only">{t(" (required)", " (obligatorio)")}</span>
           </>
         )}
       </label>

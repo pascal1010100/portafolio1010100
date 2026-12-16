@@ -1,4 +1,6 @@
 "use client"
+import { localize, localizedPath, serviceLabel, type Locale } from "@/lib/i18n"
+
 
 import { useEffect, useId, useRef, useState } from "react"
 import type { CSSProperties, KeyboardEvent, PointerEvent } from "react"
@@ -6,6 +8,7 @@ import Image, { getImageProps } from "next/image"
 import Link from "next/link"
 import { ArrowLeft, ArrowRight, ArrowUpRight, Github, Search, X } from "lucide-react"
 import { AnimatePresence, motion, useIsPresent, useMotionValue, useSpring, useTransform, useReducedMotion } from "framer-motion"
+import { localizedProject } from "@/data/projects-es"
 import { projects } from "@/data/projects"
 import { serviceThemes } from "@/app/lab/continuum-hero/serviceThemes"
 import styles from "./ProjectArchive.module.css"
@@ -39,7 +42,8 @@ function Cover({project,reduced}:{project:typeof projects[number];reduced:boolea
  </motion.div>
 }
 
-export function ProjectArchive(){
+export function ProjectArchive({locale = "en"}: {locale?: Locale}){
+  const t = (en: string, es: string) => localize(locale, en, es)
   const [searchQuery,setSearchQuery]=useState("")
   const [filter,setFilter]=useState<Filter>("All")
   const [selected,setSelected]=useState(catalogue[0].slug)
@@ -55,7 +59,8 @@ export function ProjectArchive(){
   const suppressClick=useRef(false)
   const warmed=useRef(new Set<string>())
   const query=searchQuery.trim().toLowerCase()
-  const filtered=catalogue.filter(project=>(filter==="All"||classification[project.slug]?.includes(filter))&&(!query||[project.title,project.description,project.category,...project.technologies].some(value=>value.toLowerCase().includes(query))))
+  const localizedCatalogue = catalogue.map(project=>localizedProject(project,locale))
+  const filtered=localizedCatalogue.filter(project=>(filter==="All"||classification[project.slug]?.includes(filter))&&(!query||[project.title,project.description,project.category,...project.technologies].some(value=>value.toLowerCase().includes(query))))
   const current=filtered.find(project=>project.slug===selected)??filtered[0]
   const index=current?filtered.findIndex(project=>project.slug===current.slug):0
   // Warm only the immediate neighbours using the same optimized image candidates as the stage.
@@ -124,30 +129,30 @@ export function ProjectArchive(){
     <div className={styles.inner}>
       <header className={styles.intro}>
         <div>
-          <Link href="/" className={styles.back}><ArrowLeft size={15} aria-hidden="true"/> Back to home</Link>
-          <p className={styles.eyebrow}>PASCAL.DEV / WORK</p>
-          <h1>Explore our projects<span>.</span></h1>
+          <Link href={localizedPath(locale,"/")} className={styles.back}><ArrowLeft size={15} aria-hidden="true"/>{t(" Back to home", " Volver al inicio")}</Link>
+          <p className={styles.eyebrow}>{t("PASCAL.DEV / WORK", "PASCAL.DEV / PROYECTOS")}</p>
+          <h1>{t("Explore our projects", "Explora nuestros proyectos")}<span>.</span></h1>
         </div>
-        <p className={styles.lead}>Explore what we've built. Choose a project to discover the idea, the solution and the real product.</p>
+        <p className={styles.lead}>{t("Explore what we've built. Choose a project to discover the idea, the solution and the real product.", "Explora lo que hemos construido. Elige un proyecto para conocer la idea, la solución y el producto real.")}</p>
       </header>
       <div className={styles.controls}>
-        <div className={styles.filters} role="group" aria-label="Filter projects">
-          {filters.map(item=><button key={item} type="button" aria-pressed={filter===item} onClick={()=>setFilter(item)}>{item}</button>)}
+        <div className={styles.filters} role="group" aria-label={t("Filter projects", "Filtrar proyectos")}>
+          {filters.map(item=><button key={item} type="button" aria-pressed={filter===item} onClick={()=>setFilter(item)}>{serviceLabel(locale,item)}</button>)}
         </div>
         <div className={styles.search}>
-          <label htmlFor="project-search" className="sr-only">Search projects by name, category, or technology</label>
+          <label htmlFor="project-search" className="sr-only">{t("Search projects by name, category, or technology", "Buscar proyectos por nombre, categoría o tecnología")}</label>
           <Search size={17} aria-hidden="true"/>
-          <input id="project-search" type="search" value={searchQuery} onChange={event=>setSearchQuery(event.target.value)} placeholder="Search projects"/>
-          {searchQuery&&<button type="button" onClick={()=>setSearchQuery("")} aria-label="Clear project search"><X size={17}/></button>}
+          <input id="project-search" type="search" value={searchQuery} onChange={event=>setSearchQuery(event.target.value)} placeholder={t("Search projects", "Buscar proyectos")}/>
+          {searchQuery&&<button type="button" onClick={()=>setSearchQuery("")} aria-label={t("Clear project search", "Borrar búsqueda")}><X size={17}/></button>}
         </div>
       </div>
       {current?<div className={styles.explorer} data-archive-explorer>
         <aside className={styles.index}>
-          <div className={styles.indexHeader}><span>ALL WORK</span><span role="status">{filtered.length} of {projects.length} projects</span></div>
-          <div ref={rail} role="tablist" aria-label="Project index" className={styles.tabs}>
+          <div className={styles.indexHeader}><span>{t("ALL WORK", "TODOS LOS PROYECTOS")}</span><span role="status">{filtered.length} {t("of","de")} {projects.length} {t("projects","proyectos")}</span></div>
+          <div ref={rail} role="tablist" aria-label={t("Project index", "Índice de proyectos")} className={styles.tabs}>
             {filtered.map((project,i)=><button key={project.slug} ref={node=>{tabs.current[project.slug]=node}} role="tab" type="button" id={id+"-"+project.slug} aria-controls={id+"-panel"} aria-selected={current.slug===project.slug} tabIndex={current.slug===project.slug?0:-1} onClick={()=>setSelected(project.slug)} onKeyDown={event=>key(event,i)} className={styles.tab} aria-label={project.title}>
               {current.slug===project.slug&&<motion.span aria-hidden="true" className={styles.indicator} layoutId={id+"-selection"} transition={reduced?{duration:0}:{type:"spring",stiffness:155,damping:25,mass:.9}}/>}
-              <span className={styles.thumbnail} aria-hidden="true"><Image src={project.image} alt="" fill sizes="160px" className={styles.thumbImage}/><span className={styles.number}>{pad(catalogue.indexOf(project)+1)}</span></span>
+              <span className={styles.thumbnail} aria-hidden="true"><Image src={project.image} alt="" fill sizes="160px" className={styles.thumbImage}/><span className={styles.number}>{pad(catalogue.findIndex(p=>p.slug===project.slug)+1)}</span></span>
               <span className={styles.tabText}>{project.title}</span>
             </button>)}
           </div>
@@ -160,34 +165,34 @@ export function ProjectArchive(){
               <AnimatePresence initial={false}>{<motion.div key={current.slug} className={styles.ambientLayer} initial={reduced?false:{opacity:0}} animate={{opacity:.48}} exit={{opacity:0}} transition={{duration:reduced?0:.6}}><Image src={current.image} alt="" fill sizes="320px" className={styles.atmosphereImage}/></motion.div>}</AnimatePresence>
             </div>
             <motion.div className={styles.screen} data-archive-camera data-project-cover={current.slug} style={reduced?{}:{transformPerspective:1400,rotateX,rotateY}}>
-              <ProjectTransitionLink href={"/projects/"+current.slug} slug={current.slug} aria-label={"Explore "+current.title} className={styles.imageLink}>
+              <ProjectTransitionLink href={localizedPath(locale,"/projects/"+current.slug)} slug={current.slug} aria-label={t("Explore ","Explorar ")+current.title} className={styles.imageLink}>
                 {reduced?<Image src={current.image} alt={current.imageAlt} fill sizes={coverSizes} className={styles.image} draggable={false} data-cover-active="true"/>:<AnimatePresence initial={false}><Cover key={current.slug} project={current} reduced={reduced}/></AnimatePresence>}
               </ProjectTransitionLink>
               <motion.div aria-hidden="true" className={styles.glare} style={reduced?{opacity:0}:{background:glare}}/>
             </motion.div>
           </div>
           <div className={styles.screenBottom}>
-            <span><span className={styles.desktopHint}>Explore the project</span><span className={styles.touchHint}>Swipe to explore</span></span>
+            <span><span className={styles.desktopHint}>{t("Explore the project", "Explorar el proyecto")}</span><span className={styles.touchHint}>{t("Swipe to explore", "Desliza para explorar")}</span></span>
             <div className={styles.stepper}>
-              <button type="button" aria-label="Previous project" disabled={filtered.length<2} onClick={()=>move(index-1)}><ArrowLeft size={18}/></button>
-              <button type="button" aria-label="Next project" disabled={filtered.length<2} onClick={()=>move(index+1)}><ArrowRight size={18}/></button>
+              <button type="button" aria-label={t("Previous project", "Proyecto anterior")} disabled={filtered.length<2} onClick={()=>move(index-1)}><ArrowLeft size={18}/></button>
+              <button type="button" aria-label={t("Next project", "Proyecto siguiente")} disabled={filtered.length<2} onClick={()=>move(index+1)}><ArrowRight size={18}/></button>
             </div>
           </div>
           <motion.div key={current.slug+"-copy"} className={styles.copy} initial={reduced?false:{opacity:.6,y:5}} animate={{opacity:1,y:0}} transition={reduced?{duration:0}:{duration:.35}}>
             <p className={styles.category}>{current.status}</p>
-            <h2><ProjectTransitionLink href={"/projects/"+current.slug} slug={current.slug}>{current.title}</ProjectTransitionLink></h2>
+            <h2><ProjectTransitionLink href={localizedPath(locale,"/projects/"+current.slug)} slug={current.slug}>{current.title}</ProjectTransitionLink></h2>
             <p className={styles.description}>{current.description}</p>
             <div className={styles.actions}>
-              <ProjectTransitionLink href={"/projects/"+current.slug} slug={current.slug} data-continuum-action="primary" className={styles.caseLink}>View project <ArrowUpRight size={16} aria-hidden="true"/></ProjectTransitionLink>
-              {current.demo&&<a aria-label={"Open "+current.title+" demo"} href={current.demo} target="_blank" rel="noopener noreferrer" data-continuum-action="secondary" className={styles.caseLink}>{current.status.includes("demo")?"Explore demo":"Visit website"} <ArrowUpRight size={15} aria-hidden="true"/></a>}
-              {current.github&&<a aria-label={"Open "+current.title+" repository"} href={current.github} target="_blank" rel="noopener noreferrer" className={styles.resource}><Github size={15} aria-hidden="true"/> Source</a>}
+              <ProjectTransitionLink href={localizedPath(locale,"/projects/"+current.slug)} slug={current.slug} data-continuum-action="primary" className={styles.caseLink}>{t("View project","Ver proyecto")} <ArrowUpRight size={16} aria-hidden="true"/></ProjectTransitionLink>
+              {current.demo&&<a aria-label={t("Open ","Abrir ")+current.title+t(" demo"," demo")} href={current.demo} target="_blank" rel="noopener noreferrer" data-continuum-action="secondary" className={styles.caseLink}>{current.slug==="nativa-market"?t("Explore demo","Explorar demo"):t("Visit website","Visitar sitio")} <ArrowUpRight size={15} aria-hidden="true"/></a>}
+              {current.github&&<a aria-label={t("Open ","Abrir ")+current.title+t(" repository"," repositorio")} href={current.github} target="_blank" rel="noopener noreferrer" className={styles.resource}><Github size={15} aria-hidden="true"/> {t("Source","Código")}</a>}
             </div>
           </motion.div>
         </article>
-      </div>:<div className={styles.empty}><p role="status">No projects match your search.</p><button type="button" data-continuum-action="secondary" onClick={()=>{setSearchQuery("");setFilter("All")}}>Clear filters</button></div>}
+      </div>:<div className={styles.empty}><p role="status">{t("No projects match your search.", "Ningún proyecto coincide con tu búsqueda.")}</p><button type="button" data-continuum-action="secondary" onClick={()=>{setSearchQuery("");setFilter("All")}}>{t("Clear filters", "Limpiar filtros")}</button></div>}
       <section className={styles.contact} aria-labelledby="projects-contact-title">
-        <div><h2 id="projects-contact-title">Have a project in mind<span>?</span></h2><p>Tell me what you want to improve.</p></div>
-        <Link href="/#contact" data-continuum-action="secondary" className={styles.caseLink}>Discuss a project <ArrowUpRight size={18} aria-hidden="true"/></Link>
+        <div><h2 id="projects-contact-title">{t("Have a project in mind", "¿Tienes un proyecto en mente")}<span>?</span></h2><p>{t("Tell me what you want to improve.", "Cuéntame qué quieres mejorar.")}</p></div>
+        <Link href={localizedPath(locale,"/#contact")} data-continuum-action="secondary" className={styles.caseLink}>{t("Discuss a project","Hablemos de un proyecto")} <ArrowUpRight size={18} aria-hidden="true"/></Link>
       </section>
     </div>
   </main>

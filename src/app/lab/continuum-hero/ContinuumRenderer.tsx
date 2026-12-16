@@ -1,4 +1,6 @@
 "use client";
+import { localize, type Locale } from "@/lib/i18n"
+
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { useContinuumExperience } from "./ContinuumExperience";
@@ -109,7 +111,8 @@ gl_FragColor=vec4(pow(col,vec3(.4545)),1.);
 }
 `;
 
-export default function ContinuumRenderer(){
+export default function ContinuumRenderer({locale = "en"}: {locale?: Locale}){
+  const t = (en: string, es: string) => localize(locale, en, es)
  const canvas=useRef<HTMLCanvasElement>(null);
  const params=useRef({motion:22,depth:55,color:72});
  const {playing,reduced,toggle,activeService,setActiveService}=useContinuumExperience();
@@ -322,17 +325,17 @@ export default function ContinuumRenderer(){
  <div aria-hidden="true" className={`${styles.heroReadability} pointer-events-none absolute inset-0 -z-10`}/>
  <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-t from-[#0a141d] via-transparent to-transparent"/>
  <section id="main-content" tabIndex={-1} className="mx-auto flex w-[88%] max-w-[1440px] flex-1 flex-col items-start justify-center py-20 sm:py-28">
- <p className="mb-6 text-[10px] tracking-[.24em] text-[#8ecedc]">INDEPENDENT DIGITAL STUDIO</p>
- <h1 className="max-w-[13ch] text-[clamp(2.75rem,6.5vw,6.5rem)] font-medium leading-[1.04] tracking-[-.055em]">Technology that works for your business<span className="text-[#8ecedc]">.</span></h1>
- <p className="mb-8 mt-6 max-w-[38ch] text-sm leading-relaxed text-[#b1c1ca] sm:text-base">{serviceThemes.map((service,index)=><span key={service.tab}><Link href="#services" data-hero-service={service.tab} className={styles.heroServiceLink} style={{"--service-link-accent":service.color} as CSSProperties} onPointerEnter={event=>{if(event.pointerType==="mouse")setPreviewService(index)}} onPointerLeave={()=>setPreviewService(null)} onFocus={()=>setPreviewService(index)} onBlur={()=>setPreviewService(null)} onClick={event=>{if(!event.metaKey&&!event.ctrlKey&&!event.shiftKey&&!event.altKey){setActiveService(index);setPreviewService(null)}}}>{service.hero}</Link>{index===0||index===1?", ":index===2?" and ":". "}</span>)}Built to help your business grow and make everyday work easier.</p>
+ <p className="mb-6 text-[10px] tracking-[.24em] text-[#8ecedc]">{t("INDEPENDENT DIGITAL STUDIO", "ESTUDIO DIGITAL INDEPENDIENTE")}</p>
+ <h1 className="max-w-[13ch] text-[clamp(2.75rem,6.5vw,6.5rem)] font-medium leading-[1.04] tracking-[-.055em]">{t("Technology that works for your business", "Tecnología que funciona para tu negocio")}<span className="text-[#8ecedc]">.</span></h1>
+ <p className="mb-8 mt-6 max-w-[38ch] text-sm leading-relaxed text-[#b1c1ca] sm:text-base">{serviceThemes.map((service,index)=><span key={service.tab}><Link href="#services" data-hero-service={service.tab} className={styles.heroServiceLink} style={{"--service-link-accent":service.color} as CSSProperties} onPointerEnter={event=>{if(event.pointerType==="mouse")setPreviewService(index)}} onPointerLeave={()=>setPreviewService(null)} onFocus={()=>setPreviewService(index)} onBlur={()=>setPreviewService(null)} onClick={event=>{if(!event.metaKey&&!event.ctrlKey&&!event.shiftKey&&!event.altKey){setActiveService(index);setPreviewService(null)}}}>{locale === "es" ? ["Sitios web","aplicaciones a medida","automatización","integración de IA"][index] : service.hero}</Link>{index===0||index===1?", ":index===2?t(" and "," e "):". "}</span>)}{t("Built to help your business grow and make everyday work easier.","Creamos soluciones para que tu negocio crezca y el trabajo diario sea más sencillo.")}</p>
  <div className="flex flex-wrap items-center gap-3 sm:gap-5">
- <Link href="#selected-work" data-continuum-action="primary" className="inline-flex min-h-12 items-center gap-5 px-6 py-3 text-sm">Explore projects <span aria-hidden="true" data-continuum-icon>↗</span></Link>
- <Link href="#contact" data-continuum-action="secondary" className="inline-flex min-h-12 items-center gap-3 px-5 py-3 text-sm">Let&apos;s talk <span aria-hidden="true" data-continuum-icon>↗</span></Link>
+ <Link href="#selected-work" data-continuum-action="primary" className="inline-flex min-h-12 items-center gap-5 px-6 py-3 text-sm">{t("Explore projects ", "Explorar proyectos ")}<span aria-hidden="true" data-continuum-icon>↗</span></Link>
+ <Link href="#contact" data-continuum-action="secondary" className="inline-flex min-h-12 items-center gap-3 px-5 py-3 text-sm">{t("Let's talk ", "Hablemos ")}<span aria-hidden="true" data-continuum-icon>↗</span></Link>
  </div>
  </section>
  <footer className="mx-auto flex w-[88%] max-w-[1440px] flex-wrap items-center justify-between gap-4 border-t border-white/15 py-5 text-[9px] tracking-[.15em] text-[#a0b5bf]">
- <Link href="#expertise" data-continuum-action="quiet" className="inline-flex min-h-11 items-center gap-3 hover:text-white focus-visible:outline focus-visible:outline-2">SCROLL TO EXPLORE <span aria-hidden="true" data-continuum-icon>↓</span></Link><span>GUATEMALA / WORLDWIDE</span>
- <button type="button" data-continuum-action="quiet" disabled={reduced} className="min-h-11 w-[112px] shrink-0 px-2 text-[#c5dce4] focus-visible:outline focus-visible:outline-2" onClick={toggle}>{motion===0?"Play motion":"Pause motion"}</button>
+ <Link href="#expertise" data-continuum-action="quiet" className="inline-flex min-h-11 items-center gap-3 hover:text-white focus-visible:outline focus-visible:outline-2">{t("SCROLL TO EXPLORE ", "DESLIZA PARA EXPLORAR ")}<span aria-hidden="true" data-continuum-icon>↓</span></Link><span>{t("GUATEMALA / WORLDWIDE", "GUATEMALA / MUNDO")}</span>
+ <button type="button" data-continuum-action="quiet" disabled={reduced} className="min-h-11 w-[112px] shrink-0 px-2 text-[#c5dce4] focus-visible:outline focus-visible:outline-2" onClick={toggle}>{motion===0?t("Play motion","Activar movimiento"):t("Pause motion","Pausar movimiento")}</button>
  </footer>
  </div>
  );

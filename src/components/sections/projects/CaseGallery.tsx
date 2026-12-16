@@ -1,4 +1,6 @@
 "use client"
+import { localize, type Locale } from "@/lib/i18n"
+
 import { useState, useSyncExternalStore } from "react"
 import Image from "next/image"
 import { motion, AnimatePresence, useReducedMotion } from "framer-motion"
@@ -10,7 +12,8 @@ function subscribeDevice(notify:()=>void){const query=window.matchMedia(deviceQu
 function getSmallScreen(){return window.matchMedia(deviceQuery).matches}
 function getServerScreen(){return false}
 
-export function CaseGallery({slug,index,total,views}:{slug:string;index:number;total:number;views:ProjectView[]}){
+export function CaseGallery({slug,index,total,views,locale="en"}:{slug:string;index:number;total:number;views:ProjectView[];locale?:Locale}){
+  const t = (en: string, es: string) => localize(locale, en, es)
  const [selected,setSelected]=useState(0)
  const [deviceChoice,setDevice]=useState<"desktop"|"mobile"|null>(null)
  const smallScreen=useSyncExternalStore(subscribeDevice,getSmallScreen,getServerScreen)
@@ -29,10 +32,10 @@ export function CaseGallery({slug,index,total,views}:{slug:string;index:number;t
        </motion.div>
      </AnimatePresence>
    </div>
-   <figcaption className={styles.caption}><span>{slug==="open-narrative"?"Historical project image":mobile?"Actual mobile screenshot":"Actual project screenshot"}</span><span>{String(index).padStart(2,"0")} / {String(total).padStart(2,"0")}</span></figcaption>
+   <figcaption className={styles.caption}><span>{slug==="open-narrative"?t("Historical project image","Imagen histórica del proyecto"):mobile?t("Actual mobile screenshot","Captura real en móvil"):t("Actual project screenshot","Captura real del proyecto")}</span><span>{String(index).padStart(2,"0")} / {String(total).padStart(2,"0")}</span></figcaption>
    {(views.length>1||view.mobile)&&<div className={styles.controls}>
-     {views.length>1&&<div role="group" aria-label="Project views" className={styles.views}>{views.map((item,i)=><button key={item.src} type="button" aria-pressed={selected===i} onClick={()=>{setSelected(i);if(!item.mobile)setDevice("desktop")}}>{item.label}</button>)}</div>}
-     {view.mobile&&<div role="group" aria-label="Device view" className={styles.views}><button type="button" aria-pressed={!mobile} onClick={()=>setDevice("desktop")}>Desktop</button><button type="button" aria-pressed={mobile} onClick={()=>setDevice("mobile")}>Mobile</button></div>}
+     {views.length>1&&<div role="group" aria-label={t("Project views", "Vistas del proyecto")} className={styles.views}>{views.map((item,i)=><button key={item.src} type="button" aria-pressed={selected===i} onClick={()=>{setSelected(i);if(!item.mobile)setDevice("desktop")}}>{locale === "es" ? ({"Overview":"Vista general","Solutions":"Soluciones","Concept studies":"Estudios conceptuales","Creative process":"Proceso creativo"} as Record<string,string>)[item.label]??item.label : item.label}</button>)}</div>}
+     {view.mobile&&<div role="group" aria-label={t("Device view", "Vista de dispositivo")} className={styles.views}><button type="button" aria-pressed={!mobile} onClick={()=>setDevice("desktop")}>{t("Desktop", "Escritorio")}</button><button type="button" aria-pressed={mobile} onClick={()=>setDevice("mobile")}>{t("Mobile", "Móvil")}</button></div>}
    </div>}
  </figure>
 }

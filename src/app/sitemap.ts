@@ -1,36 +1,9 @@
 import { MetadataRoute } from 'next'
 import { projects } from '@/data/projects'
-import { absoluteUrl, siteUrl } from '@/lib/site'
-
-const publicPagesUpdatedAt = new Date('2026-08-22T00:00:00Z')
-
+import { absoluteUrl } from '@/lib/site'
+import { localizedPath, languageAlternates, type Locale } from '@/lib/i18n'
+const publicPagesUpdatedAt=new Date('2026-12-15T00:00:00Z')
 export default function sitemap(): MetadataRoute.Sitemap {
-    const projectEntries: MetadataRoute.Sitemap = projects.map((project) => ({
-        url: absoluteUrl(`/projects/${project.slug}`),
-        lastModified: new Date(project.verifiedAt),
-        changeFrequency: 'monthly',
-        priority: project.featured ? 0.9 : 0.7,
-    }))
-
-    return [
-        {
-            url: siteUrl,
-            lastModified: publicPagesUpdatedAt,
-            changeFrequency: 'monthly',
-            priority: 1,
-        },
-        {
-            url: absoluteUrl('/projects'),
-            lastModified: publicPagesUpdatedAt,
-            changeFrequency: 'monthly',
-            priority: 0.8,
-        },
-        {
-            url: absoluteUrl('/hiring'),
-            lastModified: publicPagesUpdatedAt,
-            changeFrequency: 'monthly',
-            priority: 0.7,
-        },
-        ...projectEntries,
-    ]
+ const entries=[{path:'/',date:publicPagesUpdatedAt,priority:1},{path:'/projects',date:publicPagesUpdatedAt,priority:.8},{path:'/hiring',date:publicPagesUpdatedAt,priority:.7},...projects.map(project=>({path:`/projects/${project.slug}`,date:new Date(project.verifiedAt),priority:project.featured?.9:.7}))]
+ return entries.flatMap(entry=>(['en','es'] as Locale[]).map(locale=>({url:absoluteUrl(localizedPath(locale,entry.path)),lastModified:entry.date,changeFrequency:'monthly' as const,priority:entry.priority,alternates:{languages:languageAlternates(locale,entry.path).languages}})))
 }
